@@ -839,12 +839,22 @@ dialog::backdrop {
   .project-actions a { padding-inline: 10px; }
 }
 @media (max-width: 420px) {
-  .two-links #case-position { display: none; }
+  dialog:has(.case-bar-actions .project-actions:not(:empty)) {
+    --bar-height: calc(2 * var(--control) + 2 * var(--bar-padding) + 9px);
+  }
+  .bar .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+  .case-bar-actions { display: contents; }
+  .case-bar-actions #close { grid-area: 1 / 2; }
+  .case-bar-actions .project-actions { grid-column: 1 / -1; }
+  .case-bar-actions .project-actions a { padding-block: 0; }
 }
 @media (max-width: 360px) {
-  #case-position { display: none; }
   dialog { --control: 36px; }
-  .bar .wrap, .case-switch, .case-bar-actions, .project-actions { gap: 4px; }
+  .case-switch, .project-actions { gap: 4px; }
   .project-actions a { font-size: 12px; padding-inline: 7px; }
 }
 @media (hover: hover) {
@@ -1727,7 +1737,6 @@ dialog::backdrop {
     active = card;
     sheet.replaceChildren($('#case-' + card.dataset.id).content.cloneNode(true));
     const actions = sheet.querySelector('.project-actions');
-    modal.classList.toggle('two-links', actions.childElementCount === 2);
     $('#close').before(actions);
     const artwork = card.querySelector('.frame').cloneNode(true);
     artwork.querySelector('img').removeAttribute('style');
