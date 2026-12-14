@@ -630,14 +630,16 @@ article p { margin-top: 10px; max-width: 63ch; line-height: 1.5; }
 }
 @media (max-width:680px) {
   .contact-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "role role" "intro intro" "mail mail" "social cv";
-    padding-block: 96px 24px;
-    row-gap: 22px;
+    padding-block: clamp(108px, 14svh, 136px) 32px;
+    gap: clamp(30px, 4.2svh, 44px) 12px;
   }
   .contact-role { display: flex; align-items: center; gap: 14px; }
   .contact-role svg { margin: 0; }
-  .contact-intro p { margin: 12px 0 16px; }
-  .contact-content h3 { margin-bottom: 5px; }
+  .contact-intro p { margin: 16px 0 24px; }
+  .contact-content h3 { margin-bottom: 10px; }
+  .contact-channels a + a, .resumes a + a { margin-top: 4px; }
   .resumes a::after { display: none; }
   .steps article { grid-template-columns: 34px 1fr; }
   .steps p { margin-top: 12px; }
