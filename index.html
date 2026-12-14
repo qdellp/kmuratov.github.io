@@ -567,27 +567,9 @@ article p { margin-top: 10px; max-width: 63ch; line-height: 1.5; }
   line-height: 1.35;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .motion #contacts .contact-scene { background: var(--steel); }
-  .motion .contact-scene:not(.expanded) > * {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .motion .expanded #sky { animation: fade 650ms ease backwards; }
-  .motion .expanded .contact-content > *,
-  .motion .expanded .edges,
-  .motion .expanded .contact-brand {
-    animation: contact-in 760ms var(--ease) var(--delay, 100ms) backwards;
-  }
-  .contact-intro { --delay: 180ms; }
-  .contact-mail { --delay: 260ms; }
-  .contact-channels { --delay: 330ms; }
-  .resumes { --delay: 390ms; }
-  #contacts .edges { --delay: 450ms; }
-  .contact-brand { --delay: 490ms; }
-  @keyframes contact-in {
-    from { opacity: 0; transform: translateY(22px); filter: blur(7px); }
-    to { opacity: 1; transform: none; filter: none; }
-  }
+  .motion #contacts .contact-scene { background: var(--graphite); }
+  .motion #sky:not(.painted) { opacity: var(--contact-progress, 0); }
+  .motion .contact-scene:not(.expanded) .contact-content { pointer-events: none; }
 }
 .contact-content a svg { width: 15px; height: 15px; flex: none; }
 .contact-channels a svg, .resumes a svg { display: none; }
@@ -1477,6 +1459,52 @@ dialog::backdrop {
   split(right, 420, 32);
   split($('#selected'));
   const contactScene = $('.contact-scene');
+  const sky = $('#sky');
+  const contactDuration = 760, lastDelay = 490;
+  // Align both ends of the stagger so reversing preserves order and partial frames.
+  const contactAnimations = [
+    ['.contact-role', 100], ['.contact-intro', 180], ['.contact-mail', 260],
+    ['.contact-channels', 330], ['.resumes', 390], ['.edges', 450], ['.contact-brand', lastDelay]
+  ].map(([selector, delay]) => {
+    const animation = contactScene.querySelector(selector).animate([
+      {opacity: 0, transform: 'translateY(22px)', filter: 'blur(7px)'},
+      {opacity: 1, transform: 'none', filter: 'none'}
+    ], {duration: contactDuration, delay, endDelay: lastDelay - delay,
+        easing: 'cubic-bezier(.42,0,.58,1)', fill: 'backwards'});
+    animation.pause();
+    animation.currentTime = 0;
+    return animation;
+  });
+  let shrink = 1, contactReduced = false;
+  contactScene.style.transform = "scale(.8)";
+  contactScene.style.borderRadius = "10px";
+  function updateContacts(footTop, time) {
+    const target = reduced.matches ? 0 : ramp(footTop / innerHeight, .06, .78);
+    if (shrink !== target) {
+      const dt = Math.min(64, time - lastScrollTime);
+      shrink += (target - shrink) * (1 - Math.exp(-dt / 65));
+      if (reduced.matches || Math.abs(target - shrink) < .001) shrink = target;
+      else scheduleScroll();
+      contactScene.style.transform = shrink ? 'scale(' + (1 - .2 * shrink) + ')' : '';
+      contactScene.style.borderRadius = (10 * shrink) + 'px';
+      sky.style.setProperty('--contact-progress', 1 - shrink);
+      sky.dispatchEvent(new CustomEvent('contactprogress', {detail: 1 - shrink}));
+    }
+    const expanded = shrink === 0;
+    if (contactScene.classList.contains('expanded') === expanded && contactReduced === reduced.matches) return;
+    contactReduced = reduced.matches;
+    contactScene.classList.toggle('expanded', shrink === 0);
+    for (const animation of contactAnimations) {
+      const end = contactDuration + lastDelay;
+      if (contactReduced) {
+        animation.pause();
+        animation.currentTime = end;
+      } else {
+        animation.playbackRate = expanded ? 1 : -1;
+        if (expanded ? animation.currentTime < end : animation.currentTime > 0) animation.play();
+      }
+    }
+  }
   footer.addEventListener('focusin', () => {
     if (!contactScene.classList.contains('expanded')) {
       footer.scrollIntoView({block: 'start', behavior: 'instant'});
@@ -1574,14 +1602,7 @@ dialog::backdrop {
     const bounds = header.getBoundingClientRect();
     const progress = reduced.matches ? 0 : clamp(-bounds.top / Math.max(1, bounds.height - h));
     const footTop = footer.getBoundingClientRect().top;
-    if (footTop <= innerHeight || contactScene.classList.contains('expanded')) {
-      // Measure the unscaled footer so the transform cannot feed back into its progress.
-      const distance = reduced.matches ? 0 : footTop / innerHeight;
-      const shrink = ramp(distance, .06, .78);
-      contactScene.style.transform = shrink ? 'scale(' + (1 - .2 * shrink) + ')' : '';
-      contactScene.style.borderRadius = shrink ? '10px' : '';
-      contactScene.classList.toggle('expanded', shrink === 0);
-    }
+    updateContacts(footTop, time);
     const top = statement.getBoundingClientRect().top;
     const read = (innerHeight * .93 - top) / (innerHeight * .55);
     const line = innerHeight / 2;
@@ -2015,6 +2036,7 @@ dialog::backdrop {
     }`;
 
   const contactLight = `
+    uniform float expansion;
     uniform sampler2D field;
 
     void main() {
@@ -2027,7 +2049,10 @@ dialog::backdrop {
       color += vec3(.16,.196,.26)*halo;
       float grain = sampleField(field, (floor(gl_FragCoord.xy)+.5)/256.).r - .5;
       color += grain*(.014 + .059*wash);
-      outputColor = vec4(color,1.);
+      // Spread the cool light from the halo, meeting the original palette at full width.
+      float phase = expansion + 1.6*expansion*(1.-expansion)*(halo-.5);
+      vec3 graphite = vec3(28./255. + grain*.008);
+      outputColor = vec4(mix(graphite,color,smoothstep(0.,1.,phase)),1.);
     }
   `;
 
@@ -2079,7 +2104,7 @@ dialog::backdrop {
         gl.texImage2D(gl.TEXTURE_2D, 0, modern ? gl.R8 : gl.LUMINANCE, 256,256,0,
           modern ? gl.RED : gl.LUMINANCE, gl.UNSIGNED_BYTE, values);
       }
-      return ['size','time','pointer', transparent ? 'progress' : 'focus', 'converge'].map(name => gl.getUniformLocation(program, name));
+      return ['size','time','pointer', canvas === sky ? 'expansion' : transparent ? 'progress' : 'focus', 'converge'].map(name => gl.getUniformLocation(program, name));
     }
     let locations = init();
     canvas.addEventListener('webglcontextlost', event => {
@@ -2117,6 +2142,11 @@ dialog::backdrop {
   }
   const drawLight = renderer(light, tunnel);
   const drawGlass = renderer(glass, reflection);
+  let expansion = 0;
+  sky.addEventListener('contactprogress', e => {
+    expansion = e.detail;
+    requestDraw();
+  });
   let skyVisible = false, drawSky = null;
   let converge = 0;
   let progress = 0, focus = 0, visible = true, frame, last, elapsed = 0;
@@ -2140,7 +2170,7 @@ dialog::backdrop {
     if (Math.abs(converge-target) < .001) converge = target;
     const args = still ? [2,0,0] : [elapsed,x,y];
     if (visible && drawLight) drawLight(...args, still ? 0 : focus);
-    if (skyVisible && drawSky) drawSky(...args, 0);
+    if (skyVisible && drawSky) drawSky(...args, still ? 1 : expansion);
     if (drawGlass) drawGlass(...args, still ? 0 : progress);
     if (!still) requestDraw();
   }
