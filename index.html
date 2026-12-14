@@ -1460,11 +1460,11 @@ dialog::backdrop {
   split($('#selected'));
   const contactScene = $('.contact-scene');
   const sky = $('#sky');
-  const contactDuration = 760, lastDelay = 490;
+  const contactDuration = 760, lastDelay = 390;
   // Align both ends of the stagger so reversing preserves order and partial frames.
   const contactAnimations = [
-    ['.contact-role', 100], ['.contact-intro', 180], ['.contact-mail', 260],
-    ['.contact-channels', 330], ['.resumes', 390], ['.edges', 450], ['.contact-brand', lastDelay]
+    ['.contact-role', 0], ['.contact-intro', 80], ['.contact-mail', 160],
+    ['.contact-channels', 230], ['.resumes', 290], ['.edges', 350], ['.contact-brand', lastDelay]
   ].map(([selector, delay]) => {
     const animation = contactScene.querySelector(selector).animate([
       {opacity: 0, transform: 'translateY(22px)', filter: 'blur(7px)'},
@@ -1490,10 +1490,11 @@ dialog::backdrop {
       sky.style.setProperty('--contact-progress', 1 - shrink);
       sky.dispatchEvent(new CustomEvent('contactprogress', {detail: 1 - shrink}));
     }
-    const expanded = shrink === 0;
+    // Start the text at 96% width, while the last part of the expansion is still visible.
+    const expanded = shrink <= .2;
     if (contactScene.classList.contains('expanded') === expanded && contactReduced === reduced.matches) return;
     contactReduced = reduced.matches;
-    contactScene.classList.toggle('expanded', shrink === 0);
+    contactScene.classList.toggle('expanded', expanded);
     for (const animation of contactAnimations) {
       const end = contactDuration + lastDelay;
       if (contactReduced) {
