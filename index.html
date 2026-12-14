@@ -395,6 +395,10 @@ dd { margin-top: 10px; }
 .card .frame.orbt { background: var(--graphite); }
 .card .frame { aspect-ratio: 4/3; }
 .preview img { aspect-ratio: 4/3; object-fit: cover; }
+@media (max-width:767px) {
+  .card .frame { aspect-ratio: 3/4; }
+  .card .frame:not(.logo) img { height: 100%; object-fit: cover; }
+}
 @media (max-width:767px), (prefers-reduced-motion:reduce) {
   .card .wide img, .card .square img { height: 100%; object-fit: cover; }
 }
