@@ -167,16 +167,18 @@ nav.in-work:not(.keyboard) {
 nav.in-work.pale:not(.keyboard) { color: var(--graphite); background: rgba(255,255,255,.78); }
 nav.in-work[data-logo-project]:not(.keyboard) {
   color: var(--logo-foreground, var(--ink));
-  background: var(--logo-background, var(--paper));
+  background: var(--logo-background, rgba(255,255,255,.66));
+  -webkit-backdrop-filter: blur(28px) saturate(115%);
+  backdrop-filter: blur(28px) saturate(115%);
 }
-nav[data-logo-project="talentum"] { --logo-background: #fc660c; }
-nav[data-logo-project="arba"] { --logo-background: #ff482d; }
+nav[data-logo-project="talentum"] { --logo-background: rgba(252,102,12,.86); }
+nav[data-logo-project="arba"] { --logo-background: rgba(255,72,45,.86); }
 nav[data-logo-project="moya-bron"] {
-  --logo-background: linear-gradient(82deg, #a950e1, #0e53fe);
+  --logo-background: linear-gradient(82deg, rgba(169,80,225,.86), rgba(14,83,254,.86));
   --logo-foreground: var(--paper);
 }
 nav[data-logo-project="orbt"] {
-  --logo-background: linear-gradient(130deg, #01051c, #0c4088 35%, #a1c0d5 80%, #d2e1ec);
+  --logo-background: linear-gradient(130deg, rgba(1,5,28,.86), rgba(12,64,136,.86) 35%, rgba(161,192,213,.86) 80%, rgba(210,225,236,.86));
   --logo-foreground: var(--paper);
 }
 nav[data-logo-project] .nav-thumb {
