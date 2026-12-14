@@ -411,6 +411,20 @@ dd { margin-top: 10px; }
     to { opacity: 1; transform: scale(1); }
   }
 }
+@media (max-width:767px) {
+  .card .frame { scale: .8; }
+  .card.is-featured .frame { scale: 1; }
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .card .frame { transition: scale 420ms var(--ease); }
+  .motion .card .frame { transform-origin: center; }
+  .motion .card:not(.reveal) .frame { transform: none; }
+  .motion .card.reveal .frame { animation-name: mobile-cover-in; }
+  @keyframes mobile-cover-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
 @media (min-width:768px) and (prefers-reduced-motion:no-preference) {
   .card .frame img { transform: translateY(var(--pan,0px)); }
 }
@@ -1484,7 +1498,9 @@ dialog::backdrop {
   let featured = null;
   function feature(card) {
     if (featured === card) return;
+    featured?.classList.remove('is-featured');
     featured = card;
+    featured?.classList.add('is-featured');
     nav.classList.toggle('in-work', !!card);
     caseButton.tabIndex = card ? 0 : -1;
     caseButton.setAttribute('aria-hidden', String(!card));
