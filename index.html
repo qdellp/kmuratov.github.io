@@ -1930,7 +1930,7 @@ dialog::backdrop {
   // Large clouds travel along a circle. The filament texture repeats at whole turns.
   const tunnel = `
     uniform sampler2D field;
-    uniform float focus, converge;
+    uniform float focus, converge, heroProgress;
     float noise(vec2 p) { return sampleField(field, p / 256.).r; }
     // Backtrack a radial flow with speed proportional to distance from the
     // clear disk. Stagger the samples so each one resets at zero weight.
@@ -1952,6 +1952,10 @@ dialog::backdrop {
       vec2 center = .022 * pointer + vec2(.007 * sin(t*.54), .008 * cos(t*.71));
       center *= 1. - converge;
       vec2 axes = mix(vec2(.365,.27), vec2(.415,.246), narrow);
+      // Narrow the light as the central text comes into view.
+      float contraction = smoothstep(.16, .52, heroProgress);
+      vec2 narrowedAxes = mix(vec2(.64,.82), vec2(.80,.80), narrow);
+      axes *= mix(vec2(1.), narrowedAxes, contraction);
       vec2 p = (uv - center) / axes;
       float distanceToAxis = max(.001, length(p));
       float breath = .021 * sin(1.23*t) + .012 * sin(.83*t);
@@ -2090,7 +2094,7 @@ dialog::backdrop {
         gl.texImage2D(gl.TEXTURE_2D, 0, modern ? gl.R8 : gl.LUMINANCE, 256,256,0,
           modern ? gl.RED : gl.LUMINANCE, gl.UNSIGNED_BYTE, values);
       }
-      return ['size','time','pointer', canvas === sky ? 'expansion' : transparent ? 'progress' : 'focus', 'converge'].map(name => gl.getUniformLocation(program, name));
+      return ['size','time','pointer', canvas === sky ? 'expansion' : transparent ? 'progress' : 'focus', 'converge', 'heroProgress'].map(name => gl.getUniformLocation(program, name));
     }
     let locations = init();
     canvas.addEventListener('webglcontextlost', event => {
@@ -2116,7 +2120,10 @@ dialog::backdrop {
       gl.uniform1f(locations[1],time);
       gl.uniform2f(locations[2],x,y);
       gl.uniform1f(locations[3],amount);
-      if (!transparent) gl.uniform1f(locations[4], converge);
+      if (canvas === light) {
+        gl.uniform1f(locations[4], converge);
+        gl.uniform1f(locations[5], reduced.matches ? 0 : progress);
+      }
       gl.drawArrays(gl.TRIANGLES,0,3);
       canvas.classList.add('painted');
     };
