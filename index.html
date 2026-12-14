@@ -688,9 +688,20 @@ dialog::backdrop {
     backdrop-filter: blur(10px);
   }
 }
-.bar .wrap { gap: 14px; }
-.case-switch { display: flex; align-items: center; gap: 12px; margin-right: auto; }
-#case-position { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar .wrap, .case-bar-actions { gap: 14px; }
+.case-switch { display: flex; align-items: center; gap: 12px; margin-inline: auto; }
+.case-bar-actions { display: flex; align-items: center; justify-self: end; }
+#case-position {
+  min-width: 6ch;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  .bar .wrap { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+  .case-switch { grid-column: 2; }
+}
 .round-control {
   flex: none;
   width: var(--control);
@@ -701,8 +712,15 @@ dialog::backdrop {
   border-radius: 100px;
   transition: background 180ms ease;
 }
-.round-control span { font: 22px/1 Arial, sans-serif; }
-#close span { font-size: 25px; }
+.case-chevron {
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: translateX(-1.5px) rotate(45deg);
+}
+#prev-case .case-chevron { transform: translateX(1.5px) rotate(-135deg); }
+#close span { font: 25px/1 Arial, sans-serif; }
 .round-control:hover { background: rgba(0,0,0,.1); }
 .project-actions { gap: 8px; flex-wrap: nowrap; }
 .project-actions:empty { display: none; }
@@ -796,7 +814,7 @@ dialog::backdrop {
     --control: 40px;
     --bar-padding: 12px;
   }
-  .bar .wrap, .case-switch { gap: 6px; }
+  .bar .wrap, .case-switch, .case-bar-actions { gap: 6px; }
   .bar .wrap { width: calc(100% - 24px); }
   #case-position { font-size: 12px; }
   .project-actions { gap: 5px; }
@@ -825,7 +843,7 @@ dialog::backdrop {
 @media (max-width: 360px) {
   #case-position { display: none; }
   dialog { --control: 36px; }
-  .bar .wrap, .case-switch, .project-actions { gap: 4px; }
+  .bar .wrap, .case-switch, .case-bar-actions, .project-actions { gap: 4px; }
   .project-actions a { font-size: 12px; padding-inline: 7px; }
 }
 @media (hover: hover) {
@@ -1071,16 +1089,18 @@ dialog::backdrop {
           <div class="wrap">
             <div class="case-switch">
               <button type="button" class="round-control" id="prev-case" aria-label="Предыдущий проект">
-                <span aria-hidden="true">←</span>
+                <span class="case-chevron" aria-hidden="true"></span>
               </button>
               <span id="case-position"></span>
               <button type="button" class="round-control" id="next-case" aria-label="Следующий проект">
-                <span aria-hidden="true">→</span>
+                <span class="case-chevron" aria-hidden="true"></span>
               </button>
             </div>
-            <button type="button" class="round-control" id="close" aria-label="Закрыть" autofocus>
-              <span aria-hidden="true">×</span>
-            </button>
+            <div class="case-bar-actions">
+              <button type="button" class="round-control" id="close" aria-label="Закрыть" autofocus>
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
           </div>
         </div>
         <div class="wrap sheet"></div>
