@@ -352,6 +352,13 @@ h1 .letter, .display.reveal .letter, .work-head.reveal .letter, .nav-title .lett
 @media (prefers-reduced-motion:no-preference) {
   .motion #top { height: 300vh; height: 300svh; }
 }
+@media (max-width:767px), (hover:none) and (pointer:coarse) {
+  .stage { height: 100dvh; }
+  @media (prefers-reduced-motion:no-preference) {
+    /* Keep the scroll distance for the animation stable as the browser bars move. */
+    .motion #top { height: calc(200svh + 100dvh); }
+  }
+}
 .edges, .work-head, .bar .wrap {
   display: flex;
   justify-content: space-between;
