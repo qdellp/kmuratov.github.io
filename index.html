@@ -396,7 +396,12 @@ dd { margin-top: 10px; }
 .card .frame { aspect-ratio: 4/3; }
 .preview img { aspect-ratio: 4/3; object-fit: cover; }
 @media (max-width:767px) {
-  .card .frame { aspect-ratio: 3/4; }
+  .stack { gap: 5px; }
+  /* At 3:4, 6.667% of the width is 5% of the height.
+     This removes half the extra gap left by one cover at 80% scale. */
+  .stack .card:not([hidden]) ~ .card { margin-block-start: -6.667%; }
+  .card { pointer-events: none; }
+  .card .frame { aspect-ratio: 3/4; pointer-events: auto; }
   .card .frame:not(.logo) img { height: 100%; object-fit: cover; }
 }
 @media (max-width:767px), (prefers-reduced-motion:reduce) {
