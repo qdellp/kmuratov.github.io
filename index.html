@@ -566,7 +566,29 @@ article p { margin-top: 10px; max-width: 63ch; line-height: 1.5; }
   font-size: clamp(13px,.94vw,17px);
   line-height: 1.35;
 }
-.contact-content a.reveal { animation-fill-mode: backwards; }
+@media (prefers-reduced-motion:no-preference) {
+  .motion #contacts .contact-scene { background: var(--steel); }
+  .motion .contact-scene:not(.expanded) > * {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .motion .expanded #sky { animation: fade 650ms ease backwards; }
+  .motion .expanded .contact-content > *,
+  .motion .expanded .edges,
+  .motion .expanded .contact-brand {
+    animation: contact-in 760ms var(--ease) var(--delay, 100ms) backwards;
+  }
+  .contact-intro { --delay: 180ms; }
+  .contact-mail { --delay: 260ms; }
+  .contact-channels { --delay: 330ms; }
+  .resumes { --delay: 390ms; }
+  #contacts .edges { --delay: 450ms; }
+  .contact-brand { --delay: 490ms; }
+  @keyframes contact-in {
+    from { opacity: 0; transform: translateY(22px); filter: blur(7px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
 .contact-content a svg { width: 15px; height: 15px; flex: none; }
 .contact-channels a svg, .resumes a svg { display: none; }
 .contact-content a::after { flex: none; margin: 0; }
@@ -1455,7 +1477,11 @@ dialog::backdrop {
   split(right, 420, 32);
   split($('#selected'));
   const contactScene = $('.contact-scene');
-  const contactHeading = $('footer h2');
+  footer.addEventListener('focusin', () => {
+    if (!contactScene.classList.contains('expanded')) {
+      footer.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+  });
   const glyphs = [...statement.children].flatMap(el => split(el));
   split(thesis);
   const fragments = [...thesis.children];
@@ -1548,15 +1574,13 @@ dialog::backdrop {
     const bounds = header.getBoundingClientRect();
     const progress = reduced.matches ? 0 : clamp(-bounds.top / Math.max(1, bounds.height - h));
     const footTop = footer.getBoundingClientRect().top;
-    if (footTop <= innerHeight) {
+    if (footTop <= innerHeight || contactScene.classList.contains('expanded')) {
       // Measure the unscaled footer so the transform cannot feed back into its progress.
       const distance = reduced.matches ? 0 : footTop / innerHeight;
-      const shrink = ramp(distance, .005, .78);
-      const separation = ramp(distance, .08, .67);
+      const shrink = ramp(distance, .06, .78);
       contactScene.style.transform = shrink ? 'scale(' + (1 - .2 * shrink) + ')' : '';
       contactScene.style.borderRadius = shrink ? '10px' : '';
-      contactHeading.style.transform = separation ? 'translateY(' + separation * 20 + 'px)' : '';
-      contactHeading.style.filter = separation ? 'blur(' + separation * 14 + 'px)' : '';
+      contactScene.classList.toggle('expanded', shrink === 0);
     }
     const top = statement.getBoundingClientRect().top;
     const read = (innerHeight * .93 - top) / (innerHeight * .55);
@@ -1622,8 +1646,7 @@ dialog::backdrop {
       reveal.unobserve(entry.target);
     }
   });
-  // Animating opacity on either row isolates its buttons from the sky behind them.
-  document.querySelectorAll('.proof, .work-head, .steps article, .experience li, .contact-content a').forEach(el => reveal.observe(el));
+  document.querySelectorAll('.proof, .work-head, .steps article, .experience li').forEach(el => reveal.observe(el));
 
   const covers = new IntersectionObserver(entries => {
     for (const {target, isIntersecting, boundingClientRect} of entries) {
