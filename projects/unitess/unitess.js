@@ -335,3 +335,5 @@
   footer.addEventListener('focusin',()=>{if(!expanded)footer.scrollIntoView({block:'start',behavior:'instant'});requestDraw();});
   document.addEventListener('visibilitychange',requestDraw);
 })();
+
+;(()=>{const button=document.querySelector('.case-contact'),footer=document.querySelector('#contacts');if(!button||!footer)return;const update=()=>{const r=footer.getBoundingClientRect();const hide=r.top<innerHeight-65&&r.bottom>0;button.classList.toggle('obstructs',hide);button.toggleAttribute('inert',hide)};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()})();
