@@ -1181,3 +1181,22 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 
 /* Balance the visual whitespace around the designer introduction. */
 @media (min-width:768px){main > .intro + #work{margin-top:calc(var(--gap) + 72px)}}
+
+/* Desktop previews follow the same featured state as the navigation. */
+@media (min-width:768px) {
+  .interactive .stack .card.lead { pointer-events:none; }
+  .interactive .stack .card.lead .frame {
+    scale:.8;
+    transform-origin:center;
+    pointer-events:auto;
+  }
+  .interactive .stack .card.lead.is-featured .frame { scale:1; }
+}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference) {
+  .interactive .stack .card.lead .frame { transition:scale 420ms var(--ease); }
+  .interactive.motion .stack .card.lead.reveal .frame { animation-name:desktop-cover-in; }
+  @keyframes desktop-cover-in {
+    from { opacity:0; }
+    to { opacity:1; }
+  }
+}
