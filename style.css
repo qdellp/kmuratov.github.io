@@ -1155,3 +1155,17 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
     transition: transform 420ms cubic-bezier(.2,.75,.25,1);
   }
 }
+
+/* Practice icons: native SVG adaptation of AnimateIcons, shared with Unitess. */
+.steps .step-index{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.steps .step-icon{width:28px;height:28px;color:#0041d7;flex:none;overflow:visible}
+.steps .step-icon .piece{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.steps article:hover .step-icon .piece{animation:practice-icon-pop 480ms ease both}
+.steps article:hover .step-icon .p1{animation-delay:65ms}
+.steps article:hover .step-icon .p2{animation-delay:130ms}
+.steps article:hover .step-icon .p3{animation-delay:195ms}
+@keyframes practice-icon-pop{0%,100%{transform:scale(1)}45%{transform:scale(.78);opacity:.65}}
+}
+.contact-link{min-height:36.4px;padding:0 23.8px;font-size:11.2px}
+@media(max-width:767px){.contact-link{min-height:30px;padding:0 24px;font-size:12px}.steps .step-icon{width:23px;height:23px}}
