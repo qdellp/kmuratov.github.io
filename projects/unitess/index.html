@@ -12,6 +12,33 @@
 <meta property="og:description" content="Кейс UX/UI-дизайнера Константина Муратова. Как я спроектировал работу с заявками, дизайн-систему на Prime UI и интерактивный прототип Unitess.">
 <meta property="og:image" content="https://kmuratov.com/preview/unitess.png">
 <link rel="stylesheet" href="unitess.css">
+<script>
+(() => {
+  if (!document.referrer || location.hash) return;
+  const from = new URL(document.referrer);
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (from.origin !== location.origin || from.pathname.replace(/\/$/,'') === location.pathname.replace(/\/$/,'') || (nav && nav.type !== 'navigate')) return;
+  document.documentElement.classList.add('case-enter');
+})();
+</script>
+<style>
+@media screen and (prefers-reduced-motion:no-preference) {
+  .case-enter .opening :is(.kicker,.project-name,.headline p,.hero,.intro) {
+    animation: unitess-enter 820ms cubic-bezier(.22,1,.36,1) both;
+  }
+  .case-enter .opening .kicker {animation-delay:40ms}
+  .case-enter .opening .project-name {animation-delay:150ms}
+  .case-enter .opening .headline p {animation-delay:260ms}
+  .case-enter .opening .hero {animation-delay:380ms}
+  .case-enter .opening .intro {animation-delay:500ms}
+  .case-enter .opening :focus-within {animation:none}
+  @keyframes unitess-enter {
+    from {opacity:0;filter:blur(12px);translate:0 14px}
+    to {opacity:1;filter:blur(0);translate:0 0}
+  }
+}
+</style>
+
 </head><!--
 AnimateIcons (https://github.com/avijit07x/animateicons), commit 06faab6a218c9d730862528989834a9e2cb867b4.
 Lucide SVG shapes and motion keyframes adapted to native SVG/CSS for this portfolio.
