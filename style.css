@@ -1169,3 +1169,9 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 }
 .contact-link{min-height:36.4px;padding:0 23.8px;font-size:11.2px}
 @media(max-width:767px){.contact-link{min-height:30px;padding:0 24px;font-size:12px}.steps .step-icon{width:23px;height:23px}}
+
+/* Align practice icons directly before headings. */
+.steps .step-index{display:block}
+.steps h3{display:flex;align-items:center;gap:12px}
+.steps h3 .step-icon{flex:0 0 auto}
+.steps h3 span{min-width:0}
