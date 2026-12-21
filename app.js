@@ -539,3 +539,38 @@
     }
   });
 })();
+
+
+/* Cover parallax is independent of the custom cursor and scroll animations. */
+(() => {
+  const work = document.querySelector('#work');
+  if (!work) return;
+  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let active = null;
+  function reset() {
+    if (!active) return;
+    active.classList.remove('cover-hover');
+    active.style.removeProperty('--hover-x');
+    active.style.removeProperty('--hover-y');
+    active = null;
+  }
+  work.addEventListener('pointermove', event => {
+    const cover = event.target.closest('.card .frame, .card .tile-cover');
+    if (!motion.matches || event.pointerType !== 'mouse' || !cover) return reset();
+    if (active !== cover) { reset(); active = cover; active.classList.add('cover-hover'); }
+    const rect = cover.getBoundingClientRect();
+    const x = Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1));
+    const y = Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1));
+    const image = cover.querySelector('img');
+    if (!image) return;
+    active.style.setProperty('--hover-x', (x*Math.min(12,image.offsetWidth*.018)).toFixed(2)+'px');
+    active.style.setProperty('--hover-y', (y*Math.min(10,image.offsetHeight*.018)).toFixed(2)+'px');
+  }, {passive:true});
+  work.addEventListener('pointerout', event => {
+    if (active && !active.contains(event.relatedTarget)) reset();
+  });
+  work.addEventListener('pointerleave', reset);
+  work.addEventListener('pointercancel', reset);
+  window.addEventListener('blur', reset);
+  motion.addEventListener('change', reset);
+})();
