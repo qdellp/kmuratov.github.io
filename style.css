@@ -1175,3 +1175,6 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 .steps h3{display:flex;align-items:center;gap:12px}
 .steps h3 .step-icon{flex:0 0 auto}
 .steps h3 span{min-width:0}
+
+.contact-link{bottom:20px}
+@media(max-width:767px){html:not(.locked) nav.in-work:not(.keyboard) + .contact-link{bottom:12px}}
