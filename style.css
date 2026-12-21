@@ -1200,3 +1200,9 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
     to { opacity:1; }
   }
 }
+
+/* Halve desktop cover spacing, including whitespace introduced by scaling. */
+@media (min-width:768px) {
+  .stack { gap:7px; }
+  .interactive .stack .card.lead:not([hidden]) ~ .card.lead { margin-block-start:-3.75%; }
+}
