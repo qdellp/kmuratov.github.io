@@ -1142,3 +1142,16 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 @media(max-height:490px) and (orientation:landscape){
  .motion .thesis{max-width:38%;font-size:clamp(13px,3.8vh,19px)}
 }
+
+
+/* Desktop cover zoom and cursor-follow parallax; the frame remains fixed. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #work .card .frame img, #work .card .tile-cover img {
+    transform: translate3d(var(--hover-x,0px),var(--hover-y,0px),0) scale(var(--hover-zoom,1));
+    transition: transform 650ms cubic-bezier(.22,1,.36,1);
+  }
+  #work .card .cover-hover img {
+    --hover-zoom:1.045;
+    transition: transform 420ms cubic-bezier(.2,.75,.25,1);
+  }
+}
