@@ -546,7 +546,7 @@
   const work = document.querySelector('#work');
   if (!work) return;
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  let active = null;
+  let active = null, mousePosition = null, frame = 0;
   function reset() {
     if (!active) return;
     active.classList.remove('cover-hover');
@@ -554,23 +554,37 @@
     active.style.removeProperty('--hover-y');
     active = null;
   }
-  work.addEventListener('pointermove', event => {
-    const cover = event.target.closest('.card .frame, .card .tile-cover');
-    if (!motion.matches || event.pointerType !== 'mouse' || !cover) return reset();
+  function update() {
+    if (!motion.matches || !mousePosition) return reset();
+    const event = mousePosition;
+    const target = document.elementFromPoint(event.clientX,event.clientY);
+    const cover = target?.closest('#work .card .frame, #work .card .tile-cover');
+    if (!cover || document.querySelector('dialog[open]')) return reset();
     if (active !== cover) { reset(); active = cover; active.classList.add('cover-hover'); }
     const rect = cover.getBoundingClientRect();
     const x = Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1));
     const y = Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1));
     const image = cover.querySelector('img');
     if (!image) return;
-    active.style.setProperty('--hover-x', (x*Math.min(12,image.offsetWidth*.018)).toFixed(2)+'px');
-    active.style.setProperty('--hover-y', (y*Math.min(10,image.offsetHeight*.018)).toFixed(2)+'px');
+    active.style.setProperty('--hover-x', (x*Math.min(6,image.offsetWidth*.009)).toFixed(2)+'px');
+    active.style.setProperty('--hover-y', (y*Math.min(5,image.offsetHeight*.009)).toFixed(2)+'px');
+  }
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') { mousePosition = null; return reset(); }
+    mousePosition = {clientX:event.clientX,clientY:event.clientY};
+    update();
   }, {passive:true});
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
+  }
+  window.addEventListener('scroll', schedule, {passive:true,capture:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  document.documentElement.addEventListener('pointerleave', () => { mousePosition = null; reset(); });
   work.addEventListener('pointerout', event => {
     if (active && !active.contains(event.relatedTarget)) reset();
   });
   work.addEventListener('pointerleave', reset);
   work.addEventListener('pointercancel', reset);
-  window.addEventListener('blur', reset);
+  window.addEventListener('blur', () => { mousePosition = null; reset(); });
   motion.addEventListener('change', reset);
 })();
