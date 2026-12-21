@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unitess — система для сертификации и испытаний · Константин Муратов</title>
+<meta name="description" content="Кейс UX/UI-дизайнера Константина Муратова. Как я спроектировал работу с заявками, дизайн-систему на Prime UI и интерактивный прототип Unitess.">
+<link rel="canonical" href="https://kmuratov.com/projects/unitess/">
+<meta property="og:url" content="https://kmuratov.com/projects/unitess/">
+<meta property="og:title" content="Unitess — система для сертификации и испытаний · Константин Муратов">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Кейс UX/UI-дизайнера Константина Муратова. Как я спроектировал работу с заявками, дизайн-систему на Prime UI и интерактивный прототип Unitess.">
+<meta property="og:image" content="https://kmuratov.com/preview/unitess.png">
+<link rel="stylesheet" href="unitess.css">
+</head><!--
+AnimateIcons (https://github.com/avijit07x/animateicons), commit 06faab6a218c9d730862528989834a9e2cb867b4.
+Lucide SVG shapes and motion keyframes adapted to native SVG/CSS for this portfolio.
+MIT License
+
+Copyright (c) 2025 Avijit Dey
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# Third-party notices
+
+AnimateIcons icons are based on icon shapes from the projects below. Their licenses say the copyright notice must stay with copies of the icons, so the notices are included here.
+
+## Lucide
+
+Source: https://github.com/lucide-icons/lucide
+
+```
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+### Feather
+
+Some Lucide icons are derived from Feather (https://github.com/feathericons/feather). Lucide lists them in its license file: https://github.com/lucide-icons/lucide/blob/main/LICENSE
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Hugeicons
+
+Source: https://github.com/hugeicons/hugeicons (the free `@hugeicons/core-free-icons` set)
+
+```
+MIT License
+
+Copyright (c) 2025 Hugeicons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+--><body>
+<nav class="dock" aria-label="Навигация по проекту">
+<div class="bar"><a href="../../index.html#work" class="back">К проектам</a><a href="../../index.html#top" class="brand" aria-label="На главную страницу"><span class="brand-name">K.Muratov</span><span class="brand-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="595" height="103" viewBox="0 0 595 103" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6026_155_nav)">
+<path d="M205.597 2.21597H229.661V100.42H205.597V2.21597ZM241.978 21.8484H271.026V100.409H295.224V21.8484H324.27V2.21597H241.978V21.8588V21.8484ZM360.996 60.9988H405.803V41.356H360.996V21.8484H407.468V2.21597H336.932V100.42H408.572V80.7769H360.996V60.9988ZM487.774 48.6908C482.332 45.8298 474.916 43.5305 465.51 41.772C460.714 40.8565 456.98 39.8577 454.307 38.7965C451.633 37.7354 449.717 36.4661 448.563 34.9886C447.408 33.5114 446.836 31.6282 446.836 29.3184C446.836 26.3637 448.052 23.9708 450.498 22.1293C452.944 20.2878 456.283 19.3618 460.527 19.3618C463.941 19.3618 466.863 20.0069 469.309 21.297C471.752 22.5871 473.687 24.3871 475.113 26.6967C476.361 28.715 477.141 31.1079 477.518 33.8236H501.454C500.8 27.2064 498.874 21.3802 495.65 16.3239C492.424 11.2571 487.93 7.26194 482.167 4.3592C476.404 1.45647 469.278 -9.40105e-05 460.798 -9.40105e-05C452.869 -9.40105e-05 446.045 1.2692 440.323 3.80779C434.602 6.34636 430.231 9.87334 427.184 14.3887C424.147 18.904 422.616 24.1684 422.616 30.1613C422.616 36.154 423.833 40.742 426.279 44.4771C428.724 48.2122 432.593 51.3022 437.898 53.7471C443.204 56.192 450.187 58.3354 458.853 60.1769C464.48 61.3734 468.693 62.601 471.503 63.8392C474.313 65.0876 476.205 66.4714 477.173 67.9903C478.14 69.5092 478.629 71.2885 478.629 73.3171C478.629 75.5333 478.056 77.3748 476.902 78.852C475.747 80.3295 474.095 81.4323 471.92 82.171C469.754 82.9098 467.103 83.2738 463.972 83.2738C460.101 83.2738 456.846 82.6288 454.223 81.3387C451.59 80.0485 449.499 78.155 447.928 75.6684C446.534 73.4524 445.609 70.8202 445.089 67.803H420.827C421.284 74.8985 423.251 81.0474 426.705 86.2494C430.159 91.4619 435.007 95.4985 441.228 98.3492C447.451 101.21 454.941 102.636 463.701 102.636C471.814 102.636 478.797 101.408 484.653 98.9734C490.51 96.5285 495.006 93.0224 498.137 88.4655C501.267 83.8981 502.839 78.4879 502.839 72.2143C502.839 67.1476 501.684 62.6739 499.385 58.7931C497.076 54.9227 493.205 51.552 487.765 48.6908H487.774ZM589.907 58.7828C587.598 54.9124 583.727 51.5415 578.285 48.6805C572.845 45.8192 565.427 43.5199 556.023 41.7617C551.227 40.8462 547.49 39.8474 544.817 38.7862C542.144 37.7249 540.23 36.4556 539.076 34.9783C537.921 33.5009 537.349 31.6177 537.349 29.3081C537.349 26.3534 538.565 23.9605 541.009 22.1189C543.454 20.2774 546.793 19.3514 551.038 19.3514C554.451 19.3514 557.374 19.9965 559.819 21.2866C562.265 22.5767 564.2 24.3765 565.626 26.6864C566.874 28.7047 567.654 31.0976 568.028 33.813H591.967C591.311 27.1961 589.388 21.3698 586.161 16.3134C582.937 11.2467 578.441 7.25152 572.678 4.34878C566.914 1.44607 559.788 -0.010498 551.309 -0.010498C543.382 -0.010498 536.558 1.25879 530.836 3.79737C525.113 6.33597 520.744 9.86293 517.695 14.3783C514.657 18.8937 513.129 24.1581 513.129 30.1508C513.129 36.1434 514.346 40.7317 516.789 44.4668C519.235 48.2019 523.106 51.2919 528.411 53.7368C533.717 56.1817 540.697 58.3249 549.364 60.1664C554.993 61.3629 559.206 62.5905 562.013 63.8286C564.823 65.0771 566.718 66.4609 567.686 67.9798C568.651 69.4989 569.142 71.2779 569.142 73.3068C569.142 75.5227 568.57 77.3643 567.415 78.8417C566.26 80.3192 564.605 81.422 562.43 82.1607C560.267 82.8992 557.613 83.2636 554.482 83.2636C550.612 83.2636 547.356 82.6185 544.733 81.3283C542.101 80.0382 540.012 78.1447 538.441 75.6581C537.047 73.4421 536.12 70.8099 535.6 67.7927H511.337C511.797 74.8882 513.762 81.0371 517.216 86.2391C520.67 91.4513 525.518 95.4882 531.741 98.3389C537.962 101.2 545.452 102.625 554.212 102.625C562.327 102.625 569.307 101.398 575.164 98.9632C581.023 96.5182 585.517 93.0119 588.647 88.455C591.78 83.8878 593.349 78.4776 593.349 72.204C593.349 67.1371 592.195 62.6635 589.895 58.7828H589.907ZM165.075 63.7664L129.11 2.21597H103.798V100.42H127.861V41.5016L163.681 100.42H189.128V2.21597H165.065V63.7664H165.075ZM24.0957 59.1261V2.43445H0.177734V59.1364C0.177734 83.1177 19.6949 102.636 43.6753 102.636C47.8262 102.636 51.8317 102.043 55.6291 100.95C37.4436 95.7378 24.0852 78.9771 24.0852 59.1364L24.0957 59.1261Z" fill="#0041D7"/>
+<path d="M87.1544 2.43457V69.5406C87.1544 80.3295 78.3737 89.1106 67.5851 89.1106C63.0804 89.1106 58.9398 87.5603 55.6313 85.0012C60.2505 81.422 63.2363 75.8351 63.2363 69.5511V2.43457H87.1544Z" fill="#6699FF"/>
+</g>
+<defs>
+<clipPath id="clip0_6026_155_nav">
+<rect width="594.047" height="103" fill="white"/>
+</clipPath>
+</defs>
+</svg></span></a>
+<button aria-expanded="false" aria-controls="sections" hidden>Разделы</button><noscript><a href="#results">Результат</a></noscript></div>
+<div class="menu-shell" id="sections" hidden><div class="menu-clip"><div class="menu"><a href="#start">Unitess</a><a href="#context">Контекст</a><a href="#brief">Задача</a><a href="#process">Процесс</a><a href="#architecture">Архитектура</a><a href="#wireframes">Карточка заявки</a><a href="#registry">Реестр заявок</a><a href="#system">Дизайн-система</a><a href="#tokens">Токены</a><a href="#export">Разбор ошибки</a><a href="#themes">Темы</a><a href="#components">Компоненты</a><a href="#prototype">Прототип</a><a href="#results">Результат</a><a href="#lessons">Выводы</a></div></div></div>
+</nav>
+<main>
+<header class="opening" id="start">
+<div class="kicker"><span class="label"><svg class="label-icon" data-icon="layout-dashboard" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="7" height="9" x="3" y="3" rx="1"/><rect class="piece p1" width="7" height="5" x="14" y="3" rx="1"/><rect class="piece p2" width="7" height="9" x="14" y="12" rx="1"/><rect class="piece p3" width="7" height="5" x="3" y="16" rx="1"/></svg><span>B2B-интерфейсы и дизайн-системы</span></span><span>2025 — 2026</span></div>
+<div class="headline"><h1 class="project-name"><span class="sr-only">Unitess</span><svg aria-hidden="true" focusable="false" width="595" height="103" viewBox="0 0 595 103" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6026_155)">
+<path d="M205.597 2.21597H229.661V100.42H205.597V2.21597ZM241.978 21.8484H271.026V100.409H295.224V21.8484H324.27V2.21597H241.978V21.8588V21.8484ZM360.996 60.9988H405.803V41.356H360.996V21.8484H407.468V2.21597H336.932V100.42H408.572V80.7769H360.996V60.9988ZM487.774 48.6908C482.332 45.8298 474.916 43.5305 465.51 41.772C460.714 40.8565 456.98 39.8577 454.307 38.7965C451.633 37.7354 449.717 36.4661 448.563 34.9886C447.408 33.5114 446.836 31.6282 446.836 29.3184C446.836 26.3637 448.052 23.9708 450.498 22.1293C452.944 20.2878 456.283 19.3618 460.527 19.3618C463.941 19.3618 466.863 20.0069 469.309 21.297C471.752 22.5871 473.687 24.3871 475.113 26.6967C476.361 28.715 477.141 31.1079 477.518 33.8236H501.454C500.8 27.2064 498.874 21.3802 495.65 16.3239C492.424 11.2571 487.93 7.26194 482.167 4.3592C476.404 1.45647 469.278 -9.40105e-05 460.798 -9.40105e-05C452.869 -9.40105e-05 446.045 1.2692 440.323 3.80779C434.602 6.34636 430.231 9.87334 427.184 14.3887C424.147 18.904 422.616 24.1684 422.616 30.1613C422.616 36.154 423.833 40.742 426.279 44.4771C428.724 48.2122 432.593 51.3022 437.898 53.7471C443.204 56.192 450.187 58.3354 458.853 60.1769C464.48 61.3734 468.693 62.601 471.503 63.8392C474.313 65.0876 476.205 66.4714 477.173 67.9903C478.14 69.5092 478.629 71.2885 478.629 73.3171C478.629 75.5333 478.056 77.3748 476.902 78.852C475.747 80.3295 474.095 81.4323 471.92 82.171C469.754 82.9098 467.103 83.2738 463.972 83.2738C460.101 83.2738 456.846 82.6288 454.223 81.3387C451.59 80.0485 449.499 78.155 447.928 75.6684C446.534 73.4524 445.609 70.8202 445.089 67.803H420.827C421.284 74.8985 423.251 81.0474 426.705 86.2494C430.159 91.4619 435.007 95.4985 441.228 98.3492C447.451 101.21 454.941 102.636 463.701 102.636C471.814 102.636 478.797 101.408 484.653 98.9734C490.51 96.5285 495.006 93.0224 498.137 88.4655C501.267 83.8981 502.839 78.4879 502.839 72.2143C502.839 67.1476 501.684 62.6739 499.385 58.7931C497.076 54.9227 493.205 51.552 487.765 48.6908H487.774ZM589.907 58.7828C587.598 54.9124 583.727 51.5415 578.285 48.6805C572.845 45.8192 565.427 43.5199 556.023 41.7617C551.227 40.8462 547.49 39.8474 544.817 38.7862C542.144 37.7249 540.23 36.4556 539.076 34.9783C537.921 33.5009 537.349 31.6177 537.349 29.3081C537.349 26.3534 538.565 23.9605 541.009 22.1189C543.454 20.2774 546.793 19.3514 551.038 19.3514C554.451 19.3514 557.374 19.9965 559.819 21.2866C562.265 22.5767 564.2 24.3765 565.626 26.6864C566.874 28.7047 567.654 31.0976 568.028 33.813H591.967C591.311 27.1961 589.388 21.3698 586.161 16.3134C582.937 11.2467 578.441 7.25152 572.678 4.34878C566.914 1.44607 559.788 -0.010498 551.309 -0.010498C543.382 -0.010498 536.558 1.25879 530.836 3.79737C525.113 6.33597 520.744 9.86293 517.695 14.3783C514.657 18.8937 513.129 24.1581 513.129 30.1508C513.129 36.1434 514.346 40.7317 516.789 44.4668C519.235 48.2019 523.106 51.2919 528.411 53.7368C533.717 56.1817 540.697 58.3249 549.364 60.1664C554.993 61.3629 559.206 62.5905 562.013 63.8286C564.823 65.0771 566.718 66.4609 567.686 67.9798C568.651 69.4989 569.142 71.2779 569.142 73.3068C569.142 75.5227 568.57 77.3643 567.415 78.8417C566.26 80.3192 564.605 81.422 562.43 82.1607C560.267 82.8992 557.613 83.2636 554.482 83.2636C550.612 83.2636 547.356 82.6185 544.733 81.3283C542.101 80.0382 540.012 78.1447 538.441 75.6581C537.047 73.4421 536.12 70.8099 535.6 67.7927H511.337C511.797 74.8882 513.762 81.0371 517.216 86.2391C520.67 91.4513 525.518 95.4882 531.741 98.3389C537.962 101.2 545.452 102.625 554.212 102.625C562.327 102.625 569.307 101.398 575.164 98.9632C581.023 96.5182 585.517 93.0119 588.647 88.455C591.78 83.8878 593.349 78.4776 593.349 72.204C593.349 67.1371 592.195 62.6635 589.895 58.7828H589.907ZM165.075 63.7664L129.11 2.21597H103.798V100.42H127.861V41.5016L163.681 100.42H189.128V2.21597H165.065V63.7664H165.075ZM24.0957 59.1261V2.43445H0.177734V59.1364C0.177734 83.1177 19.6949 102.636 43.6753 102.636C47.8262 102.636 51.8317 102.043 55.6291 100.95C37.4436 95.7378 24.0852 78.9771 24.0852 59.1364L24.0957 59.1261Z" fill="#0041D7"/>
+<path d="M87.1544 2.43457V69.5406C87.1544 80.3295 78.3737 89.1106 67.5851 89.1106C63.0804 89.1106 58.9398 87.5603 55.6313 85.0012C60.2505 81.422 63.2363 75.8351 63.2363 69.5511V2.43457H87.1544Z" fill="#6699FF"/>
+</g>
+<defs>
+<clipPath id="clip0_6026_155">
+<rect width="594.047" height="103" fill="white"/>
+</clipPath>
+</defs>
+</svg></h1><p>Система для обработки заявок и лабораторных исследований</p></div>
+<figure class="slot wide hero" id="image-01" data-slot="01"><img src="images/slide-01.webp" width="2047" height="1152" alt="Обзор системы Unitess" loading="eager" decoding="async"><figcaption><span>Кадр 01</span>Обзор системы Unitess</figcaption></figure>
+<div class="intro columns"><div><p class="lead">Я спроектировал интерфейс для органа по сертификации. В нём сотрудники ведут заявку от первого обращения до выдачи результата.</p><p class="intro-tail">Для продукта я собрал дизайн-систему со светлой и тёмной темами и связал все разделы в интерактивном прототипе с условной логикой.</p></div>
+<dl class="rows facts"><div><dt>Моя роль</dt><dd>UX/UI-дизайнер</dd></div><div><dt>Период</dt><dd>Июнь 2025 — сентябрь 2026</dd></div><div><dt>Область</dt><dd>Сертификация и лабораторные испытания</dd></div><div><dt>Инструменты</dt><dd>Figma, Figma Variables, Tokens Studio, Prime UI</dd></div></dl></div>
+</header>
+
+<section id="context" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="users" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path class="piece p1" d="M16 3.128a4 4 0 0 1 0 7.744"/><path class="piece p2" d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle class="piece p3" cx="9" cy="7" r="4"/></svg><span>Контекст</span></p><h2>Одна заявка, четыре роли</h2></div>
+
+<div class="columns"><div class="prose"><p>Приёмная проверяет документы, лаборатория проводит исследования, руководитель утверждает результат. На каждом этапе сотруднику важно видеть, что уже сделано и какое действие доступно дальше.</p>
+<p>Эта же структура легла в основу второго B2B-продукта компании. Его настраивают под каждого заказчика, поэтому решения должны переноситься между внедрениями.</p></div>
+<dl class="rows "><div><dt>Приёмная</dt><dd>Регистрирует обращения, проверяет комплект документов и переписывается с заявителем.</dd></div><div><dt>Лаборатория</dt><dd>Работает с очередью задач, проводит исследования и вносит результаты измерений.</dd></div><div><dt>Руководитель</dt><dd>Следит за загрузкой и сроками, распределяет задачи и утверждает результаты.</dd></div><div><dt>Администратор</dt><dd>Настраивает справочники, права доступа и параметры системы.</dd></div></dl></div>
+</section>
+
+<section id="brief" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="target" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle class="piece p0" cx="12" cy="12" r="10"/><circle class="piece p1" cx="12" cy="12" r="6"/><circle class="piece p2" cx="12" cy="12" r="2"/></svg><span>Задача</span></p><h2>Общий интерфейс для двух продуктов</h2></div>
+
+<div class="columns"><div><h3>Что требовалось</h3><ul class="lines"><li>Связать подачу, проверку и распределение заявок с исследованиями и выдачей результатов.</li><li>Настроить рабочее пространство каждой роли в рамках одного интерфейса.</li><li>Сделать большие таблицы удобными для ежедневной работы.</li><li>Адаптировать систему под новых заказчиков без отдельных версий библиотеки.</li></ul></div>
+<div><h3>Ограничения</h3><ul class="lines"><li>В основе обоих продуктов должна остаться библиотека Prime UI.</li><li>Светлая и тёмная темы должны использовать один набор переменных.</li><li>Внешний вид компонентов можно менять только через переменные, без правок кода фронтенда.</li><li>Я работал над двумя продуктами один, поэтому важно было сократить время на поддержку библиотеки.</li></ul></div></div>
+</section>
+
+<section id="process" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="list-todo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M13 5h8"/><path class="piece p1" d="M13 12h8"/><path class="piece p2" d="M13 19h8"/><path class="piece p3" d="m3 17 2 2 4-4" stroke-dasharray="9" stroke-dashoffset="0"/><rect class="piece p4" x="3" y="4" width="6" height="6" rx="1"/></svg><span>Процесс</span></p><h2>От сценария до приёмки</h2></div>
+<ol class="steps"><li><svg class="step-icon" data-icon="list-todo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M13 5h8"/><path class="piece p1" d="M13 12h8"/><path class="piece p2" d="M13 19h8"/><path class="piece p3" d="m3 17 2 2 4-4" stroke-dasharray="9" stroke-dashoffset="0"/><rect class="piece p4" x="3" y="4" width="6" height="6" rx="1"/></svg><h3><span class="step-number">01</span><span>Сценарии</span></h3><p>Разобрал рабочий день каждой роли. Выяснил, какие решения принимают сотрудники и где теряют время.</p></li><li><svg class="step-icon" data-icon="workflow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="8" height="8" x="3" y="3" rx="2"/><path class="piece p1" d="M7 11v4a2 2 0 0 0 2 2h4" stroke-dasharray="13" stroke-dashoffset="0"/><rect class="piece p2" width="8" height="8" x="13" y="13" rx="2"/></svg><h3><span class="step-number">02</span><span>Архитектура</span></h3><p>Составил карту разделов, описал статусы заявки и собрал матрицу прав доступа.</p></li><li><svg class="step-icon" data-icon="layout-template" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="18" height="7" x="3" y="3" rx="1"/><rect class="piece p1" width="9" height="7" x="3" y="14" rx="1"/><rect class="piece p2" width="5" height="7" x="16" y="14" rx="1"/></svg><h3><span class="step-number">03</span><span>Вайрфреймы</span></h3><p>Распределил данные между таблицей и карточкой заявки, проверил плотность информации.</p></li><li><svg class="step-icon" data-icon="mouse-pointer-click" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M14 4.1 12 6"/><path class="piece p1" d="m5.1 8-2.9-.8"/><path class="piece p2" d="m6 12-1.9 2"/><path class="piece p3" d="M7.2 2.2 8 5.1"/><path class="piece p4" d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg><h3><span class="step-number">04</span><span>Прототип</span></h3><p>Связал экраны в Figma. Добавил переменные и условия, чтобы проверить поведение интерфейса.</p></li><li><svg class="step-icon" data-icon="component" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path class="piece p1" d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path class="piece p2" d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path class="piece p3" d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg><h3><span class="step-number">05</span><span>Визуальная система</span></h3><p>Собрал компоненты, настроил токены и две темы оформления.</p></li><li><svg class="step-icon" data-icon="clipboard-check" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="8" height="4" x="8" y="2" rx="1" ry="1"/><path class="piece p1" d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path class="piece p2" d="m9 14 2 2 4-4" stroke-dasharray="10" stroke-dashoffset="0"/></svg><h3><span class="step-number">06</span><span>Приёмка</span></h3><p>На тестовом стенде сверил реализацию с макетами через инспектор браузера и отследил исправления.</p></li></ol>
+<p class="note">Сначала я проверял логику на схематичных экранах. Так можно было показать сценарий заказчику до начала разработки и сразу внести изменения.</p>
+</section>
+
+<section id="architecture" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="workflow" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="8" height="8" x="3" y="3" rx="2"/><path class="piece p1" d="M7 11v4a2 2 0 0 0 2 2h4" stroke-dasharray="13" stroke-dashoffset="0"/><rect class="piece p2" width="8" height="8" x="13" y="13" rx="2"/></svg><span>Архитектура</span></p><h2>Как заявка проходит через систему</h2></div>
+
+<p class="summary">На каждом этапе меняются статус заявки и доступные действия. Сама заявка остаётся одной и той же.</p>
+<figure class="slot wide" id="image-02" data-slot="02"><img src="images/slide-02.webp" width="2048" height="1330" alt="Карта разделов и статусы заявки" loading="lazy" decoding="async"><figcaption><span>Кадр 02</span>Карта разделов и статусы заявки</figcaption></figure>
+<div class="columns detail-copy"><p>Роль определяет, какие разделы и данные видит сотрудник. Статус заявки задаёт, какие поля он может изменить и какие действия выполнить.</p><p>Справочники и настройки я вынес в отдельный раздел. Они нужны администратору и не занимают место в ежедневной работе с заявками.</p></div>
+</section>
+
+<section id="wireframes" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="layout-template" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="18" height="7" x="3" y="3" rx="1"/><rect class="piece p1" width="9" height="7" x="3" y="14" rx="1"/><rect class="piece p2" width="5" height="7" x="16" y="14" rx="1"/></svg><span>Вайрфреймы</span></p><h2>Карточка заявки</h2></div>
+
+<p class="summary">В карточке я собрал сведения о заказчике, ходе работ и оплате. Ниже разместил группы средств измерений и документы. Подробные данные по приборам и историю событий вынес во вкладки.</p>
+<div class="pair"><figure class="slot " id="image-03" data-slot="03"><img src="images/slide-03.webp" width="2048" height="1308" alt="Карточка заявки · Вайрфрейм" loading="lazy" decoding="async"><figcaption><span>Кадр 03</span>Карточка заявки · Вайрфрейм</figcaption></figure><figure class="slot " id="image-04" data-slot="04"><img src="images/slide-04.webp" width="2048" height="1308" alt="Карточка заявки · Финальный экран" loading="lazy" decoding="async"><figcaption><span>Кадр 04</span>Карточка заявки · Финальный экран</figcaption></figure></div>
+</section>
+
+<section id="registry" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="table" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M12 3v18"/><rect class="piece p1" width="18" height="18" x="3" y="3" rx="2"/><path class="piece p2" d="M3 9h18"/><path class="piece p3" d="M3 15h18"/></svg><span>Работа с данными</span></p><h2>Реестр заявок</h2></div>
+
+<p class="summary">В реестре сотрудник видит дату регистрации, количество средств измерений, оплату и ход работ по каждой заявке. Для сравнения записей ему достаточно просмотреть строки таблицы.</p>
+<figure class="slot wide" id="image-05" data-slot="05"><img src="images/slide-05.webp" width="2048" height="1330" alt="Реестр заявок и групповые действия" loading="lazy" decoding="async"><figcaption><span>Кадр 05</span>Реестр заявок и групповые действия</figcaption></figure>
+<div class="detail-copy"><dl class="rows long"><div><dt>Плотность данных</dt><dd>Сделал строки компактными и закрепил заголовки столбцов, чтобы при прокрутке оставался виден контекст.</dd></div><div><dt>Сохранённые выборки</dt><dd>Настройки фильтров можно сохранить как представление и на следующий день сразу открыть нужную выборку.</dd></div><div><dt>Групповые действия</dt><dd>При выборе нескольких строк рядом с таблицей появляются число выбранных заявок и доступные действия. Например, можно подготовить документ сразу для нескольких заявок.</dd></div><div><dt>Состояния таблицы</dt><dd>Проработал загрузку, пустую выдачу, ошибку и частичный доступ к данным в зависимости от роли.</dd></div></dl></div>
+</section>
+
+<section id="system" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="component" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path class="piece p1" d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path class="piece p2" d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path class="piece p3" d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg><span>Дизайн-система</span></p><h2>Компоненты на основе Prime UI</h2></div>
+
+<div class="columns"><div class="prose"><p>Библиотека Prime UI задавала базовое поведение элементов. Для специфических сценариев продукта я добавил собственные компоненты и сохранил возможность обновлять библиотеку.</p>
+<p>Главное правило — сохранять типы переменных в общей коллекции. От них зависят все экраны обоих продуктов.</p></div>
+<dl class="rows "><div><dt>Основа</dt><dd>Базовые компоненты и их поведение в Prime UI</dd></div><div><dt>Расширение</dt><dd>Более 40 собственных компонентов</dd></div><div><dt>Оформление</dt><dd>Все изменения через переменные Figma</dd></div><div><dt>Темы</dt><dd>Светлая и тёмная из одного набора переменных</dd></div></dl></div>
+<figure class="slot wide" id="image-06" data-slot="06"><img src="images/slide-06.webp" width="2048" height="1330" alt="Библиотека компонентов Prime UI" loading="lazy" decoding="async"><figcaption><span>Кадр 06</span>Библиотека компонентов Prime UI</figcaption></figure>
+</section>
+
+<section id="tokens" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="sliders-horizontal" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M10 5H3" initial="normal"/><path class="piece p1" d="M21 5h-7" initial="normal"/><path class="piece p2" d="M12 19H3" initial="normal"/><path class="piece p3" d="M21 19h-5" initial="normal"/><path class="piece p4" d="M21 12h-9" initial="normal"/><path class="piece p5" d="M8 12H3" initial="normal"/><path class="piece p6" d="M14 3v4" initial="normal"/><path class="piece p7" d="M16 17v4" initial="normal"/><path class="piece p8" d="M8 10v4" initial="normal"/></svg><span>Токены</span></p><h2>От переменной в Figma до интерфейса</h2></div>
+
+<ol class="pipeline"><li style="--index:0"><span class="pipeline-node"><svg class="pipeline-icon" data-icon="blocks" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect class="piece p1" x="14" y="2" width="8" height="8" rx="1"/></svg><span>Prime UI</span></span><svg class="pipeline-arrow" data-icon="arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M5 12h14"/><path class="piece p1" d="m12 5 7 7-7 7"/></svg></li><li style="--index:1"><span class="pipeline-node"><svg class="pipeline-icon" data-icon="figma" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path class="piece p1" d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path class="piece p2" d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/><path class="piece p3" d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path class="piece p4" d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/></svg><span>Figma Variables</span></span><svg class="pipeline-arrow" data-icon="arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M5 12h14"/><path class="piece p1" d="m12 5 7 7-7 7"/></svg></li><li style="--index:2"><span class="pipeline-node"><svg class="pipeline-icon" data-icon="layers" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path class="piece p1" d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path class="piece p2" d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>Tokens Studio</span></span><svg class="pipeline-arrow" data-icon="arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M5 12h14"/><path class="piece p1" d="m12 5 7 7-7 7"/></svg></li><li style="--index:3"><span class="pipeline-node"><svg class="pipeline-icon" data-icon="code" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="m8 6-6 6 6 6" initial="normal"/><path class="piece p1" d="m16 18 6-6-6-6" initial="normal"/></svg><span>JSON</span></span><svg class="pipeline-arrow" data-icon="arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M5 12h14"/><path class="piece p1" d="m12 5 7 7-7 7"/></svg></li><li style="--index:4"><span class="pipeline-node"><svg class="pipeline-icon" data-icon="monitor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect class="piece p0" width="20" height="14" x="2" y="3" rx="2"/><line class="piece p1" x1="8" x2="16" y1="21" y2="21"/><line class="piece p2" x1="12" x2="12" y1="17" y2="21"/></svg><span>Продукт</span></span></li></ol>
+<div class="columns"><div class="prose"><p>Я создаю и меняю токены в Figma. Tokens Studio использую только для экспорта в JSON. Так у команды есть одно место, где задаются значения.</p><p>Когда нужно обновить оформление, я меняю переменную. Разработчики подключают обновлённый JSON без правок кода компонентов.</p></div>
+<table><thead><tr><th>Группа</th><th>Пример</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>Базовые цвета</td><td><code>color.base.*</code></td><td>Исходная палитра</td></tr>
+<tr><td>Семантические цвета</td><td><code>color.surface.*</code></td><td>Переключение тем</td></tr>
+<tr><td>Типографика</td><td><code>font.size.*</code></td><td>Размеры текста</td></tr>
+<tr><td>Отступы</td><td><code>space.*</code></td><td>Сетка отступов</td></tr>
+<tr><td>Границы</td><td><code>border.radius.*</code></td><td>Радиусы скругления</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="export" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="bug" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M12 20v-9"/><path class="piece p1" d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/><path class="piece p2" d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/><path class="piece p3" d="M14.12 3.88 16 2"/><path class="piece p4" d="m8 2 1.88 1.88"/><path class="piece p5" d="M3 5a4 4 0 0 0 3.55 3.97"/><path class="piece p6" d="M6 13H2"/><path class="piece p7" d="M3 21a4 4 0 0 1 3.81-4"/><path class="piece p8" d="M21 5a4 4 0 0 1-3.55 3.97"/><path class="piece p9" d="M22 13h-4"/><path class="piece p10" d="M21 21a4 4 0 0 0-3.81-4"/></svg><span>Разбор ошибки</span></p><h2>Почему у вкладок появилась рамка</h2></div>
+
+<p class="summary">У вкладок вместо нижней линии появилась обводка со всех сторон. Я проверил стили вкладок и нашёл причину в экспорте токенов. Через него проходят стили всего продукта.</p>
+<dl class="numbers"><div><dt>числовых переменных плагин Tokens Studio перевёл в rem с базой 16. Под пересчёт попали даже безразмерные значения.</dt><dd>1 235</dd></div><div><dt>значения font-weight исказились. Например, 600 превратилось в 37.5rem, и браузер показывал обычное начертание.</dt><dd>62</dd></div><div><dt>токена с сокращённой записью CSS разбились на четыре значения по сторонам. Prime UI ожидала одно значение.</dt><dd>24</dd></div></dl>
+<dl class="rows long choices"><div><dt>Изменить переменные в Figma</dt><dd>Составное значение нельзя записать в числовую переменную. Пришлось бы менять типы в коллекции, от которой зависят все экраны.</dd></div><div><dt>Изменить код компонентов</dt><dd>После каждого экспорта разработчикам пришлось бы снова исправлять последствия преобразования в самом продукте.</dd></div><div><dt>Решение — обработать JSON</dt><dd>Между экспортом и передачей файла в разработку добавили шаг обработки. Препроцессор по карте путей собирает составные значения и возвращает числам исходный вид.</dd></div></dl>
+<p class="note">Библиотека в Figma и код продукта остались прежними. Дизайнеры работают с теми же переменными, а разработчики получают корректный JSON.</p>
+</section>
+
+<section id="themes" class="chapter theme-comparison">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="sun-moon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M12 2v2"/><path class="piece p1" d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path class="piece p2" d="M16 12a4 4 0 0 0-4-4"/><path class="piece p3" d="m19 5-1.256 1.256"/><path class="piece p4" d="M20 12h2"/></svg><span>Темы</span></p><h2>Один экран в двух темах</h2></div>
+
+<p class="summary">При смене темы меняются значения семантических переменных. Я использую один макет для обоих вариантов. Ниже — одна и та же карточка стандартного образца.</p>
+<div class="pair"><figure class="slot light" id="image-07" data-slot="07"><img src="images/slide-07.webp" width="2048" height="1308" alt="Светлая тема" loading="lazy" decoding="async"><figcaption><span>Кадр 07</span>Светлая тема</figcaption></figure><figure class="slot night" id="image-08" data-slot="08"><img src="images/slide-08.webp" width="2048" height="1297" alt="Тёмная тема" loading="lazy" decoding="async"><figcaption><span>Кадр 08</span>Тёмная тема</figcaption></figure></div>
+</section>
+
+<section id="components" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="blocks" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect class="piece p1" x="14" y="2" width="8" height="8" rx="1"/></svg><span>Компоненты</span></p><h2>Элементы для лабораторных задач</h2></div>
+
+<p class="summary">Для сценариев, которых не было в Prime UI, я спроектировал собственные компоненты. Варианты каждого из них соответствуют конкретным действиям сотрудников.</p>
+<div class="pair"><figure class="slot " id="image-09" data-slot="09"><img src="images/slide-09.webp" width="2048" height="1330" alt="Варианты компонента и его состояния" loading="lazy" decoding="async"><figcaption><span>Кадр 09</span>Варианты компонента и его состояния</figcaption></figure><figure class="slot " id="image-10" data-slot="10"><img src="images/slide-10.webp" width="2048" height="1330" alt="Ввод результатов измерений" loading="lazy" decoding="async"><figcaption><span>Кадр 10</span>Ввод результатов измерений</figcaption></figure></div>
+<div class="detail-copy"><dl class="rows long"><div><dt>Состояния</dt><dd>Показал, как выглядит компонент в покое, при наведении, в фокусе, при нажатии, при ошибке и когда он недоступен.</dd></div><div><dt>Переменные</dt><dd>Размеры и отступы связал с переменными. Цвета меняются вместе с темой.</dd></div><div><dt>Правила применения</dt><dd>Рядом с компонентом указал, когда он подходит и в каких случаях стоит выбрать другой вариант.</dd></div></dl></div>
+</section>
+
+<section id="prototype" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="mouse-pointer-click" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M14 4.1 12 6"/><path class="piece p1" d="m5.1 8-2.9-.8"/><path class="piece p2" d="m6 12-1.9 2"/><path class="piece p3" d="M7.2 2.2 8 5.1"/><path class="piece p4" d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg><span>Прототип</span></p><h2>Как проверить весь сценарий до разработки</h2></div>
+
+<div class="columns"><p>Прототип охватывает все разделы. Он сохраняет введённые данные, меняет статус заявки и показывает доступные действия в зависимости от её состояния.</p>
+<p>На встречах с заказчиком я мог пройти весь путь заявки без участия разработчиков. Ошибки в логике удавалось заметить и исправить ещё в макете.</p></div>
+<figure class="slot wide" id="image-11" data-slot="11"><img src="images/slide-11.webp" width="2048" height="1330" alt="Связи интерактивного прототипа" loading="lazy" decoding="async"><figcaption><span>Кадр 11</span>Связи интерактивного прототипа</figcaption></figure><p class="caption">На схеме основных разделов показано около 5% всех связей прототипа.</p>
+</section>
+
+<section id="results" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="chart-no-axes-combined" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M4 18.463V21"/><path class="piece p1" d="M8 14.656V21"/><path class="piece p2" d="M12 16v5"/><path class="piece p3" d="M16 14.639V21"/><path class="piece p4" d="M20 10.656V21"/><path class="piece p5" d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/></svg><span>Результат</span></p><h2>Новый экран за пару часов вместо трёх дней</h2></div>
+
+<dl class="numbers"><div><dt>экранов административного интерфейса</dt><dd>300+</dd></div><div><dt>уникальных компонентов в работе</dt><dd>460</dd></div><div><dt>темы из одного набора переменных</dt><dd>2</dd></div></dl>
+<div class="columns"><p>Новые экраны можно собирать из готовых компонентов. Для изменения оформления достаточно обновить переменные.</p><p>Для нового заказчика команда настраивает общую дизайн-систему. Расхождения между макетами и реализацией исправляем на приёмке, до выпуска обновления.</p></div>
+</section>
+
+<section id="lessons" class="chapter ">
+<div class="section-head"><p class="label"><svg class="label-icon" data-icon="lightbulb" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="piece p0" d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path class="piece p1" d="M9 18h6"/><path class="piece p2" d="M10 22h4"/></svg><span>Выводы</span></p><h2>Что я сделал бы иначе</h2></div>
+<dl class="rows long"><div><dt>Структура переменных</dt><dd>Зафиксировал бы структуру коллекций и типы переменных до сборки первых экранов. Позже каждую правку приходится проверять во всей библиотеке.</dd></div><div><dt>Документация</dt><dd>Начал бы описывать правила применения компонентов сразу. Тогда у второго дизайнера уже были бы ориентиры для работы с библиотекой.</dd></div><div><dt>Работа с токенами</dt><dd>В начале каждой итерации согласовывал бы с командой единый порядок изменения, экспорта и проверки токенов.</dd></div></dl>
+<p class="privacy">Кейс обезличен. Названия организаций, данные в таблицах и реквизиты заменены. Структура интерфейса и принятые проектные решения сохранены.</p>
+</section>
+</main>
+<footer id="contacts" tabindex="-1">
+<div class="contact-scene">
+<canvas aria-hidden="true" id="sky"></canvas>
+<div class="contact-content">
+<div class="contact-role">
+<svg aria-hidden="true" fill="none" height="34" stroke="currentColor" stroke-width="1.5" viewbox="0 0 34 34" width="34">
+<circle cx="17" cy="17" r="15"></circle><circle cx="17" cy="17" r="10"></circle><circle cx="17" cy="17" r="5"></circle>
+</svg>
+<p>Константин Муратов<br/>Продуктовый и веб-дизайнер</p>
+</div>
+<div class="contact-intro">
+<h2>Обсудим вакансию<br/>или проект?</h2>
+<p>Рассматриваю удалённую работу в продуктовой команде. Также беру отдельные проекты.</p>
+<a href="https://t.me/KMurat0v">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M2.2 10.2 20.6 3c1.4-.54 2.1.1 1.8 1.7L19.6 20c-.2 1.2-1.1 1.5-2.1.8l-6.8-5.1c-.7-.5-.7-1 .1-1.8l7.2-7c.4-.4.1-.7-.4-.4L8 12.6c-.7.4-1.2.5-2 .2l-3.8-1.2c-1.1-.3-1.1-1 0-1.4Z" fill="currentColor" stroke="none"></path></svg>
+<span>Написать в Telegram</span>
+</a>
+</div><div class="contact-mail">
+<h3>Почта</h3>
+<a href="mailto:hello@kmuratov.com" id="email">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="15" rx="3" width="20" x="2" y="4.5"></rect><path d="m3 6 7.8 6.1a2 2 0 0 0 2.4 0L21 6"></path></svg>
+<span>hello@kmuratov.com</span>
+</a>
+<button hidden="" id="copy">Скопировать адрес</button><p id="feedback" role="status"></p></div>
+<div aria-labelledby="contact-links" class="contact-channels" role="group">
+<h3 id="contact-links">Портфолио</h3>
+<a href="https://www.behance.net/Sterax/">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M1 5h6c5.1 0 5.7 5.4 2.6 6.6C13 12.5 13 19 7.3 19H1Zm3 2.4v3.2h2.7c2.6 0 2.6-3.2 0-3.2Zm0 5.4v3.8h3c2.8 0 2.8-3.8 0-3.8ZM15 5h6v1.8h-6ZM23 14.7h-7.4c.1 2.9 3.8 3.3 4.7 1.6h2.5c-1.4 4.8-9.9 4.1-9.9-2.3 0-7.4 10.4-7.6 10.1.7Zm-7.4-1.9h4.6c-.3-2.9-4.1-2.9-4.6 0Z" fill="currentColor" fill-rule="evenodd" stroke="none"></path></svg>
+<span>Behance</span>
+</a>
+<a href="https://designer.ru/user/1708798780/?pro=Y">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 3 13 3 2 7-5 5-7-2L3 3Zm0 0 6 6m4 9 2.5 3 6-6-3.5-2"></path><circle cx="10.5" cy="10.5" r="2"></circle></svg>
+<span>designer.ru</span>
+</a>
+</div>
+<div aria-labelledby="contact-cv" class="resumes" role="group">
+<h3 id="contact-cv" tabindex="-1">Резюме</h3>
+<a href="https://hh.ru/resume/9e9ea4feff0d00e9a60039ed1f6e6839385277">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M9 12h6m-6 4h6"></path></svg>
+<span>Продуктовый дизайн на hh.ru</span>
+</a>
+<a href="https://hh.ru/resume/bdfe6956ff1148d6fd0039ed1f335230434651">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M9 12h6m-6 4h6"></path></svg>
+<span>Веб-дизайн на hh.ru</span>
+</a>
+</div>
+</div>
+<div class="edges"><small>kmuratov.com</small><small>2026</small></div>
+<svg aria-label="K.MURATOV" class="contact-brand" fill="none" role="img" stroke="currentColor" stroke-linejoin="round" stroke-width="13" viewbox="0 0 967 143">
+<path d="M7 3V143M83 3 21 73 85 143"></path>
+<circle cx="107" cy="134" fill="currentColor" r="9" stroke="none"></circle>
+<path d="M139 143V10L195 132 251 10V143"></path>
+<path d="M278 3V91C278 156 376 156 376 91V3"></path>
+<path d="M405 143V10H451C508 10 508 82 451 82H427L494 147"></path>
+<path d="M511 146 566 10 620 146M527 104H604"></path>
+<path d="M610 10H705M658 10V143"></path>
+<circle cx="776" cy="74" r="66"></circle>
+<path d="M852 3 907 139 961 3"></path>
+</svg>
+</div>
+</footer>
+<script src="unitess.js"></script>
+</body></html>
