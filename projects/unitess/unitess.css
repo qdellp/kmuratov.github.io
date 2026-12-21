@@ -606,7 +606,7 @@ html{overflow-x:clip}
   transform: translate(-50%,12px);
   transition: transform 320ms cubic-bezier(.22,1,.36,1), opacity 200ms ease, visibility 0s 200ms;
 }
- .case-contact:not(.obstructs) {
+ .dock[data-project-logo] + .case-contact:not(.obstructs) {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
