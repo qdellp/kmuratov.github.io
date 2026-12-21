@@ -1151,7 +1151,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
     transition: transform 650ms cubic-bezier(.22,1,.36,1);
   }
   #work .card .cover-hover img {
-    --hover-zoom:1.045;
+    --hover-zoom:1.0225;
     transition: transform 420ms cubic-bezier(.2,.75,.25,1);
   }
 }
