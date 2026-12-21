@@ -563,3 +563,8 @@ html{overflow-x:clip}
 
 /* Subtle outline for wireframe and final UI comparison. */
 #image-03 img,#image-04 img{outline:1px solid #e1e3e5;outline-offset:-1px}
+
+/* Match the home page experience container, including mobile gutters. */
+:root{--pad:4vw;--width:min(calc(100% - 2 * var(--pad)),1180px)}
+@media(max-width:767px){:root{--pad:16px}}
+#image-01.slot.hero{width:100%;max-width:100%;left:auto;transform:none;margin-inline:0}
