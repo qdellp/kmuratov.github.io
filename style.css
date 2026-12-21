@@ -1178,3 +1178,6 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 
 .contact-link{bottom:20px}
 @media(max-width:767px){html:not(.locked) nav.in-work:not(.keyboard) + .contact-link{bottom:12px}}
+
+/* Balance the visual whitespace around the designer introduction. */
+@media (min-width:768px){main > .intro + #work{margin-top:calc(var(--gap) + 72px)}}
