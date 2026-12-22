@@ -672,3 +672,8 @@ html{overflow-x:clip}
 @media(min-width:1000px) and (min-height:720px){
   #contacts .contact-intro h2{font-size:clamp(36px,3.55vw,48px);line-height:1.04}
 }
+
+/* Keep the case footer in the same stable mobile document flow. */
+@media (max-width:767px), (hover:none) and (pointer:coarse) {
+  #contacts { min-height:100vh; min-height:100lvh; }
+}

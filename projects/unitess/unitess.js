@@ -289,9 +289,15 @@
     if (!frame && !document.hidden) frame=requestAnimationFrame(draw);
   }
   const clamp=value=>Math.max(0,Math.min(1,value));
+  const stableViewport=matchMedia('(max-width:767px), (hover:none) and (pointer:coarse)');
+  const viewportProbe=document.createElement('span');
+  viewportProbe.setAttribute('aria-hidden','true');
+  viewportProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  footer.append(viewportProbe);
   function draw(now) {
     frame=0;
-    const t=clamp((footer.getBoundingClientRect().top/innerHeight-.06)/(.78-.06));
+    const viewportHeight=stableViewport.matches ? viewportProbe.clientHeight || innerHeight : innerHeight;
+    const t=clamp((footer.getBoundingClientRect().top/viewportHeight-.06)/(.78-.06));
     const target=reduced.matches ? 0 : t*t*(3-2*t);
     const dt=Math.min(64,Math.max(0,now-last));last=now;
     elapsed+=dt/1000;

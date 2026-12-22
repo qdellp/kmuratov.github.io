@@ -1234,3 +1234,18 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 @media(max-width:767px) and (prefers-reduced-motion:no-preference){
   .interactive .stack .card.lead .frame{transition:scale 420ms var(--ease)}
 }
+
+/* Mobile browser chrome must not resize the document when it collapses.
+   The large viewport keeps the full-screen art covered even with bars hidden. */
+@media (max-width:767px), (hover:none) and (pointer:coarse) {
+  .stage { height:100vh; height:100lvh; }
+  .motion #top { height:210vh; height:calc(100lvh + 110svh); }
+  #about, .experience, #contacts { min-height:100vh; min-height:100lvh; }
+}
+@media (min-width:768px) and (hover:none) and (pointer:coarse) {
+  #work { max-width:128vh; max-width:128lvh; }
+}
+@media (max-height:490px) and (orientation:landscape) {
+  #work { max-width:112vh; max-width:112lvh; }
+  .card .frame { max-height:85vh; max-height:85lvh; }
+}

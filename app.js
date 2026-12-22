@@ -26,6 +26,7 @@
   const caseButton = $('.nav-case');
   const caseTitle = $('.nav-title'), thumb = $('.nav-thumb');
   const mobile = matchMedia('(max-width:767px)');
+  const stableViewport = matchMedia('(max-width:767px), (hover:none) and (pointer:coarse)');
   const clamp = value => Math.max(0, Math.min(1, value));
   function ramp(value, from, to) {
     const t = clamp((value - from) / (to - from));
@@ -52,8 +53,8 @@
   let shrink = 1, contactReduced = false;
   contactScene.style.transform = "scale(.8)";
   contactScene.style.borderRadius = "10px";
-  function updateContacts(footTop, time) {
-    const target = reduced.matches ? 0 : ramp(footTop / innerHeight, .06, .78);
+  function updateContacts(footTop, time, viewportHeight) {
+    const target = reduced.matches ? 0 : ramp(footTop / viewportHeight, .06, .78);
     if (shrink !== target) {
       const dt = Math.min(64, time - lastScrollTime);
       shrink += (target - shrink) * (1 - Math.exp(-dt / 65));
@@ -174,24 +175,26 @@
     const bounds = header.getBoundingClientRect();
     const progress = reduced.matches ? 0 : clamp(-bounds.top / Math.max(1, bounds.height - h));
     const footTop = footer.getBoundingClientRect().top;
-    updateContacts(footTop, time);
+    // The same stable height drives scroll-linked states when browser bars move.
+    const viewportHeight = stableViewport.matches ? h : innerHeight;
+    updateContacts(footTop, time, viewportHeight);
 
-    const line = innerHeight / 2;
+    const line = viewportHeight / 2;
     const gallery = stack.getBoundingClientRect();
     const frames = [];
     let current = null;
-    if (gallery.top <= innerHeight && gallery.bottom > 0) {
+    if (gallery.top <= viewportHeight && gallery.bottom > 0) {
       // Only a full-size cover takes over the navigation.
       for (const card of coversInStack) {
         if (card.hidden) continue;
         const rect = card.getBoundingClientRect();
-        if (rect.top > innerHeight) break;
+        if (rect.top > viewportHeight) break;
         if (rect.top <= line && gallery.bottom > line) current = card;
         if (rect.bottom < 0) continue;
         const image = card.querySelector('.frame:not(.logo) img');
         if (image && !mobile.matches && !reduced.matches) {
           const overflow = image.offsetHeight - image.parentNode.clientHeight;
-          const amount = ramp(innerHeight - rect.top, innerHeight * .66, innerHeight * .5 + rect.height);
+          const amount = ramp(viewportHeight - rect.top, viewportHeight * .66, viewportHeight * .5 + rect.height);
           frames.push([image, -Math.max(0, overflow) * amount]);
         }
       }
