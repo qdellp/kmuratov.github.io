@@ -4,6 +4,7 @@
   const sky = document.getElementById('sky');
   const reduced = window.motionState;
   const dimmed = .21;
+  const mobileHero = matchMedia('(max-width:767px), (hover:none) and (pointer:coarse)');
   const uniforms = `
     uniform vec2 size, pointer;
     uniform float time;
@@ -220,7 +221,7 @@
   let converge = 0;
   let progress = 0, focus = 0, visible = true, frame, last, elapsed = 0;
   let x = 0, y = 0, targetX = 0, targetY = 0;
-  // Render on input only. Let the glow settle, then stop completely.
+  // Keep the mobile hero alive while visible; other effects settle after input.
   let until = 0, lastGlass = '';
   function requestDraw() {
     until = performance.now() + 1400;
@@ -253,7 +254,8 @@
       lastGlass = key;
       drawGlass(...args, still ? 0 : progress);
     }
-    if (!still && now < until && ((visible && drawLight) || (skyVisible && drawSky))) queueFrame();
+    if (!still && ((visible && drawLight && (mobileHero.matches || now < until)) ||
+                   (skyVisible && drawSky && now < until))) queueFrame();
   }
   function dimPoster() {
     light.style.setProperty('--poster-opacity', 1 - (1 - dimmed) * focus);
@@ -286,6 +288,14 @@
   resize.observe(glass);
   new MutationObserver(requestDraw).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   reduced.addEventListener('change', requestDraw);
-  document.addEventListener('visibilitychange', requestDraw);
+  mobileHero.addEventListener('change', requestDraw);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (frame) cancelAnimationFrame(frame);
+      frame = null;
+      last = null;
+    } else requestDraw();
+  });
+  addEventListener('pageshow', requestDraw);
   requestDraw();
 })();
