@@ -244,7 +244,7 @@
   const covers = new IntersectionObserver(entries => {
     for (const {target, isIntersecting, boundingClientRect} of entries) {
       if (isIntersecting) target.classList.add('reveal');
-      else if (boundingClientRect.top >= innerHeight) target.classList.remove('reveal');
+      else if (boundingClientRect.top >= innerHeight) target.classList.remove('reveal', 'filter-entered');
     }
   });
 
@@ -254,21 +254,70 @@
     if (current === 'web') return 'sites';
     return ['products','sites','graphics'].includes(current) ? current : 'all';
   }
-  let currentTrack;
-  function filter(track) {
-    if (currentTrack === track) return;
-    currentTrack = track;
-    scheduleScroll();
+  const filterGroup = $('.filters');
+  const filterSlider = document.createElement('span');
+  filterSlider.className = 'filter-slider';
+  filterSlider.setAttribute('aria-hidden', 'true');
+  filterGroup.append(filterSlider);
+  function alignFilterSlider() {
+    const selected = filterGroup.querySelector('[aria-pressed="true"]');
+    if (!selected || !selected.offsetWidth) return;
+    filterSlider.style.width = selected.offsetWidth + 'px';
+    filterSlider.style.transform = 'translateX(' + selected.offsetLeft + 'px)';
+    filterGroup.classList.add('has-slider');
+  }
+  new ResizeObserver(alignFilterSlider).observe(filterGroup);
+  document.fonts.ready.then(alignFilterSlider);
+
+  let currentTrack, filterTimer, filterAnimations = [];
+  function cardsInViewport() {
+    return cards.filter(card => {
+      if (card.hidden) return false;
+      const rect = card.getBoundingClientRect();
+      return rect.width && rect.bottom > 0 && rect.top < innerHeight;
+    });
+  }
+  function stopFilterMotion() {
+    clearTimeout(filterTimer);
+    filterTimer = null;
+    filterAnimations.forEach(animation => animation.cancel());
+    filterAnimations = [];
+  }
+  function filter(track, animate = false) {
+    stopFilterMotion();
     for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === track);
-    for (const card of cards) {
-      card.hidden = track !== 'all' && !card.dataset.track.split(' ').includes(track);
-      covers.unobserve(card);
-      card.classList.remove('reveal');
-      if (!card.hidden) {
-        covers.observe(card);
+    alignFilterSlider();
+    if (currentTrack === track) return;
+    function apply() {
+      filterTimer = null;
+      filterAnimations.forEach(animation => animation.cancel());
+      filterAnimations = [];
+      currentTrack = track;
+      for (const card of cards) {
+        card.hidden = track !== 'all' && !card.dataset.track.split(' ').includes(track);
+        covers.unobserve(card);
+        card.classList.remove('reveal', 'filter-entered');
+        if (!card.hidden) covers.observe(card);
       }
+      projectRow.hidden = !projectRow.querySelector('.card:not([hidden])');
+      if (animate && !reduced.matches) {
+        cardsInViewport().forEach((card, index) => {
+          card.classList.add('reveal', 'filter-entered');
+          filterAnimations.push(card.animate(
+            [{opacity:0, translate:'0 10px'}, {opacity:1, translate:'none'}],
+            {duration:420, delay:Math.min(index * 35, 105), easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}
+          ));
+        });
+      }
+      scheduleScroll();
     }
-    projectRow.hidden = !projectRow.querySelector('.card:not([hidden])');
+    const outgoing = animate && !reduced.matches ? cardsInViewport() : [];
+    if (!outgoing.length) { apply(); return; }
+    filterAnimations = outgoing.map(card => card.animate(
+      [{opacity:1}, {opacity:0}],
+      {duration:120, easing:'ease-in', fill:'forwards'}
+    ));
+    filterTimer = setTimeout(apply, 120);
   }
   filters.forEach(button => button.addEventListener('click', () => {
     const track = button.dataset.filter;
@@ -279,7 +328,7 @@
     url.hash = 'work';
     // Some browsers only allow fragment changes in a local file preview.
     try { history.pushState({track}, '', url); } catch { /* The filter still works offline. */ }
-    filter(track);
+    filter(track, true);
   }));
   filter(readTrack());
   if (readTrack() !== 'all' && (!location.hash || location.hash === '#work')) {

@@ -1206,3 +1206,31 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
   .stack { gap:7px; }
   .interactive .stack .card.lead:not([hidden]) ~ .card.lead { margin-block-start:-3.75%; }
 }
+
+/* Refined section typography. */
+#selected,#about #practice,#experience{font-size:clamp(33px,4.75vw,64px);line-height:1.05;letter-spacing:-.055em}
+
+@media(min-width:1000px) and (min-height:720px){
+  #contacts .contact-intro h2{font-size:clamp(36px,3.55vw,48px);line-height:1.04}
+}
+
+/* Segmented project filters with a sliding selection. */
+#work .filters{position:relative;isolation:isolate;border-radius:50px;background:#f8f9fa;padding:4px;gap:0;flex-wrap:nowrap}
+#work .filters .pill{color:#434343;background:none;border:0;white-space:nowrap;transition:color .25s}
+#work .filters .pill[aria-pressed=true]{color:white;background:#191919}
+#work .filters.has-slider .pill[aria-pressed=true]{background:none}
+#work .filters .filter-slider{position:absolute;background:#191919;height:calc(100% - 8px);top:4px;left:0;border-radius:40px;z-index:-1;pointer-events:none}
+#work .filters.has-slider .filter-slider{transition:transform .36s var(--ease),width .36s var(--ease)}
+@media(max-width:980px){#work .filters{width:fit-content;max-width:100%;display:flex}#work .filters .pill{padding-inline:clamp(6px,2.1vw,16px)}}
+@media(max-width:380px){#work .filters .pill{padding-inline:5px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#work .filters.has-slider .filter-slider,#work .filters .pill{transition:none}}
+/* Keep filter transitions independent of the regular scroll reveal. */
+.motion #work .card.filter-entered .frame{animation:none;opacity:1;transform:none}
+/* Restore the mobile featured-card scale overridden by the general stack rule. */
+@media(max-width:767px){
+  .interactive .stack .card.lead .frame{scale:.8;transform-origin:center}
+  .interactive .stack .card.lead.is-featured .frame{scale:1}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+  .interactive .stack .card.lead .frame{transition:scale 420ms var(--ease)}
+}

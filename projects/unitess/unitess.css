@@ -668,3 +668,7 @@ html{overflow-x:clip}
 .case-contact:hover{color:var(--ink)}
 @media(max-width:767px){.case-contact{bottom:12px;min-height:30px;padding:0 24px;font-size:12px}}
 @media print{.case-contact{display:none}}
+
+@media(min-width:1000px) and (min-height:720px){
+  #contacts .contact-intro h2{font-size:clamp(36px,3.55vw,48px);line-height:1.04}
+}
