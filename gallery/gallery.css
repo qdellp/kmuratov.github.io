@@ -507,3 +507,7 @@ html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; 
 /* Use each source image's intrinsic aspect ratio, not a common card ratio. */
 #personal-gallery .gallery-preview-strip .gallery-art { aspect-ratio:auto; height:auto; display:block; }
 #personal-gallery .gallery-preview-strip .gallery-art img { display:block; position:static; width:100%; height:auto; aspect-ratio:auto; max-height:none; object-fit:contain; }
+
+/* The frame follows the actual image dimensions; no fixed ratio or letterbox. */
+#personal-gallery .gallery-preview-strip .gallery-art { container-type:normal; padding:0; min-height:0; max-height:none; height:auto; aspect-ratio:auto; }
+#personal-gallery .gallery-preview-strip .gallery-art > img { width:100%; height:auto; max-width:100%; max-height:none; margin:0; display:block; }
