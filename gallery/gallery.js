@@ -446,6 +446,8 @@ function open(i,b){
 }
 function closeViewer(){
  if(!viewer.open||isClosing)return;isClosing=true;
+ document.documentElement.classList.remove('locked');
+ render();
  const mediaEl=stage.querySelector('.gallery-media');
  if(reduced.matches){viewer.close();return;}
  const tile=[...grid.querySelectorAll('.gallery-tile')].find(t=>t.dataset.id===visible[index]);
