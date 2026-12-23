@@ -478,3 +478,8 @@ html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; 
  .gallery-page .gallery-tile .media-tag { background:rgba(20,20,20,.78); }
  .gallery-page .gallery-tile .gallery-overlay-control { background:rgba(20,20,20,.78); }
 }
+
+@media (hover:none) and (pointer:coarse) {
+ .gallery-page .gallery-tile--scene .scene-box > spline-viewer { inset:0; width:100%; height:100%; transform:none; }
+ .gallery-page .gallery-tile--scene .scene-activate { pointer-events:auto; }
+}
