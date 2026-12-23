@@ -382,6 +382,7 @@ function render(force=false){
   // keeps its native proportions; only unusually tall desktop singletons
   // are centered at a generous reading size. Panoramas always span the row.
   if(cols.length===1&&band==='wide')h=Math.min(h,width*.88);
+  row.style.containIntrinsicSize='auto '+Math.ceil(h)+'px';
   cols.forEach(({c,n,r})=>{c.style.width=(r*(h-(n-1)*gap))+'px';});
  }
  if(rebuilding)prepareReveals();
