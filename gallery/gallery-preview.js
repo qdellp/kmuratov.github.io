@@ -3,7 +3,7 @@
   const section = document.querySelector('#personal-gallery');
   if (!section) return;
   const cards = [...section.querySelectorAll('.gallery-preview-strip .gallery-art')];
-  if (cards.length !== 6) return;
+  if (cards.length < 3) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0, visible = false, paused = false, timer = null;
   function show() {
