@@ -329,9 +329,10 @@ html.locked { overflow:hidden; }
  .gallery-viewer .gallery-position {top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));}
 }
 /* Keep the scrollbar gutter reserved during fullscreen viewing. */
-html.locked { scrollbar-gutter:auto; }
+html.locked { scrollbar-gutter:stable; }
 html.locked:has(.gallery-viewer[open]) { background:#101010; }
-html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { display:none; }
+html:has(.gallery-viewer[open]) { background:#101010; }
+html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; }
 .gallery-page .gallery-viewer { right:auto; width:100vw; }
 
 /* The supplied Spline export uses a fixed square 1080px frame.
