@@ -1,0 +1,16 @@
+html.hero-intro-pending .site-header { translate: 0 -120px; opacity: 0; }
+html.hero-intro-pending .hero .system-art { top: var(--art-center-y); transform: translate(-50%, -50%) scale(0); transform-origin: center; }
+html.hero-intro-pending .hero .system-selector { opacity: 0; translate: 0 12px; }
+html.hero-intro-pending .section-dots { opacity: 0; }
+html.hero-intro-pending .site-header, html.hero-intro-pending .section-dots { pointer-events: none; }
+html.hero-intro-pending.hero-intro-controls-ready .site-header, html.hero-intro-pending.hero-intro-controls-ready .section-dots { pointer-events: auto; }
+html.hero-intro-pending :is(.hero-copy,.hero-byline) { visibility: hidden; }
+html.hero-intro-pending.hero-intro-title-ready :is(.hero-copy,.hero-byline) { visibility: visible; }
+html.hero-intro-pending .hero .glass-piece { pointer-events: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html.hero-intro-pending .site-header { translate: none; opacity: 1; }
+  html.hero-intro-pending .hero .system-art { top: var(--art-center-y); transform: translate(-50%, -50%); }
+  html.hero-intro-pending .hero .system-selector { opacity: 1; translate: none; }
+  html.hero-intro-pending .section-dots { opacity: 1; }
+  html.hero-intro-pending :is(.hero-copy,.hero-byline) { visibility: visible; }
+}

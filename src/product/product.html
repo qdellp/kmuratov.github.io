@@ -1,0 +1,320 @@
+<a class="skip-link" href="#projects">К проектам</a>
+<div class="cursor" aria-hidden="true" popover="manual"><span class="cursor-dot"></span><span class="cursor-ring"><b class="cursor-label"></b></span></div>
+
+<header class="site-header" id="site-header">
+  <div class="brand-group">
+    <a class="wordmark" href="../index.html" aria-label="Константин Муратов - выбор направления">K.MURATOV</a>
+    <div class="direction-picker" id="direction-picker">
+      <button type="button" class="picker-pill" id="picker-pill" aria-expanded="false" aria-controls="direction-menu">Web &amp; App<svg class="picker-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="direction-menu" id="direction-menu">
+        <a class="direction-link" href="../b2b/index.html">B2B-системы</a>
+        <span class="direction-current" aria-current="page">Веб и мобильные</span>
+      </div>
+    </div>
+  </div>
+  <nav class="header-nav" aria-label="Разделы страницы">
+    <a href="#projects">Проекты</a>
+    <a href="#problems">Подход в действии</a>
+    <a href="#approach">Как я работаю</a>
+  </nav>
+  <a class="contact-button" href="#contact">Связаться</a>
+  <span class="scroll-progress" aria-hidden="true"><i></i></span>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero" data-mode="web" aria-labelledby="hero-title">
+    <canvas class="hero-orb" id="hero-orb" aria-hidden="true"></canvas><div class="grain-layer" aria-hidden="true"></div>
+    <div class="hero-noise" aria-hidden="true"></div>
+
+    <h1 class="hero-title" id="hero-title">
+      <span class="sr-only">UX/UI-дизайн веб-сервисов и приложений</span>
+      <span class="hero-word" id="hero-word" aria-hidden="true">UX/UI</span>
+      <span class="hero-sub" aria-hidden="true">дизайн веб-сервисов и&nbsp;приложений</span>
+    </h1>
+
+    <div class="hero-copy">
+      <p class="hero-lede">Константин Муратов - UX/UI-дизайнер. Проектирую веб-сервисы, мобильные приложения и&nbsp;лендинги: от структуры и пользовательских сценариев до визуальной системы и интерактивных прототипов. Готовлю интерфейсы к разработке. Использую графику и моушн, чтобы раскрывать продукт и объяснять его поведение.</p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-primary" href="#projects">Смотреть проекты</a>
+        <a class="hero-btn" href="https://hh.ru/resume/bdfe6956ff1148d6fd0039ed1f335230434651" target="_blank" rel="noopener noreferrer">Резюме: веб-дизайн ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" id="hero-stage" aria-hidden="true">
+      <div class="orbit" id="hero-orbit">
+        <div class="orbit-cards orbit-cards-back" id="orbit-cards-back"></div>
+        <canvas class="glass-sphere" id="glass-sphere"></canvas>
+        <div class="orbit-cards orbit-cards-front" id="orbit-cards-front"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track">
+      <span>Сценарии</span><i></i><span>Вайрфреймы</span><i></i><span>Прототипы</span><i></i><span>Дизайн-системы</span><i></i><span>Адаптивы</span><i></i><span>Веб-сервисы</span><i></i><span>Мобильные приложения</span><i></i><span>Лендинги</span><i></i>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section class="projects section" id="projects" aria-labelledby="projects-title">
+    <div class="section-head">
+      <h2 id="projects-title" data-split-title>Проекты</h2>
+    </div>
+    <div class="project-gallery" id="project-gallery">
+      <div class="gallery-stage">
+        <ul class="gallery-track" id="project-list"></ul>
+        <div class="gallery-info" aria-live="polite">
+          <span class="gallery-count" id="gallery-count"></span>
+          <p class="gallery-caption" id="gallery-caption"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH IN ACTION -->
+  <section class="problems section" id="problems" aria-labelledby="problems-title">
+    <div class="section-head">
+      <h2 id="problems-title" data-split-title>Подход в действии</h2>
+      <p>Интерактивные примеры проектных решений на условных данных.</p>
+    </div>
+    <div class="problems-track" id="problems-track">
+        <article class="problem" style="--tone:var(--violet)">
+          <div class="problem-copy">
+            <h3>Показать, как работать с AI-агентом</h3>
+            <p>Агент уточняет задачу, показывает черновик и вносит правки.</p>
+          </div>
+          <div class="problem-demo demo-agent" data-demo="agent">
+            <div class="agent-head">
+              <span class="agent-mark" aria-hidden="true">✧</span>
+              <b>Форма записи на занятие</b>
+              <button type="button" class="agent-control" data-chat-control hidden>Пауза</button>
+            </div>
+            <div class="agent-scroll" role="log" aria-label="Диалог дизайнера с AI-агентом" aria-live="off" tabindex="0">
+              <ol class="agent-thread">
+                <li class="agent-message from-user">
+                  <span class="agent-author">Вы</span><p>Собери форму записи на занятие по керамике.</p>
+                </li>
+                <li class="agent-message">
+                  <span class="agent-author">AI-агент</span><p>Человек выбирает дату и время здесь или приходит с выбранным занятием?</p>
+                </li>
+                <li class="agent-message from-user">
+                  <span class="agent-author">Вы</span><p>Занятие уже выбрано. Спроси имя и телефон, а время покажи в форме.</p>
+                </li>
+                <li class="agent-message">
+                  <span class="agent-author">AI-агент</span><p>Вот черновик. После отправки человек получит подтверждение по SMS.</p>
+                  <div class="agent-result">
+                    <small>Черновик формы</small><strong>Запись на керамику</strong>
+                    <span class="agent-meta">Суббота, 12:00</span>
+                    <span class="agent-field">Имя</span><span class="agent-field">Телефон</span>
+                    <span class="agent-action">Записаться</span>
+                  </div>
+                </li>
+                <li class="agent-message from-user">
+                  <span class="agent-author">Вы</span><p>Поясни рядом с номером, зачем его оставлять.</p>
+                </li>
+                <li class="agent-message">
+                  <span class="agent-author">AI-агент</span><p>Добавил пояснение под полем телефона.</p>
+                  <div class="agent-result">
+                    <small>Обновлённое поле</small><span class="agent-field">Телефон</span>
+                    <span class="agent-meta">Пришлём SMS с подтверждением записи.</span>
+                  </div>
+                </li>
+                <li class="agent-thinking" aria-hidden="true" hidden>
+                  <span>AI-агент обдумывает</span>
+                  <span class="agent-dots"><i></i><i></i><i></i></span>
+                </li>
+              </ol>
+            </div>
+            <div class="agent-composer" aria-hidden="true" inert>
+              <textarea class="agent-draft" rows="2" readonly tabindex="-1" aria-label="Демонстрация набора сообщения" placeholder="Сообщение…"></textarea>
+              <button class="agent-send" type="button" disabled aria-label="Отправить демонстрационное сообщение">
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V5m-5 5 5-5 5 5"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="problem" style="--tone:#6f5cff">
+          <div class="problem-copy">
+            <h3>Адаптировать сценарий под экран</h3>
+            <p>Перестраиваю дашборд под размер экрана, сохраняя порядок и смысл данных.</p>
+          </div>
+          <div class="problem-demo demo-responsive" data-demo="responsive">
+            <div class="fit-stage" id="fit-stage">
+              <div class="fit-screen is-instant" id="fit-screen">
+                <div class="fit-bar" aria-hidden="true"><span class="fit-browser"><i></i><i></i><i></i><b></b></span><span class="fit-status"><em>9:41</em><em>●●●</em></span></div>
+                <div class="fit-view"><div class="fit-page" id="fit-page"><img class="fit-bg" src="assets/product/studies/ledger-bg.svg" alt=""><div class="fit-block" data-b="i1"><img class="fit-d" src="assets/product/studies/ledger-d-i1.svg" width="333" height="124" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-i1.svg" width="167.5" height="130" alt=""></div><div class="fit-block" data-b="i2"><img class="fit-d" src="assets/product/studies/ledger-d-i2.svg" width="333" height="124" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-i2.svg" width="167.5" height="130" alt=""></div><div class="fit-block" data-b="i3"><img class="fit-d" src="assets/product/studies/ledger-d-i3.svg" width="333" height="124" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-i3.svg" width="167.5" height="130" alt=""></div><div class="fit-block" data-b="i4"><img class="fit-d" src="assets/product/studies/ledger-d-i4.svg" width="333" height="124" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-i4.svg" width="167.5" height="130" alt=""></div><div class="fit-block" data-b="assets"><img class="fit-d" src="assets/product/studies/ledger-d-assets.svg" width="1356" height="358" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-assets.svg" width="343" height="348" alt=""></div><div class="fit-block" data-b="wallet"><img class="fit-d" src="assets/product/studies/ledger-d-wallet.svg" width="666" height="439" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-wallet.svg" width="343" height="429" alt=""></div><div class="fit-block" data-b="health"><img class="fit-d" src="assets/product/studies/ledger-d-health.svg" width="666" height="439" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-health.svg" width="343" height="298" alt=""></div><div class="fit-block" data-b="activity"><img class="fit-d" src="assets/product/studies/ledger-d-activity.svg" width="1356" height="520" alt=""><img class="fit-m" src="assets/product/studies/ledger-m-activity.svg" width="343" height="588" alt=""></div></div></div>
+              </div>
+            </div>
+            <div class="rs-bar">
+              <div class="seg" role="group" aria-label="Устройство"><button type="button" aria-pressed="true" data-rs="desktop">Десктоп</button><button type="button" aria-pressed="false" data-rs="mobile">Мобильный</button></div>
+              <span class="rs-label" id="rs-label">Показатели в один ряд</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="problem problem-swirl" style="--tone:#b3a9ff">
+          <div class="swirl" id="swirl" aria-hidden="true"></div>
+          <div class="problem-copy swirl-copy">
+            <h3>Собрать интерфейс из компонентов</h3>
+            <p>Повторяемые блоки, которые работают в разных сценариях.</p>
+          </div>
+        </article>
+
+        <article class="problem" style="--tone:#7be0a6">
+          <div class="problem-copy">
+            <h3>Объяснить результат действия</h3>
+            <p>Показываю, как интерфейс подтверждает добавление напитка в заказ.</p>
+            <span class="problem-hint">Нажмите «+» и сравните два режима</span>
+          </div>
+          <div class="problem-demo demo-motion demo-order" data-demo="motion">
+            <div class="ord-phone" id="ord-phone">
+              <img class="ord-shot" src="assets/product/studies/roast-menu.svg" alt="" draggable="false">
+              <button type="button" class="ord-add" data-add data-photo="355" style="--y:447" aria-label="Добавить какао в заказ"></button><button type="button" class="ord-add" data-add data-photo="482" style="--y:574" aria-label="Добавить фильтр в заказ"></button><button type="button" class="ord-add" data-add data-photo="609" style="--y:701" aria-label="Добавить флэт уайт в заказ"></button>
+              <div class="ord-pill" id="ord-pill" aria-live="polite"><span>Заказ</span><b id="ord-total">0 ₽</b><em id="motion-count">0</em></div>
+            </div>
+            <div class="ev-bar">
+              <label class="motion-switch"><input type="checkbox" id="motion-toggle" checked><span></span>С анимацией</label>
+              <button type="button" class="motion-reset" id="motion-reset" disabled>Сбросить</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="problem" style="--tone:#4fb3ad">
+          <div class="problem-copy">
+            <h3>Показать сценарий в движении</h3>
+            <p>Прототип показывает путь от точки на карте до программы мероприятия.</p>
+          </div>
+          <div class="problem-demo demo-video">
+            <div class="video-phone">
+              <img class="study-frame" src="assets/product/studies/outing-0.svg" alt="Куда пойти"><img class="study-frame" src="assets/product/studies/outing-1.svg" alt="Тихая типография"><img class="study-frame" src="assets/product/studies/outing-2.svg" alt="Программа мастерской">
+            </div>
+          </div>
+        </article>
+
+        <article class="problem" style="--tone:#ffd36e">
+          <div class="problem-copy">
+            <h3>От вайрфрейма к интерфейсу</h3>
+            <p>Проверяю структуру на вайрфрейме и переношу её в готовый интерфейс.</p>
+            <span class="problem-hint">Потяните разделитель для сравнения</span>
+          </div>
+          <div class="problem-demo demo-wire" data-demo="wire">
+            <div class="wire-compare wire-phone" id="wire-compare" style="--split:52%">
+              <div class="wire-stack" aria-hidden="true">
+                <div class="wire-leaf" data-slot="front">
+                  <img class="wire-shot wire-ui" src="assets/product/studies/drink-config.svg" alt="" draggable="false">
+                  <img class="wire-shot wire-sketch" src="assets/product/studies/drink-config-plan.svg" alt="" draggable="false">
+                </div>
+              </div>
+              <input class="wire-range" type="range" min="0" max="100" value="52" id="wire-range" aria-label="Вайрфрейм или готовый интерфейс">
+              <span class="wire-handle" aria-hidden="true"></span>
+              <span class="wire-tag wire-tag-l">Вайрфрейм</span><span class="wire-tag wire-tag-r">Интерфейс</span>
+            </div>
+            <div class="wire-pager">
+              <button type="button" class="wire-pause" id="wire-pause" aria-label="Пауза автосмены" aria-pressed="false"></button>
+              <div class="wire-dots" id="wire-dots" role="group" aria-label="Выбор экрана"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="problem problem-ease" style="--tone:#ff9bd2">
+          <canvas class="ease-shader" id="ease-shader" aria-hidden="true"></canvas>
+          <div class="problem-copy">
+            <h3>Настроить характер движения</h3>
+            <p>Подбираю кривую движения и передаю её параметры в разработку.</p>
+            <span class="problem-hint">Выберите кривую или потяните точки</span>
+          </div>
+          <div class="problem-demo demo-ease ease-demo" data-demo="ease">
+            <div class="ease-ui">
+              <div class="ease-stage" id="ease-stage" aria-hidden="true"><span class="ease-stage-label">1300 ms</span></div>
+              <div class="ease-panel">
+                <svg class="ease-curve" id="ease-curve" viewBox="0 0 100 100"><defs><linearGradient id="ease-grad" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8ce9e5"/><stop offset=".55" stop-color="#b3a9ff"/><stop offset="1" stop-color="#ff9bd2"/></linearGradient></defs><path class="ease-arm" id="ease-arm1" d="M0 100 L0 100"/><path class="ease-arm" id="ease-arm2" d="M100 0 L100 0"/><path id="ease-path" d=""/><circle class="ease-handle" id="ease-h1" r="5" tabindex="0" role="slider" aria-label="Первая точка кривой"/><circle class="ease-handle" id="ease-h2" r="5" tabindex="0" role="slider" aria-label="Вторая точка кривой"/></svg>
+                <div class="ease-side">
+                  <div class="ease-options" role="group" aria-label="Кривая анимации">
+                    <button type="button" aria-pressed="true" data-ease="0.22,1,0.36,1">Out</button>
+                    <button type="button" aria-pressed="false" data-ease="0.65,0,0.35,1">In-out</button>
+                    <button type="button" aria-pressed="false" data-ease="0.34,1.56,0.64,1">Spring</button>
+                    <button type="button" aria-pressed="false" data-ease="0,0,1,1">Linear</button>
+                    <button type="button" aria-pressed="false" data-ease="custom">Custom</button>
+                  </div>
+                  <code class="ease-code" id="ease-code">cubic-bezier(0.22, 1, 0.36, 1)</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="approach section" id="approach" aria-labelledby="approach-title">
+    <span class="anchor-alias" id="directions" aria-hidden="true"></span>
+    <div class="section-head">
+      <h2 id="approach-title" data-split-title>Как я работаю</h2>
+    </div>
+    <p class="manifesto" id="manifesto">Сначала разбираюсь в задаче продукта и действиях пользователя. Прорабатываю структуру и сценарии, проверяю логику в прототипе и создаю визуальную систему интерфейса.</p>
+    <p class="approach-lede">Готовлю компоненты, адаптивы и состояния для разработки, описываю поведение элементов и проверяю реализацию. Подбираю методы под задачу: от отдельного лендинга до приложения с несколькими пользовательскими сценариями.</p>
+
+    <div class="process">
+      <h3 class="process-title">Рабочие этапы</h3>
+      <ol class="process-steps">
+        <li><button type="button" aria-expanded="true"><span class="step-n">1</span><b>Постановка задачи</b></button><p>Разбираюсь в задаче продукта, аудитории и действиях, которые пользователь должен совершить.</p></li>
+        <li><button type="button" aria-expanded="false"><span class="step-n">2</span><b>Исследование</b></button><p>Изучаю продукты конкурентов: как они решают ту же задачу, где у пользователя возникают сложности и какие решения уже стали привычными. Провожу опросы и обсуждения с фокус-группами, чтобы понять ожидания и проблемы аудитории. Собираю выводы в требования к структуре и сценариям.</p></li>
+        <li><button type="button" aria-expanded="false"><span class="step-n">3</span><b>Сценарии и прототип</b></button><p>Прорабатываю структуру и пользовательские сценарии, собираю вайрфреймы и проверяю логику в интерактивном прототипе.</p></li>
+        <li><button type="button" aria-expanded="false"><span class="step-n">4</span><b>Визуальная система</b></button><p>Создаю визуальную систему интерфейса: компоненты, адаптивы и состояния экранов.</p></li>
+        <li><button type="button" aria-expanded="false"><span class="step-n">5</span><b>Передача в разработку</b></button><p>Описываю поведение элементов, готовлю макеты к разработке и проверяю реализацию.</p></li>
+      </ol>
+    </div>
+    <div class="skills">
+      <h3 class="skills-title">Компетенции</h3>
+      <div class="skill-groups">
+        <div class="skill-group"><h4>Проектирование</h4><ul><li>Структура продукта</li><li>Пользовательские сценарии</li><li>Вайрфреймы</li><li>Интерактивные прототипы</li></ul></div>
+        <div class="skill-group"><h4>UI</h4><ul><li>Компоненты</li><li>Дизайн-системы</li><li>Адаптивы</li><li>Переменные Figma</li><li>Состояния интерфейса</li></ul></div>
+        <div class="skill-group"><h4>Дополнительно</h4><ul><li>Графика для продукта</li><li>3D-сцены</li><li>Анимация интерфейсов</li></ul></div>
+        <div class="skill-group skill-group-ai"><h4>AI в рабочем процессе</h4><p>Использую AI для подготовки мудбордов и временных иллюстраций, поиска отклонений макетов от дизайн-системы и сборки интерактивных веб-прототипов.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <canvas class="contact-orb" id="contact-orb" aria-hidden="true"></canvas><div class="grain-layer" aria-hidden="true"></div>
+    <h2 id="contact-title" class="contact-title"><span>Открыт к работе</span><span>в команде и проектам</span></h2>
+    <p class="contact-lede">Ищу роль UX/UI-дизайнера для работы над веб-сервисами и приложениями. Рассматриваю удалённую полную занятость и проектное сотрудничество. Быстрее всего отвечаю в Telegram.</p>
+    <a class="contact-orb-button" href="https://t.me/KMurat0v" target="_blank" rel="noopener noreferrer" data-magnetic="0.35"><span>Написать<br>в Telegram</span></a>
+    <ul class="contact-links">
+      <li><a href="mailto:hello@kmuratov.com">hello@kmuratov.com</a></li>
+      <li><a href="https://hh.ru/resume/bdfe6956ff1148d6fd0039ed1f335230434651" target="_blank" rel="noopener noreferrer">Резюме: веб-дизайн ↗</a></li>
+      <li><a href="https://www.behance.net/Sterax/" target="_blank" rel="noopener noreferrer">Behance ↗</a></li>
+      <li><a href="https://designer.ru/user/1708798780/?pro=Y" target="_blank" rel="noopener noreferrer">designer.ru ↗</a></li>
+      <li><a href="../b2b/index.html">Портфолио B2B-систем</a></li>
+    </ul>
+    <footer class="site-footer"><span>© 2026 Константин Муратов</span><a href="../b2b/index.html">Портфолио B2B-систем</a></footer>
+  </section>
+</main>
+
+<dialog class="project-sheet" id="project-sheet" aria-labelledby="sheet-title">
+  <div class="sheet-frame" id="sheet-frame">
+    <button class="sheet-close" type="button" id="sheet-close" aria-label="Закрыть">×</button>
+    <button class="sheet-more" type="button" id="sheet-more" aria-label="Прокрутить вниз" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13 M6.5 12.5 12 18l5.5-5.5"/></svg></button>
+    <div class="sheet-card" id="sheet-card">
+      <div class="sheet-cover" id="sheet-cover"></div>
+      <div class="sheet-body">
+        <span class="sheet-kind" id="sheet-kind"></span>
+        <h2 id="sheet-title"></h2>
+        <p id="sheet-summary"></p>
+        <dl class="sheet-meta"><div><dt>Роль</dt><dd id="sheet-role"></dd></div><div><dt>Период</dt><dd id="sheet-year"></dd></div><div><dt>Тип работы</dt><dd id="sheet-tags"></dd></div></dl>
+        <div class="sheet-details" id="sheet-details"></div>
+        <div class="sheet-actions"><a class="sheet-link" id="sheet-link" target="_blank" rel="noopener noreferrer">Посмотреть кейс ↗</a><a class="sheet-site" id="sheet-site" target="_blank" rel="noopener noreferrer">Сайт ↗</a></div>
+        <p class="sheet-link-note" id="sheet-link-note" hidden></p>
+      </div>
+    </div>
+  </div>
+  <div class="sheet-nav" role="group" aria-label="Другие проекты">
+    <button type="button" id="sheet-prev" aria-label="Предыдущий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+    <button type="button" id="sheet-next" aria-label="Следующий проект"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </div>
+</dialog>

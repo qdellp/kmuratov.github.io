@@ -1,0 +1,16 @@
+/* Every content screen shares the project gallery's frame and entrance timing. */
+.stage { --section-frame: 2.91667%; --section-padding: 24px; }
+#capabilities, #process, #about, #contacts {
+  left: calc(var(--section-frame) + var(--section-padding));
+  right: calc(var(--section-frame) + var(--section-padding));
+  transform: none; opacity: 0; transition: none;
+}
+#capabilities.is-visible, #process.is-visible, #about.is-visible, #contacts.is-visible { opacity: 1; }
+.section-character { display: inline-block; white-space: pre; }
+.section-word { display: inline-block; white-space: nowrap; }
+.about-sphere.is-visible { transition-delay: 340ms, 0s; }
+@media (max-width: 1050px) { .stage { --section-padding: 18px; } }
+@media (max-width: 800px) { .stage { --section-frame: 20px; } }
+@media (max-width: 420px) { .stage { --section-frame: 14px; --section-padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .about-sphere.is-visible { transition-delay: 0s; } }
+.stage.portfolio-motion-paused .about-sphere.is-visible { transition-delay: 0s; }

@@ -1,0 +1,9 @@
+{
+  "name": "konstantin-muratov-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Портфолио Константина Муратова — B2B UX/UI-дизайн",
+  "scripts": {
+    "build": "node build.cjs"
+  }
+}

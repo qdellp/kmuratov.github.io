@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874">
+<rect x="0" y="0" width="402" height="874" rx="0" fill="#e9f1e4"/>
+<text x="24" y="38" fill="#19382e" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">09:41</text>
+<text x="24" y="95" fill="#216446" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">НАКОПЛЕНИЯ</text>
+<text x="24" y="151" fill="#19382e" font-family="Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">План накоплений</text>
+<rect x="24" y="184" width="354" height="248" rx="20" fill="#fafcf8"/>
+<text x="48" y="225" fill="#50665a" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Цель на месяц</text>
+<text x="48" y="279" fill="#19382e" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="start">480,00</text>
+<text x="49" y="307" fill="#50665a" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">условных единиц</text>
+<circle cx="309" cy="270" r="43" fill="none" stroke="#d7e5d7" stroke-width="10"/><circle cx="309" cy="270" r="43" fill="none" stroke="#29724f" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="26 74" transform="rotate(-90 309 270)"/>
+<text x="309" y="277" fill="#19382e" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">26%</text>
+<path d="M48 343 H354" stroke="#d7e3d4"/>
+<text x="48" y="387" fill="#50665a" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Уже отложено</text>
+<text x="354" y="387" fill="#19382e" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end">125,00 ед.</text>
+<text x="24" y="500" fill="#19382e" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">Ближайшие взносы</text>
+<path d="M43 550V710" fill="none" stroke="#a1bbab" stroke-width="2"/>
+<circle cx="43" cy="558" r="8" fill="#216446" stroke="#216446" stroke-width="2"/>
+<text x="69" y="564" fill="#19382e" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">8 ноября</text>
+<text x="377" y="564" fill="#19382e" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">36,50 ед.</text>
+<circle cx="43" cy="634" r="8" fill="#e9f1e4" stroke="#216446" stroke-width="2"/>
+<text x="69" y="640" fill="#19382e" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">15 ноября</text>
+<text x="377" y="640" fill="#19382e" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">36,50 ед.</text>
+<circle cx="43" cy="710" r="8" fill="#e9f1e4" stroke="#216446" stroke-width="2"/>
+<text x="69" y="716" fill="#19382e" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">22 ноября</text>
+<text x="377" y="716" fill="#19382e" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">36,50 ед.</text>
+<rect x="24" y="794" width="354" height="55" rx="16" fill="#19382e"/>
+<text x="201" y="828" fill="#f4faf3" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Посмотреть баланс</text>
+</svg>

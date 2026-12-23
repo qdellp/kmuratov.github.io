@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#66717b" stroke-width=".65" opacity=".38"/></pattern>
+</defs>
+<style>
+.box{fill:#191d20;stroke:#a1abb3;stroke-width:1.5;stroke-dasharray:5 3}
+.thumb{fill:#252c30;stroke:#75818b;stroke-width:1.4}
+.rule{fill:none;stroke:#88949e;stroke-width:1.5}
+.guides{fill:none;stroke:#52616a;stroke-width:1;stroke-dasharray:2 6}
+.label,.small{fill:#e0e6e9;font:16px Consolas,monospace}
+.small{font-size:13px;fill:#aab6bc}
+</style>
+<rect width="402" height="874" fill="#141719"/><rect width="402" height="874" fill="url(#grid)"/>
+<path class="guides" d="M24 16V858 M378 16V858"/>
+<text class="small" x="24" y="39" text-anchor="start">09:41</text>
+<text class="small" x="24" y="100" text-anchor="start">Афиша</text>
+<rect class="thumb" x="24" y="132" width="354" height="182" rx="3"/><path class="guides" d="M24 132l354 182 M378 132l-354 182"/>
+<text class="label" x="24" y="363" text-anchor="start">Карточка мастерской</text>
+<rect x="26" y="390" width="185" height="6" rx="2" fill="#717d85"/>
+<text class="small" x="25" y="461" text-anchor="start">Сеанс</text>
+<text class="label" x="25" y="492" text-anchor="start">Дата и время</text>
+<path class="guides" d="M25 512H378"/>
+<text class="small" x="25" y="548" text-anchor="start">Вход</text>
+<text class="label" x="25" y="579" text-anchor="start">Место входа</text>
+<path class="guides" d="M25 599H378"/>
+<text class="small" x="25" y="635" text-anchor="start">Места</text>
+<text class="label" x="25" y="666" text-anchor="start">Доступность</text>
+<path class="guides" d="M25 686H378"/>
+<rect class="box" x="24" y="795" width="354" height="52" rx="4"/><text class="label" x="201.0" y="826.0" text-anchor="middle">Открыть программу</text>
+</svg>

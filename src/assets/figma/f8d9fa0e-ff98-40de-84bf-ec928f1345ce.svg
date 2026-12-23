@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Overview">
+<g id="Container">
+</g>
+<path id="shape-1" d="M23.75 13.2143V22.5C23.75 23.8807 22.6307 25 21.25 25H7.49998C6.11927 25 4.99998 23.8807 4.99998 22.5V8.75002C4.99998 7.36931 6.11927 6.25002 7.49998 6.25002H16.7857" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="shape-2" fill-rule="evenodd" clip-rule="evenodd" d="M22.5 8.75002C23.1904 8.75002 23.75 8.19037 23.75 7.50002C23.75 6.80966 23.1904 6.25002 22.5 6.25002C21.8097 6.25002 21.25 6.80966 21.25 7.50002C21.25 8.19037 21.8097 8.75002 22.5 8.75002Z" fill="white" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path id="shape-3" d="M10 18.75L13.75 13.75L16.251 16.25L20 11.25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+.sphere-settings { position:fixed; z-index:12; inset:auto; top:112px; right:calc(2.91667% + 24px); margin:0; width:min(330px,calc(100vw - 32px)); max-height:calc(100dvh - 140px); overflow:auto; padding:22px; border:1px solid #ffffffc7; border-radius:26px; color:#253040; background:rgba(249,250,255,.87); backdrop-filter:blur(22px) saturate(120%); -webkit-backdrop-filter:blur(22px) saturate(120%); box-shadow:0 18px 55px -24px #26304c45,inset 0 1px 0 #fff; }
+.sphere-settings[open] { animation:sphere-settings-in 350ms cubic-bezier(.16,1,.3,1) both; }
+.sphere-settings { overscroll-behavior:contain; }
+.sphere-settings-heading { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:20px; }
+.sphere-settings-heading h2 { font-size:18px; line-height:1.3; margin:0 0 6px; letter-spacing:-.03em; font-weight:400; }
+.sphere-settings-heading p { font-size:11px; color:#778196; margin:0; line-height:1.6; }
+.sphere-settings .dialog-close { width:28px; height:28px; flex-basis:28px; color:#778196; }
+.sphere-settings-controls { display:grid; gap:14px; }
+.sphere-settings-controls label { display:grid; grid-template-columns:1fr auto; gap:7px 10px; font-size:12px; }
+.sphere-settings-controls output { color:#778196; font:10px/1.6 'JetBrains Mono',monospace; }
+.sphere-settings-controls input { grid-column:1/-1; width:100%; height:18px; margin:0; cursor:pointer; accent-color:var(--sphere-control-accent,#6f5cff); }
+.sphere-settings-colors { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; padding-top:17px; border-top:1px solid #788ba31a; }
+.sphere-settings-colors label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10px; }
+.sphere-settings-colors input { appearance:none; width:27px; height:27px; flex-shrink:0; padding:2px; border:1px solid #8795ab30; border-radius:50%; background:#ffffff80; cursor:pointer; }
+.sphere-settings-colors input::-webkit-color-swatch-wrapper { padding:0; }
+.sphere-settings-colors input::-webkit-color-swatch { border:0; border-radius:50%; }
+.sphere-settings-footer { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:20px; padding-top:16px; border-top:1px solid #788ba31a; }
+.sphere-settings-footer > span { max-width:170px; color:#778196; font-size:10px; line-height:1.6; }
+.sphere-settings-footer button,.sphere-preview-link { border:1px solid #8795ab24; border-radius:100px; padding:8px 12px; color:#58647a; background:#ffffff60; font-size:11px; cursor:pointer; }
+.sphere-preview-link { display:flex; justify-content:space-between; width:100%; margin:0 0 18px; color:#6f5cff; }
+.sphere-preview-link[hidden] { display:none; }
+.sphere-settings :is(button,input) { transition:color 300ms ease,background-color 300ms ease,border-color 300ms ease,box-shadow 300ms ease; }
+.sphere-settings :is(button,input):hover { border-color:rgba(111,92,255,0.297); box-shadow:0 0 0 3px rgba(111,92,255,0.035); }
+.sphere-settings button:hover { background-color:#eeebff; }
+.sphere-settings :is(button,input):focus-visible { outline:2px solid #6f5cff; outline-offset:3px; }
+@keyframes sphere-settings-in { from { opacity:0; translate:0 -10px; } to { opacity:1; translate:0 0; } }
+@media (max-width:800px) { .sphere-settings { top:146px; right:20px; max-height:calc(100dvh - 166px); } }
+@media (max-width:420px) { .sphere-settings { right:14px; width:calc(100vw - 28px); padding:20px; } }
+@media (prefers-reduced-motion:reduce) { .sphere-settings[open] { animation:none; } .sphere-settings :is(button,input) { transition:none; } }
+.stage.portfolio-motion-paused .sphere-settings[open] { animation:none; }

@@ -1,0 +1,123 @@
+/* Touch layouts keep the same presentation with a vertical reading direction. */
+@media (max-width:800px) {
+  .stage {min-height:100svh;}
+  .header.site-header {display:flex;flex-wrap:nowrap;gap:8px;min-height:54px;padding:10px 16px;}
+  .site-header .header-nav {display:none;}
+  .site-header .brand-group {gap:8px;min-width:0;}
+  .site-header .wordmark {font-size:14px;}
+  .site-header .header-actions {gap:6px;flex:none;}
+  .site-header .settings-toggle {width:32px;height:32px;}
+  .site-header .contact-button {padding:8px 10px;font-size:12px;}
+  .section-dots.section-scroll,.section-dots.section-scroll.is-visible {top:92px;left:50%;right:auto;transform:translateX(-50%);width:auto;height:34px;flex-direction:row;gap:9px;}
+  .section-dots.section-scroll button {width:32px;height:32px;}
+  .section-dots.section-scroll .section-tooltip {display:none;}
+  .section-dots.section-scroll .section-tooltip {top:calc(100% + 8px);right:auto;left:50%;transform:translateX(-50%);}
+  .section-dots.section-scroll button:is(:hover,:focus-visible) .section-tooltip {transform:translateX(-50%);}
+  .system-selector {top:145px;}
+  .projects-screen {top:144px;--projects-side-padding:4px;}
+  .projects-heading {display:block;}
+  .projects-heading > div {width:100%;}
+  .projects-heading h2 {font-size:30px;max-width:none;line-height:1.12;}
+  .projects-heading .all-projects-link {margin:12px 0 0;padding:5px 0;gap:7px;font-size:12px;}
+  .projects-heading .projects-development-tag {margin-top:20px;}
+  .all-projects-arrow {width:18px;}
+  .projects-viewport {overflow:hidden;}
+  .projects-content {max-width:none;transform:translateY(var(--projects-scroll-y,0px));padding-bottom:82px;}
+  .projects-grid {grid-template-columns:minmax(0,1fr);row-gap:38px;align-items:start;}
+  .projects-footer {flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;}
+  .projects-footer > span {min-width:0;flex:1;font-size:8px;text-align:left;}
+  .projects-footer > a {flex:none;margin-left:auto;white-space:nowrap;text-align:right;}
+  #capabilities,#process,#about,#contacts {top:144px;}
+  #process {bottom:18px;}
+  .process-screen .process-heading h2 {font-size:30px;line-height:1.12;}
+  .process-viewport {top:var(--process-heading-space,88px);bottom:42px;mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent);}
+  .process-stop,.process-stop:nth-child(even) {flex-direction:column;align-items:center;gap:20px;}
+  .process-tile {flex:0 0 auto;width:var(--process-card-size);height:var(--process-card-size);}
+  .process-step-copy,.process-stop:nth-child(even) .process-step-copy {flex:none;width:100%;text-align:left;align-items:flex-start;}
+  .process-step-copy > span {font-size:10px;}
+  .process-screen .process-step-copy h3 {font-size:24px;line-height:1.13;margin:9px 0 10px;}
+  .process-screen .process-step-copy p {font-size:14px;line-height:1.55;max-width:none;}
+  .process-tile-index,.process-tile-caption {font-size:8px;}
+  .process-footer {justify-content:center;min-height:32px;}
+  .process-scroll-hint {display:none;}
+  .process-step-nav {margin:0;gap:10px;}
+  .process-step-nav button {min-width:32px;min-height:32px;font-size:12px;}
+  #about > h2,#contacts h2 {margin-top:0;}
+}
+@media (max-width:360px) {
+  .header.site-header {left:10px;right:10px;padding-inline:12px;gap:4px;}
+  .site-header .wordmark {font-size:12px;}
+  .site-header .brand-group {gap:5px;}
+  .site-header .contact-button {padding-inline:8px;font-size:11px;}
+  .process-screen .process-heading h2,.projects-heading h2 {font-size:28px;}
+  .process-screen .process-step-copy h3 {font-size:22px;}
+}
+
+@media (max-width:800px) and (max-height:620px) {
+  .process-screen .process-heading h2 {font-size:26px;}
+  .process-stop,.process-stop:nth-child(even) {gap:16px;}
+  .process-screen .process-step-copy h3 {font-size:22px;margin:6px 0 8px;}
+  .process-screen .process-step-copy p {font-size:13px;line-height:1.5;}
+}
+
+@media (max-width:800px) {
+  .projects-heading {display:flex;flex-direction:column;align-items:flex-start;gap:0;}
+  .projects-heading > div {flex:none;width:100%;}
+  .projects-heading .all-projects-link {display:flex;width:max-content;align-self:flex-start;margin:12px 0 0;}
+}
+@media (max-width:700px) {
+  #capabilities .cap-runway-index button {position:relative;overflow:hidden;flex:0 1 33px;width:33px;min-width:0;gap:0;justify-content:flex-start;padding:7px 6px;transition:flex-grow 420ms cubic-bezier(.4,0,.2,1),background-color 300ms ease,box-shadow 300ms ease,color 300ms ease;}
+  #capabilities .cap-runway-index button > span {flex:none;width:21px;text-align:center;transition:color 300ms ease,opacity 300ms ease;}
+  #capabilities .cap-runway-index button > strong {display:block;position:absolute;left:35px;right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;opacity:0;transform:translateX(-5px);transition:opacity 220ms ease,transform 300ms ease;}
+  #capabilities .cap-runway-index button[aria-current] {flex:1 1 33px;width:33px;gap:0;justify-content:flex-start;padding:7px 6px;background:#ffffff80;}
+  #capabilities .cap-runway-index button[aria-current] > strong {opacity:1;transform:translateX(0);}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce) {#capabilities .cap-runway-index button,#capabilities .cap-runway-index button > strong {transition:none;}}
+
+@media (max-width:800px) {
+  #about {padding-top:var(--about-copy-offset,0px);}
+  .projects-content {padding-top:100px;}
+}
+
+@media (max-width:800px) and (max-height:620px) {
+  .sphere-company-tethers .sphere-tether-motion {width:80px;min-width:0;min-height:30px;padding:5px 8px;}
+  .sphere-company-tethers .sphere-tether-motion img {max-width:64px;max-height:18px;}
+  .sphere-company-tethers .company-talentum {font-size:16px;letter-spacing:-.6px;}
+}
+
+@media (max-width:800px) {
+  .header.site-header {min-height:72px;padding:14px 18px;}
+  .site-header .wordmark {font-size:18px;}
+  .site-header .contact-button {font-size:14px;padding:10px 13px;}
+  .site-header .settings-toggle {width:36px;height:36px;}
+  .section-dots.section-scroll,.section-dots.section-scroll.is-visible {top:90px;}
+  .projects-screen,#capabilities,#process,#about,#contacts {top:164px;}
+  .system-selector {top:164px;}
+}
+@media (max-width:360px) {
+  .header.site-header {padding:12px;min-height:70px;}
+  .site-header .wordmark {font-size:15px;}
+  .site-header .contact-button {font-size:13px;padding:9px;}
+  .site-header .brand-group {gap:5px;}
+  .site-header .header-actions {gap:3px;}
+}
+@media (max-width:800px) and (max-height:620px) {
+  #about > h2 {font-size:26px;margin-bottom:16px;}
+  #about .about-columns {gap:10px;}
+  #about .about-columns > p {font-size:15px;}
+}
+
+@media (max-width:800px) {.projects-viewport {-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 28px),transparent);}}
+@media (max-width:700px) {
+  #capabilities .cap-runway-stage {max-width:480px;}
+  #capabilities .cap-runway-item {max-width:450px;}
+  #capabilities .cap-runway-item .cap-demo {width:var(--cap-mobile-ui-width,350px);min-height:calc(min(444px,max(322px,calc(100svh - 400px))) / var(--cap-mobile-ui-scale,1.285714));zoom:var(--cap-mobile-ui-scale,1.285714);}
+  #capabilities .cap-runway {grid-template-rows:56px minmax(322px,1fr) auto;}
+  #capabilities .cap-runway-index {gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;min-height:52px;padding-bottom:4px;}
+  #capabilities .cap-runway-index::-webkit-scrollbar {display:none;}
+  #capabilities .cap-runway-index button {flex:0 0 44px;width:44px;min-width:44px;min-height:48px;padding:10px;}
+  #capabilities .cap-runway-index button > span {width:24px;font-size:12px;}
+  #capabilities .cap-runway-index button > strong {left:40px;right:12px;font-size:13px;}
+  #capabilities .cap-runway-index button[aria-current] {flex:1 0 112px;width:auto;min-width:112px;min-height:48px;padding:10px;}
+}
+@media (max-width:800px) {.process-stop,.process-stop:nth-child(even) {gap:clamp(28px,4svh,44px);}}

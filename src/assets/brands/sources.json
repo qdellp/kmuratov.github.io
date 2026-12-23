@@ -1,0 +1,26 @@
+{
+  "checked": "2026-10-17",
+  "geex": {
+    "source": "https://geex-arts.com/",
+    "asset": "Header Brand Logo, inline SVG"
+  },
+  "moyabron": {
+    "source": "https://moyabron.ru/",
+    "asset": "https://moyabron.ru/brand/logo-black.svg"
+  },
+  "unitess": {
+    "source": "Existing portfolio/Figma export"
+  },
+  "axgrid": {
+    "source": "Existing portfolio/Figma export"
+  },
+  "talentum": {
+    "source": "User-provided Talentum Brand Kit",
+    "asset": "talentum logo.svg (original white SVG, CSS tint on light backgrounds)"
+  },
+  "croc": {
+    "source": "https://toplogos.ru/logo-croc/",
+    "asset": "https://toplogos.ru/images/logo-croc.png",
+    "note": "User-selected logo, original transparent PNG instead of padded thumbnail"
+  }
+}

@@ -1,0 +1,22 @@
+/* Section headings line up with "Избранные проекты" (the projects heading),
+   closer to the header. "Обо мне" keeps its own layout. The offsets account for
+   each section's inner spacing above its heading. */
+:root { --section-heading-top: 148px; }
+@media (min-width:801px) {
+  html #capabilities { top: calc(var(--section-heading-top) - 10px); }
+  html #process { top: var(--section-heading-top); }
+  html #contacts { top: var(--section-heading-top); }
+  /* the eyebrow label sits above this heading, so the screen starts higher */
+  html .portfolio-screen.web-preview-screen { top: calc(var(--section-heading-top) - 41px); align-items: start; }
+  .web-preview-screen .web-preview-copy {position:absolute;left:0;top:calc(50svh - var(--section-heading-top) + 41px);transform:translateY(-50%);width:42.97619%;}
+  .web-preview-screen .web-preview-art {grid-column:2;align-self:center;}
+  /* match the header's width; keep the title on its two authored lines */
+  html .portfolio-screen.web-preview-screen { left: calc(2.91667% + 41px); right: calc(2.91667% + 24px); }
+  html .portfolio-screen.web-preview-screen h2 { white-space: nowrap; font-size: clamp(40px, 4.6vw, 86px); }
+}
+@media (max-width:800px) {
+  :root { --section-heading-top: calc(var(--m-header-bottom, 70px) + 54px); }
+  html #capabilities { top: calc(var(--section-heading-top) - 6px); }
+  html .portfolio-screen.web-preview-screen { top: calc(var(--section-heading-top) - 6px); }
+  html .web-preview-screen .web-preview-eyebrow { margin-bottom: 6px; }
+}

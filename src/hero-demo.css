@@ -1,0 +1,9 @@
+.hero-demo-cursor {position:fixed;left:0;top:0;width:26px;height:30px;z-index:15;pointer-events:none!important;opacity:0;transition:opacity 160ms ease;filter:drop-shadow(0 1px 1px #00000040);}
+.hero-demo-cursor.is-visible {opacity:1;}
+.hero-demo-cursor svg {position:absolute;inset:0;width:100%;height:100%;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+.hero-demo-cursor .demo-arrow {fill:#171717;stroke:#fff;}
+.hero-demo-cursor .demo-hand {fill:#fff;stroke:#171717;}
+.hero-demo-cursor .demo-hand {display:none;}
+.hero-demo-cursor.is-grabbing .demo-arrow {display:none;}
+.hero-demo-cursor.is-grabbing .demo-hand {display:block;}
+@media(prefers-reduced-motion:reduce) {.hero-demo-cursor {display:none;}}

@@ -1,0 +1,13 @@
+<dialog class="sphere-settings" id="sphere-settings" aria-labelledby="sphere-settings-title">
+  <div class="sphere-settings-heading"><div><h2 id="sphere-settings-title">Настройки сферы</h2><p>Настройте её характер и свечение.</p></div><button class="dialog-close" id="sphere-settings-close" type="button" aria-label="Закрыть настройки сферы">×</button></div>
+  <button class="sphere-preview-link" type="button" data-sphere-preview>Показать сферу <span aria-hidden="true">↗</span></button>
+  <div class="sphere-settings-controls">
+    <label>Размер точек <output data-sphere-output="pointSize">80%</output><input type="range" min="40" max="180" step="5" value="80" data-sphere-setting="pointSize"></label>
+    <label>Яркость <output data-sphere-output="brightness">135%</output><input type="range" min="40" max="180" step="5" value="135" data-sphere-setting="brightness"></label>
+    <label>Свечение <output data-sphere-output="glow">165%</output><input type="range" min="0" max="180" step="5" value="165" data-sphere-setting="glow"></label>
+    <label>Скорость вращения <output data-sphere-output="rotationSpeed">160%</output><input type="range" min="0" max="200" step="5" value="160" data-sphere-setting="rotationSpeed"></label>
+    <label>Разлёт частиц <output data-sphere-output="scatter">50%</output><input type="range" min="0" max="180" step="5" value="50" data-sphere-setting="scatter"></label>
+  </div>
+  <div class="sphere-settings-colors"><label>Основной цвет<input type="color" value="#6f5cff" data-sphere-setting="baseColor"></label><label>При наведении<input type="color" value="#00baff" data-sphere-setting="hoverColor"></label></div>
+  <div class="sphere-settings-footer"><span>Изменения сохраняются в этом браузере.</span><button type="button" data-sphere-reset>Сбросить</button></div>
+</dialog>

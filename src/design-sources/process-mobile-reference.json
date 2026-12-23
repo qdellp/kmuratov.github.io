@@ -1,0 +1,9 @@
+{
+  "source": "https://www.figma.com/design/tHYgwv6R1DuGeDzqN3zr4v/DSM-400--Red-?node-id=12913-1967",
+  "nodeId": "12913:1967",
+  "curves": [
+    "assets/figma/process-mobile-12913-1968.svg",
+    "assets/figma/process-mobile-12913-1973.svg"
+  ],
+  "implementation": "The exact native Vector 34 curve supplies the animated path; alternate links mirror it horizontally. Existing wave, scroll timing and gradients are retained."
+}

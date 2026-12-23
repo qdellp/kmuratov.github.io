@@ -1,0 +1,76 @@
+/* One particle sculpture moves from the horizon to the contact screen. */
+#about { bottom: 0; display: flex; flex-direction: column; overflow: hidden; }
+#about, #contacts { z-index: 3; }
+#about.is-visible, #contacts.is-visible { pointer-events: none; }
+#about > h2, #about > .about-columns { flex-shrink: 0; position: relative; pointer-events: auto; }
+.about-sphere {
+  position: absolute; z-index: 2; top: 0; left: 0;
+  opacity: 0; visibility: hidden; overflow: visible; border-radius: 50%;
+  pointer-events: none; touch-action: none; user-select: none; cursor: grab;
+  transform-origin: center; contain: layout size; isolation: isolate;
+  transition: opacity 400ms ease, visibility 0s linear 400ms;
+}
+.about-sphere.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.about-sphere.is-dragging { cursor: grabbing; }
+html.is-sphere-dragging, html.is-sphere-dragging * { cursor: grabbing !important; user-select: none !important; }
+.about-sphere canvas { display: block; position: absolute; width: 124%; height: 124%; left: -12%; top: -12%; pointer-events: none; }
+#contacts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; overflow: visible; }
+#contacts .contact-intro { grid-column: 1 / 3; grid-row: 1; max-width: 530px; pointer-events: auto; }
+#contacts .contact-intro h2 { margin: 0 0 22px; font-size: clamp(34px, 3.6vw, 56px); }
+#contacts .contact-intro p { max-width: 410px; margin: 0; font-size: 14px; line-height: 1.7; }
+#contacts .contact-links { grid-column: 2; grid-row: 3; justify-self: end; max-width: 100%; pointer-events: auto; padding-bottom: 18px; }
+#contacts .contact-email { font-size: clamp(17px, 1.55vw, 27px); }
+#contacts .contact-email span { margin-left: 8px; }
+#contacts .contact-behance { margin-top: 22px; }
+@media (max-width: 1100px) {
+  #contacts { display: flex; flex-direction: column; }
+  #contacts .contact-intro { flex-shrink: 0; max-width: 620px; }
+  #contacts .contact-intro h2 { font-size: clamp(30px, 4.7vw, 46px); margin-bottom: 16px; }
+  #contacts .contact-intro p { max-width: 510px; font-size: 14px; }
+  #contacts .contact-links { margin-top: auto; align-self: flex-end; flex-shrink: 0; padding-bottom: 0; text-align: right; }
+  #contacts .contact-email { font-size: clamp(17px, 2.8vw, 26px); }
+  #contacts .contact-behance { margin-top: 15px; }
+}
+@media (max-height: 730px) and (min-width: 1101px) {
+  #contacts .contact-intro { max-width: 460px; }
+  #contacts .contact-intro h2 { font-size: clamp(32px, 3.1vw, 42px); }
+  #contacts .contact-intro p { max-width: 370px; font-size: 13px; }
+}
+@media (max-width: 800px), (max-height: 680px) {
+  #about > h2 { margin-bottom: 26px; }
+  #about .about-columns { gap: 18px; }
+  #about .about-columns > p { font-size: 17px; line-height: 1.55; }
+  #about .about-columns > div p { font-size: 13px; line-height: 1.65; }
+  #about .about-columns > div > span { margin-top: 16px; }
+}
+@media (max-width: 480px) {
+  #about, #contacts { top: 174px; }
+  #about > h2 { font-size: 30px; margin: 10px 0 23px; }
+  #about .about-columns { gap: 14px; }
+  #about .about-columns > p { font-size: 16px; line-height: 1.5; }
+  #about .about-columns > div p { font-size: 12px; line-height: 1.65; }
+  #about .about-columns > div > span { margin-top: 12px; font-size: 9px; }
+  #contacts .contact-intro h2 { font-size: 31px; margin-bottom: 16px; }
+  #contacts .contact-intro p { font-size: 12px; line-height: 1.7; }
+  #contacts .contact-links { align-self: stretch; text-align: left; }
+  #contacts .contact-email { font-size: 17px; letter-spacing: -.035em; white-space: nowrap; }
+  #contacts .contact-behance { font-size: 12px; }
+}
+@media (max-height: 720px) and (min-width: 801px) {
+  #about, #contacts { top: 158px; }
+  #about > h2 { margin-bottom: 28px; font-size: 42px; }
+  #about .about-columns > p { font-size: 18px; line-height: 1.5; }
+  #about .about-columns > div p { line-height: 1.6; }
+  #about .about-columns > div > span { margin-top: 18px; }
+}
+@media (max-height: 650px) and (max-width: 800px) {
+  #about, #contacts { top: 140px; }
+  #about > h2 { font-size: 28px; margin-bottom: 18px; }
+  #contacts .contact-intro h2 { font-size: 28px; }
+  #contacts .contact-intro p { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .about-sphere { transition: none; } }
+.stage.portfolio-motion-paused .about-sphere { transition: none; }
+/* Touch screens: a vertical swipe over the sphere scrolls the page instead of
+   getting stuck on it; sideways drags still spin the sphere. */
+@media (pointer: coarse) { .about-sphere { touch-action: pan-y; } }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#66717b" stroke-width=".65" opacity=".38"/></pattern>
+</defs>
+<style>
+.box{fill:#191d20;stroke:#a1abb3;stroke-width:1.5;stroke-dasharray:5 3}
+.thumb{fill:#252c30;stroke:#75818b;stroke-width:1.4}
+.rule{fill:none;stroke:#88949e;stroke-width:1.5}
+.guides{fill:none;stroke:#52616a;stroke-width:1;stroke-dasharray:2 6}
+.label,.small{fill:#e0e6e9;font:16px Consolas,monospace}
+.small{font-size:13px;fill:#aab6bc}
+</style>
+<rect width="402" height="874" fill="#141719"/><rect width="402" height="874" fill="url(#grid)"/>
+<path class="guides" d="M24 16V858 M378 16V858"/>
+<text class="small" x="24" y="39" text-anchor="start">09:41</text>
+<text class="small" x="24" y="94" text-anchor="start">Раздел</text><text class="label" x="24" y="151" text-anchor="start">План накоплений</text><rect x="24" y="161" width="98" height="3" rx="2" fill="#717d85"/>
+<rect class="box" x="24" y="184" width="354" height="248" rx="3"/>
+<text class="small" x="48" y="225" text-anchor="start">Цель на месяц</text>
+<rect x="48" y="260" width="128" height="16" rx="2" fill="#717d85"/>
+<rect x="48" y="299" width="99" height="6" rx="2" fill="#717d85"/>
+<circle cx="309" cy="270" r="43" class="box"/>
+<text class="label" x="309" y="275" text-anchor="middle">26%</text>
+<path class="guides" d="M48 343 H354"/>
+<text class="label" x="48" y="387" text-anchor="start">Отложено</text>
+<rect x="275" y="375" width="79" height="6" rx="2" fill="#717d85"/>
+<text class="label" x="24" y="500" text-anchor="start">Ближайшие взносы</text>
+<path class="rule" d="M43 550V710"/>
+<circle cx="43" cy="558" r="8" class="thumb"/>
+<text class="small" x="69" y="564" text-anchor="start">Дата</text>
+<rect x="285" y="554" width="92" height="6" rx="2" fill="#717d85"/>
+<circle cx="43" cy="634" r="8" class="thumb"/>
+<text class="small" x="69" y="640" text-anchor="start">Дата</text>
+<rect x="285" y="630" width="92" height="6" rx="2" fill="#717d85"/>
+<circle cx="43" cy="710" r="8" class="thumb"/>
+<text class="small" x="69" y="716" text-anchor="start">Дата</text>
+<rect x="285" y="706" width="92" height="6" rx="2" fill="#717d85"/>
+<rect class="box" x="24" y="794" width="354" height="55" rx="4"/><text class="label" x="201.0" y="826.5" text-anchor="middle">Посмотреть баланс</text>
+</svg>

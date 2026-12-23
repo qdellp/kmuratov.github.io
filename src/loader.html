@@ -1,0 +1,39 @@
+<!-- SITE_LOADER_START -->
+<div class="site-loader" id="site-loader" role="progressbar" aria-label="Загрузка сайта" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="loader-backdrop" aria-hidden="true"></div>
+  <div class="loader-scene" aria-hidden="true">
+    <div class="loader-shadow"></div>
+    <div class="loader-float">
+    <div class="loader-aura"></div>
+    <div class="loader-orb">
+      <div class="loader-liquid-level">
+        <svg class="loader-fluid" viewBox="0 0 160 200" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="loader-light"><stop stop-color="#b7aeff" stop-opacity=".9"/><stop offset=".45" stop-color="#b7aeff" stop-opacity=".65"/><stop offset="1" stop-color="#b7aeff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="loader-depth"><stop stop-color="#6f5cff" stop-opacity=".8"/><stop offset=".5" stop-color="#6f5cff" stop-opacity=".4"/><stop offset="1" stop-color="#6f5cff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="loader-cyan"><stop stop-color="#83e4ff" stop-opacity=".95"/><stop offset=".35" stop-color="#91eee7" stop-opacity=".8"/><stop offset=".68" stop-color="#91eee7" stop-opacity=".35"/><stop offset="1" stop-color="#91eee7" stop-opacity="0"/></radialGradient>
+            <pattern id="loader-liquid-paint" x="0" y="0" width="160" height="200" patternUnits="userSpaceOnUse">
+              <rect width="160" height="200" fill="#6f5cff"/>
+              <ellipse cx="42" cy="43" rx="66" ry="90" fill="url(#loader-light)"/>
+              <ellipse cx="202" cy="43" rx="66" ry="90" fill="url(#loader-light)"/>
+              <ellipse cx="123" cy="75" rx="60" ry="106" fill="url(#loader-depth)"/>
+              <ellipse cx="-37" cy="75" rx="60" ry="106" fill="url(#loader-depth)"/>
+              <ellipse cx="80" cy="133" rx="96" ry="126" fill="url(#loader-cyan)"/>
+              <ellipse cx="-80" cy="133" rx="96" ry="126" fill="url(#loader-cyan)"/>
+              <ellipse cx="240" cy="133" rx="96" ry="126" fill="url(#loader-cyan)"/>
+            </pattern>
+          </defs>
+          <g class="loader-surface loader-surface-back">
+            <path d="M0 10C20 3 60 3 80 10S140 17 160 10S220 3 240 10S300 17 320 10V200H0Z" fill="url(#loader-liquid-paint)"/>
+          </g>
+          <g class="loader-surface">
+            <path d="M0 10C20 3 60 3 80 10S140 17 160 10S220 3 240 10S300 17 320 10V200H0Z" fill="url(#loader-liquid-paint)"/>
+            <path d="M0 10C20 3 60 3 80 10S140 17 160 10S220 3 240 10S300 17 320 10" stroke="#d4fff5" stroke-opacity=".48" stroke-width=".9"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<!-- SITE_LOADER_END -->

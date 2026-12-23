@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1280">
+  <rect width="1600" height="1280" fill="#ededed"/>
+  <defs>
+    <path id="fold" d="M-312 -800 C-240 -240 330 -120 100 380 Q24 558 112 800 L130 800 Q42 550 122 384 C360 -122 -230 -235 -309 -800Z" fill="#1c1c1c"/>
+    <g id="fan">
+      <use xlink:href="#fold"/>
+      <use xlink:href="#fold" transform="translate(20) scale(.96 1)"/>
+      <use xlink:href="#fold" transform="translate(40) scale(.92 1)"/>
+      <use xlink:href="#fold" transform="translate(60) scale(.88 1)"/>
+      <use xlink:href="#fold" transform="translate(80) scale(.84 1)"/>
+    </g>
+    <g id="drape">
+      <use xlink:href="#fan"/>
+      <use xlink:href="#fan" transform="translate(100) scale(.8 1)"/>
+      <use xlink:href="#fan" transform="translate(200) scale(.6 1)"/>
+      <use xlink:href="#fan" transform="translate(300) scale(.4 1)"/>
+      <use xlink:href="#fan" transform="translate(400) scale(.2 1)"/>
+    </g>
+  </defs>
+  <g transform="translate(800 640) rotate(12) scale(1.64 1.16)">
+    <use xlink:href="#drape"/>
+    <use xlink:href="#drape" transform="rotate(180)"/>
+  </g>
+</svg>

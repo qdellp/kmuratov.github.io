@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874">
+<defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#66717b" stroke-width=".65" opacity=".38"/></pattern>
+</defs>
+<style>
+.box{fill:#191d20;stroke:#a1abb3;stroke-width:1.5;stroke-dasharray:5 3}
+.thumb{fill:#252c30;stroke:#75818b;stroke-width:1.4}
+.rule{fill:none;stroke:#88949e;stroke-width:1.5}
+.guides{fill:none;stroke:#52616a;stroke-width:1;stroke-dasharray:2 6}
+.label,.small{fill:#e0e6e9;font:16px Consolas,monospace}
+.small{font-size:13px;fill:#aab6bc}
+</style>
+<rect width="402" height="874" fill="#141719"/><rect width="402" height="874" fill="url(#grid)"/>
+<path class="guides" d="M24 16V858 M378 16V858"/>
+<text class="small" x="24" y="39" text-anchor="start">09:41</text>
+<text class="small" x="24" y="99" text-anchor="start">Раздел</text><text class="label" x="24" y="156" text-anchor="start">Меню напитков</text><rect x="24" y="166" width="98" height="3" rx="2" fill="#717d85"/>
+<rect x="24" y="178" width="136" height="6" rx="2" fill="#717d85"/>
+<rect class="box" x="22" y="213" width="358" height="96" rx="3"/>
+<text class="small" x="39" y="250" text-anchor="start">Предложение</text>
+<rect x="39" y="273" width="198" height="10" rx="2" fill="#717d85"/>
+<text class="small" x="24" y="339" text-anchor="start">Каталог</text>
+<rect class="thumb" x="22" y="355" width="90" height="98" rx="3"/><path class="guides" d="M22 355l90 98 M112 355l-90 98"/>
+<text class="label" x="127" y="385" text-anchor="start">Напиток</text>
+<rect x="127" y="405" width="106" height="6" rx="2" fill="#717d85"/>
+<rect x="127" y="436" width="45" height="6" rx="2" fill="#717d85"/>
+<circle cx="362" cy="447" r="19" class="box"/>
+<path class="rule" d="M356 447h12 M362 441v12"/>
+<path class="guides" d="M22 468H380"/>
+<rect class="thumb" x="22" y="482" width="90" height="98" rx="3"/><path class="guides" d="M22 482l90 98 M112 482l-90 98"/>
+<text class="label" x="127" y="512" text-anchor="start">Напиток</text>
+<rect x="127" y="532" width="106" height="6" rx="2" fill="#717d85"/>
+<rect x="127" y="563" width="45" height="6" rx="2" fill="#717d85"/>
+<circle cx="362" cy="574" r="19" class="box"/>
+<path class="rule" d="M356 574h12 M362 568v12"/>
+<path class="guides" d="M22 595H380"/>
+<rect class="thumb" x="22" y="609" width="90" height="98" rx="3"/><path class="guides" d="M22 609l90 98 M112 609l-90 98"/>
+<text class="label" x="127" y="639" text-anchor="start">Напиток</text>
+<rect x="127" y="659" width="106" height="6" rx="2" fill="#717d85"/>
+<rect x="127" y="690" width="45" height="6" rx="2" fill="#717d85"/>
+<circle cx="362" cy="701" r="19" class="box"/>
+<path class="rule" d="M356 701h12 M362 695v12"/>
+<path class="guides" d="M22 722H380"/>
+<rect class="box" x="0" y="759" width="402" height="115" rx="3"/>
+<rect class="box" x="20" y="780" width="115" height="43" rx="4"/><text class="label" x="77.5" y="806.5" text-anchor="middle">Меню</text>
+<text class="small" x="202" y="806" text-anchor="middle">Мой заказ</text>
+<text class="small" x="326" y="806" text-anchor="middle">Профиль</text>
+</svg>

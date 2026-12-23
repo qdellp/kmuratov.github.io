@@ -1,0 +1,15 @@
+<svg class="glass-filter-definitions" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="header-glass-refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="header-glass-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="glass-map"/>
+      <feDisplacementMap in="SourceGraphic" in2="glass-map" scale="49" xChannelSelector="R" yChannelSelector="G" result="red-refracted"/>
+      <feColorMatrix in="red-refracted" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red-channel"/>
+      <feDisplacementMap in="SourceGraphic" in2="glass-map" scale="45" xChannelSelector="R" yChannelSelector="G" result="green-refracted"/>
+      <feColorMatrix in="green-refracted" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green-channel"/>
+      <feDisplacementMap in="SourceGraphic" in2="glass-map" scale="41" xChannelSelector="R" yChannelSelector="G" result="blue-refracted"/>
+      <feColorMatrix in="blue-refracted" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue-channel"/>
+      <feBlend in="red-channel" in2="green-channel" mode="screen" result="red-green"/>
+      <feBlend in="red-green" in2="blue-channel" mode="screen"/>
+    </filter>
+  </defs>
+</svg>

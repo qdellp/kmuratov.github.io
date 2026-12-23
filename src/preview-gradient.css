@@ -1,0 +1,33 @@
+.preview-gradient-background {position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1000ms ease;}
+.preview-gradient-background.is-visible {opacity:1;}
+/* White type stays readable over every color in the darker gradient loop. */
+#web-preview .web-preview-copy {color:#fff;}
+#web-preview .web-preview-copy p {color:#f0ebfa;}
+#web-preview .web-preview-eyebrow {color:#e8e0f5;}
+#web-preview .web-preview-status {background:#ffffff0d;border-color:#f1e7ff42;color:#f4effc;}
+#web-preview .web-preview-status i {width:8px;height:8px;background:#6f5cff;border:1px solid #c9c1ff;box-shadow:inset 0 0 3px #ffffffbf,0 0 10px 3px #6f5cffb3,0 0 24px 6px #6f5cff66;animation-name:preview-status-beacon;animation-duration:1500ms;}
+@keyframes preview-status-beacon {0%,100%{opacity:1;scale:1;box-shadow:inset 0 0 3px #ffffffbf,0 0 10px 3px #6f5cffb3,0 0 24px 6px #6f5cff66;}50%{opacity:.55;scale:.82;box-shadow:inset 0 0 2px #ffffff80,0 0 5px 1px #6f5cff80,0 0 12px 2px #6f5cff33;}}
+.portfolio-motion-paused #web-preview .web-preview-status i {animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce){#web-preview .web-preview-status i {animation:none;}}
+#web-preview [data-preview-back] {color:#f0ebfa;}
+#web-preview [data-preview-back] span {color:#e5d6ff;}
+#web-preview .web-preview-art-caption {color:#e2d8ef;}
+.contact-invite-layer {position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity 450ms ease,transform 550ms ease,visibility 0s linear 550ms;}
+.contact-invite-layer.is-visible {opacity:1;visibility:visible;transform:none;transition:opacity 650ms ease 180ms,transform 900ms cubic-bezier(.16,1,.3,1) 180ms,visibility 0s;}
+.contact-invite-layer .web-preview-invite {position:absolute;left:calc(var(--section-frame) + var(--section-padding));bottom:50px;z-index:5;display:flex;align-items:center;gap:14px;padding:8px 0;border:0;background:none;color:#637187;font:10px/1.5 'JetBrains Mono',monospace;pointer-events:auto;cursor:pointer;}
+.contact-invite-layer:not(.is-visible) .web-preview-invite {pointer-events:none;}
+@media(max-width:800px) {.contact-invite-layer .web-preview-invite {font-size:8px;bottom:52px;gap:10px;}}
+/* A solid translucent tint interpolates; gradient images would switch immediately. */
+.header.site-header {transition:transform 420ms cubic-bezier(.22,1,.36,1),background-color 950ms ease,border-color 950ms ease,box-shadow 950ms ease,backdrop-filter 950ms ease;}
+.header.site-header::before,.header.site-header::after {transition:opacity 950ms ease;}
+html[data-theme='dark'] .header.site-header.is-scrolled {background:rgba(11,14,23,.97);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);}
+html[data-theme='dark'] .header.site-header::before {background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 18% 75%,rgba(255,255,255,.08));box-shadow:inset 0 2px 3px rgba(255,255,255,.62),inset 0 -1px 2px rgba(255,255,255,.28);opacity:0;}
+html[data-theme='dark'] .header.site-header::after {background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.15) 28% 72%,rgba(255,255,255,.65));opacity:0;}
+@supports(backdrop-filter:url(#header-glass-refraction)) {html.glass-refraction[data-theme='dark'] .header.site-header.is-scrolled {backdrop-filter:url(#header-glass-refraction) saturate(1.1);-webkit-backdrop-filter:url(#header-glass-refraction) saturate(1.1);}}
+html.web-preview-active .header.site-header.is-scrolled {background:rgba(11,14,23,.43);border-color:#13132226;backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:0 8px 24px #00000026,inset 0 1px 0 #ffffff05;}
+html.web-preview-active .site-header .contact-button {background:rgba(255,255,255,.15);color:#fff;border-color:transparent;}
+@media(prefers-reduced-motion:reduce) {.preview-gradient-background,.contact-invite-layer,.contact-invite-layer.is-visible,.header.site-header,.header.site-header::before,.header.site-header::after {transition:none;}}
+
+/* Film grain on the preview gradient: an alpha-noise mask on the canvas itself. A mix-blend-mode layer here
+   would isolate the stage and switch off backdrop blur on the B2B glass (hero illustration, tabs, pills). */
+.preview-gradient-background {-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 .05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 .05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");-webkit-mask-size:180px;mask-size:180px;}

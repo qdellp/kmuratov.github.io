@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 1280">
+  <rect width="1600" height="1280" fill="#1c1c1c"/>
+  <defs>
+    <ellipse id="route" cx="105" rx="520" ry="176" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <g id="trio">
+      <use xlink:href="#route"/>
+      <use xlink:href="#route" transform="rotate(1.5)"/>
+      <use xlink:href="#route" transform="rotate(3)"/>
+    </g>
+    <g id="arc">
+      <use xlink:href="#trio"/>
+      <use xlink:href="#trio" transform="rotate(4.5)"/>
+      <use xlink:href="#trio" transform="rotate(9)"/>
+      <use xlink:href="#trio" transform="rotate(13.5)"/>
+      <use xlink:href="#trio" transform="rotate(18)"/>
+    </g>
+    <g id="quarter">
+      <use xlink:href="#arc"/>
+      <use xlink:href="#arc" transform="rotate(22.5)" opacity=".91"/>
+      <use xlink:href="#arc" transform="rotate(45)" opacity=".76"/>
+      <use xlink:href="#arc" transform="rotate(67.5)" opacity=".58"/>
+    </g>
+  </defs>
+  <g transform="translate(800 640) rotate(-32) scale(1 .64) skewX(26)">
+    <use xlink:href="#quarter"/>
+    <use xlink:href="#quarter" transform="rotate(90)" opacity=".55"/>
+    <use xlink:href="#quarter" transform="rotate(180)" opacity=".82"/>
+    <use xlink:href="#quarter" transform="rotate(270)" opacity=".45"/>
+  </g>
+</svg>

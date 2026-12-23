@@ -1,0 +1,98 @@
+<div class="cap-runway" data-cap-runway>
+  <nav class="cap-runway-index" aria-label="Темы экспертизы">
+    <button type="button" data-cap-index="0" aria-current="true"><span>01</span><strong>Сценарии</strong><i aria-hidden="true">↗</i></button>
+    <button type="button" data-cap-index="1"><span>02</span><strong>Системность</strong><i aria-hidden="true">↗</i></button>
+    <button type="button" data-cap-index="2"><span>03</span><strong>Реализация</strong><i aria-hidden="true">↗</i></button>
+    <button type="button" data-cap-index="3"><span>04</span><strong>Данные</strong><i aria-hidden="true">↗</i></button>
+    <button type="button" data-cap-index="4"><span>05</span><strong>Роли и доступы</strong><i aria-hidden="true">↗</i></button>
+    <button type="button" data-cap-index="5"><span>06</span><strong>Обратная связь</strong><i aria-hidden="true">↗</i></button>
+  </nav>
+  <div class="cap-runway-stage" aria-label="Живые примеры интерфейсов">
+    <article class="cap-runway-item" data-cap-item="0">
+    <div class="cap-topic-copy">    <span>01 / СЦЕНАРИИ</span><h3>Логика сложных систем</h3>
+    <p>Большие таблицы, многоуровневые фильтры, роли пользователей и массовые операции.</p></div>
+    <div class="cap-demo cap-registry" role="group" aria-label="Интерактивный реестр заявок">
+      <div class="cap-demo-bar"><strong>Реестр заявок</strong><button type="button" class="cap-icon-button" data-registry-reset aria-label="Вернуть исходные заявки" title="Сначала">↺</button></div>
+      <div class="cap-table-tools">
+        <label class="cap-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input type="search" data-registry-search aria-label="Поиск заявки" placeholder="Найти заявку"></label>
+        <select data-registry-filter aria-label="Фильтр по статусу"><option value="all">Все</option><option value="new">Новые</option><option value="review">В работе</option><option value="ready">Готовы</option></select>
+      </div>
+      <div class="cap-table-wrap"><table class="cap-table"><thead><tr><th class="cap-check-cell"><input type="checkbox" data-registry-all aria-label="Выбрать все новые заявки"></th><th scope="col">Заявка</th><th scope="col">Статус</th></tr></thead><tbody data-registry-rows></tbody></table><div class="cap-table-empty" data-registry-empty hidden><span>Ничего не найдено</span><button type="button" data-registry-clear>Сбросить поиск</button></div></div>
+      <div class="cap-table-bottom"><span data-registry-count>4 заявки</span><button type="button" class="cap-primary" data-registry-bulk disabled>В работу <span data-registry-selected>0</span><span aria-hidden="true">↗</span></button></div>
+      <div class="cap-demo-feedback" data-registry-feedback role="status"></div>
+    </div>
+    </article>
+    <article class="cap-runway-item" data-cap-item="1" inert aria-hidden="true">
+    <div class="cap-topic-copy">    <span>02 / СИСТЕМНОСТЬ</span><h3>Дизайн, который растёт</h3>
+    <p>Компоненты, токены, переменные Figma, светлая и тёмная темы.</p></div>
+    <div class="cap-demo cap-design" data-demo-mode="light" role="group" aria-label="Интерактивная дизайн-система">
+      <div class="cap-demo-bar"><strong>Одна система</strong><button type="button" class="cap-icon-button" data-demo-theme aria-label="Включить тёмную тему" title="Сменить тему">◐</button></div>
+      <div class="cap-view-switch" data-design-switch data-view="form" role="group" aria-label="Пример компонента"><button type="button" data-design-view="form" aria-pressed="true">Форма</button><button type="button" data-design-view="card" aria-pressed="false">Карточка</button></div>
+      <div class="cap-design-stage" data-design-stage>
+        <form class="cap-component-preview" data-pane="form" data-design-form>
+          <label class="cap-field-label">Название проекта<input type="text" value="Новый продукт" maxlength="40" required data-demo-project></label>
+          <div class="cap-component-row"><label class="cap-switch"><input type="checkbox" checked data-demo-notifications><span aria-hidden="true"></span>Уведомления</label><button class="cap-primary" type="submit">Сохранить <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <div class="cap-component-card" data-pane="card" hidden inert>
+          <div class="cap-project-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="20" height="20" rx="6"/><rect x="19" y="19" width="20" height="20" rx="6"/></svg></div>
+          <div class="cap-component-card-copy"><strong data-demo-card-title>Новый продукт</strong><span data-demo-card-detail>Уведомления включены</span></div>
+          <button type="button" class="cap-card-open" data-demo-edit aria-label="Редактировать проект">↗</button>
+        </div>
+      </div>
+      <div class="cap-token-controls"><fieldset class="cap-swatches"><legend class="cap-sr-only">Цвет акцента</legend><button type="button" style="--swatch:#6F5CFF" data-demo-accent="#6F5CFF" aria-label="Фиолетовый акцент" aria-pressed="true"></button><button type="button" style="--swatch:#176AE5" data-demo-accent="#176AE5" aria-label="Синий акцент" aria-pressed="false"></button><button type="button" style="--swatch:#138563" data-demo-accent="#138563" aria-label="Зелёный акцент" aria-pressed="false"></button></fieldset><label class="cap-radius-control"><span>Радиус</span><output data-demo-radius-value>12</output><input type="range" min="0" max="20" step="0.1" value="12" data-demo-radius aria-label="Радиус компонентов"></label></div>
+      <div class="cap-demo-feedback" data-design-feedback role="status"></div>
+    </div>
+    </article>
+    <article class="cap-runway-item" data-cap-item="2" inert aria-hidden="true">
+    <div class="cap-topic-copy">    <span>03 / РЕАЛИЗАЦИЯ</span><h3>Связь с разработкой</h3>
+    <p>Прототипы с условной логикой, документация компонентов и проверка реализации.</p></div>
+    <div class="cap-demo cap-handoff" role="group" aria-label="Интерактивный прототип согласования">
+      <div class="cap-demo-bar"><strong>Согласование</strong><button type="button" class="cap-icon-button" data-flow-reset aria-label="Начать согласование сначала" title="Сначала">↺</button></div>
+      <ol class="cap-flow-steps" aria-label="Этапы заявки"><li data-flow-step="draft" aria-current="step"><span aria-hidden="true"></span>Заявка</li><li data-flow-step="review"><span aria-hidden="true"></span>Проверка</li><li data-flow-step="approved"><span aria-hidden="true"></span>Готово</li></ol>
+      <form class="cap-flow-form" data-flow-form>
+        <div class="cap-flow-stage" data-flow-stage>
+          <div class="cap-flow-draft" data-pane="draft"><label class="cap-field-label">Сумма закупки, ₽<input type="number" min="1" max="999999999" step="1" value="75000" required data-flow-amount></label><div class="cap-flow-route" data-flow-route><span aria-hidden="true">↳</span><span data-flow-route-text>Через согласование</span></div></div>
+          <div class="cap-flow-state" data-pane="review" hidden inert><div class="cap-state-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 12v8l5 3"/></svg></div><strong>На согласовании</strong><span data-flow-total></span></div>
+          <div class="cap-flow-state cap-flow-done" data-pane="approved" hidden inert><div class="cap-state-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="m11 21 6 6 13-14"/></svg></div><strong>Можно начинать</strong><span data-flow-total></span></div>
+        </div>
+        <button class="cap-primary cap-flow-action" type="submit" data-flow-action>Отправить <span aria-hidden="true">↗</span></button>
+      </form>
+      <details class="cap-spec"><summary>Логика сценария <span aria-hidden="true">+</span></summary><div>До 50 000 ₽ — сразу в работу.<br>Выше — через согласование.<br>Без суммы отправить нельзя.<code data-flow-spec>state: draft</code></div></details>
+      <div class="cap-demo-feedback" data-flow-feedback role="status"></div>
+    </div>
+    </article>
+    <article class="cap-runway-item" data-cap-item="3" inert aria-hidden="true">
+      <div class="cap-topic-copy"><span>04 / ДАННЫЕ</span><h3>Данные, которые ведут к решению</h3><p>Понятные показатели, нужный масштаб и детали без потери общего контекста.</p></div>
+      <div class="cap-demo cap-analytics" role="group" aria-label="Интерактивная аналитика заявок">
+        <div class="cap-demo-bar"><strong>Пульс продукта</strong><span class="cap-live-status">Обновлено</span></div>
+        <div class="cap-periods" role="group" aria-label="Период аналитики"><button type="button" data-cap-period="week" aria-pressed="true">Неделя</button><button type="button" data-cap-period="month" aria-pressed="false">Месяц</button></div>
+        <div class="cap-metric"><span>Закрыто заявок</span><div><strong data-cap-metric>128</strong><small data-cap-growth>+18%</small></div></div>
+        <div class="cap-chart" role="img" aria-label="Объём заявок по дням, растёт к концу недели" data-cap-chart><i style="--height:33%"></i><i style="--height:54%"></i><i style="--height:41%"></i><i style="--height:67%"></i><i style="--height:56%"></i><i style="--height:85%"></i><i style="--height:95%"></i></div>
+        <div class="cap-chart-axis"><span data-cap-axis>Пн</span><span data-cap-axis-end>Вс</span></div>
+        <button class="cap-insight" type="button" data-cap-insight><span>Что изменилось?</span><span aria-hidden="true">↗</span></button><p class="cap-insight-text" data-cap-insight-text hidden role="status">Команда закрывает заявки на 18% быстрее. Больше всего заявок закрыто в воскресенье.</p>
+      </div>
+    </article>
+    <article class="cap-runway-item" data-cap-item="4" inert aria-hidden="true">
+      <div class="cap-topic-copy"><span>05 / РОЛИ</span><h3>Свобода в рамках роли</h3><p>Каждому — свои возможности. Сложные права превращаются в понятные действия.</p></div>
+      <div class="cap-demo cap-permissions" role="group" aria-label="Интерактивные права пользователей">
+        <div class="cap-demo-bar"><strong>Доступ к проекту</strong><span class="cap-role-avatar" aria-hidden="true">КМ</span></div>
+        <div class="cap-access-table-wrap"><table class="cap-access-table"><thead><tr><th scope="col">Имя пользователя</th><th scope="col">Уровень доступа</th></tr></thead><tbody><tr data-access-row><td><span class="cap-user-name"><span class="cap-user-role-icon" role="img" data-access-icon></span><span data-access-name>Анна Смирнова</span></span></td><td><select data-access-select aria-label="Уровень доступа — Анна Смирнова"><option value="viewer" selected>Чтение</option><option value="editor">Редактирование</option><option value="admin">Полный доступ</option></select></td></tr>
+<tr data-access-row><td><span class="cap-user-name"><span class="cap-user-role-icon" role="img" data-access-icon></span><span data-access-name>Илья Волков</span></span></td><td><select data-access-select aria-label="Уровень доступа — Илья Волков"><option value="viewer">Чтение</option><option value="editor" selected>Редактирование</option><option value="admin">Полный доступ</option></select></td></tr>
+<tr data-access-row><td><span class="cap-user-name"><span class="cap-user-role-icon" role="img" data-access-icon></span><span data-access-name>Мария Ким</span></span></td><td><select data-access-select aria-label="Уровень доступа — Мария Ким"><option value="viewer">Чтение</option><option value="editor">Редактирование</option><option value="admin" selected>Полный доступ</option></select></td></tr>
+<tr data-access-row><td><span class="cap-user-name"><span class="cap-user-role-icon" role="img" data-access-icon></span><span data-access-name>Олег Соколов</span></span></td><td><select data-access-select aria-label="Уровень доступа — Олег Соколов"><option value="viewer" selected>Чтение</option><option value="editor">Редактирование</option><option value="admin">Полный доступ</option></select></td></tr></tbody></table></div>
+        <div class="cap-access-footer"><span>4 участника</span><span data-access-saved>Доступ настроен</span></div>
+        <p class="cap-demo-feedback" data-cap-role-feedback role="status"></p>
+      </div>
+    </article>
+    <article class="cap-runway-item" data-cap-item="5" inert aria-hidden="true">
+      <div class="cap-topic-copy"><span>06 / ОБРАТНАЯ СВЯЗЬ</span><h3>Понятно на каждом шаге</h3><p>Загрузка, ошибка и успех — часть сценария. Пользователь всегда знает, что дальше.</p></div>
+      <div class="cap-demo cap-recovery" data-cap-recovery-state="ready" role="group" aria-label="Интерактивный импорт данных с восстановлением после ошибки">
+        <div class="cap-demo-bar"><strong>Импорт данных</strong><button type="button" class="cap-icon-button" data-cap-import-reset aria-label="Начать импорт заново" title="Сначала">↺</button></div>
+        <div class="cap-import-scene"><div class="cap-import-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6h14l8 8v27H14z"/><path d="M28 6v9h8M20 25h10M20 31h7"/></svg></div><strong data-cap-import-title>Заявки.csv</strong><span data-cap-import-detail>128 строк · готово к проверке</span><div class="cap-import-progress" aria-hidden="true"><i></i></div></div>
+        <div class="cap-import-footer"><span data-cap-import-note>Данные можно проверить до загрузки</span><button type="button" class="cap-primary" data-cap-import-action>Проверить <span aria-hidden="true">↗</span></button></div><div class="cap-demo-feedback" data-cap-import-feedback role="status"></div>
+      </div>
+    </article>
+  </div>
+  <div class="cap-runway-context" aria-live="polite" aria-atomic="true"><span class="cap-runway-count" data-cap-count>01 / 06</span><h3 data-cap-title>Логика сложных систем</h3><p data-cap-description>Большие таблицы, многоуровневые фильтры, роли пользователей и массовые операции.</p><span class="cap-runway-try"><i aria-hidden="true"></i>Попробуйте интерфейс</span></div>
+  <div class="cap-runway-progress" aria-hidden="true"><i></i></div>
+</div>
