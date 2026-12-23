@@ -157,6 +157,7 @@ function scene(work){
     const root=el.shadowRoot;if(!root||root.querySelector('[data-gallery-fit]'))return;
     const css=document.createElement('style');css.dataset.galleryFit='';
     css.textContent='#container{width:100%;height:100%;overflow:hidden}#spline{display:block;width:100%!important;height:100%!important;touch-action:none}';
+    if(mobileGallery.matches&&box.closest('.gallery-tile'))css.textContent+=' #spline{height:auto!important;aspect-ratio:1/1;max-height:100%;}';
     root.append(css);
   };
   // Cover just the visible export badge with an opaque, square-cornered
@@ -311,7 +312,7 @@ function tile(id){
  const w=works[id], isScene=w.kind==='spline';
  const b=document.createElement(isScene?'div':'button');
  b.className='gallery-tile ai-trigger'+(isScene?' gallery-tile--scene':'')+(lightEdgeWorks.has(id)?' gallery-tile--light-edge':'');
- b.style.aspectRatio=w.ratio;b.dataset.id=id;const content=media(w);b.append(content);
+ b.style.aspectRatio=isScene&&mobileGallery.matches?0.86:w.ratio;b.dataset.id=id;const content=media(w);b.append(content);
  if(w.kind==='video'){attachVideoIndicator(content,b);videoObserver.observe(content);}
  if(isScene){
   b.setAttribute('role','group');b.setAttribute('aria-label',w.title);
@@ -376,7 +377,7 @@ function render(force=false){
  const gap=band==='narrow'?10:band==='medium'?10:12;
  grid.style.setProperty('--bento-gap',gap+'px');
  for(const row of grid.children){
-  const cols=[...row.children].map(c=>{const ids=JSON.parse(c.dataset.ids);return {c,n:ids.length,r:1/ids.reduce((a,id)=>a+1/works[id].ratio,0)};});
+  const cols=[...row.children].map(c=>{const ids=JSON.parse(c.dataset.ids);return {c,n:ids.length,r:1/ids.reduce((a,id)=>a+1/(works[id].kind==='spline'&&mobileGallery.matches?0.86:works[id].ratio),0)};});
   let h=(width-gap*(cols.length-1)+cols.reduce((a,c)=>a+c.r*(c.n-1)*gap,0))/cols.reduce((a,c)=>a+c.r,0);
   // Preserve every image in full. Full-width phone artwork on mobile
   // keeps its native proportions; only unusually tall desktop singletons
