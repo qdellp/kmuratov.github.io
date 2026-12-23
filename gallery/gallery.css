@@ -483,3 +483,8 @@ html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; 
  .gallery-page .gallery-tile--scene .scene-box > spline-viewer { inset:0; width:100%; height:100%; transform:none; }
  .gallery-page .gallery-tile--scene .scene-activate { pointer-events:auto; }
 }
+
+.scene-holder { position:relative; }
+.scene-wait-ring { position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid rgba(120,120,120,.2);border-top-color:#777;border-radius:50%;animation:scene-wait-spin .85s linear infinite;pointer-events:none; }
+@keyframes scene-wait-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){.scene-wait-ring{animation:none}}
