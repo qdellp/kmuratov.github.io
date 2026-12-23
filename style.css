@@ -1249,3 +1249,41 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
   #work { max-width:112vh; max-width:112lvh; }
   .card .frame { max-height:85vh; max-height:85lvh; }
 }
+
+/* De-emphasize off-focus large project covers without interrupting reveal or parallax. */
+.interactive #work .stack .card.lead .frame { filter:blur(0px) opacity(1); }
+.interactive #work .stack .card.lead:not(.is-featured):not(:focus-visible) .frame { filter:blur(15px) opacity(.6); }
+@media(prefers-reduced-motion:no-preference) {
+ .interactive #work .stack .card.lead .frame { transition:scale 420ms var(--ease), filter 420ms var(--ease); }
+}
+@media(max-width:767px) {
+ .interactive #work .stack .card.lead:not(.is-featured):not(:focus-visible) .frame { filter:blur(10px) opacity(.6); }
+}
+
+
+/* Shared minimalist scrollbar. Reserve the viewport gutter even while a modal
+   locks the document, so opening and closing does not reflow the page. */
+html, html.locked { scrollbar-gutter: stable; }
+@supports selector(::-webkit-scrollbar) {
+ html, .project-row { scrollbar-width: auto; scrollbar-color: auto; }
+ ::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+ ::-webkit-scrollbar-track { background: transparent; }
+ ::-webkit-scrollbar-thumb {
+   border: 1px solid transparent; border-radius: 999px;
+   background-color: #b6b6b6; background-clip: padding-box;
+   transition: background-color 350ms ease-in-out;
+ }
+ ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active {
+   background-color: #000;
+ }
+ ::-webkit-scrollbar-corner { background: transparent; }
+}
+@supports not selector(::-webkit-scrollbar) {
+ html, .project-row, .menu { scrollbar-width: thin; scrollbar-color: #b6b6b6 transparent; }
+}
+/* The project dialog already has a custom draggable rail. Match its thumb. */
+.case-thumb { background: #b6b6b6; transition: background-color 350ms ease-in-out; }
+.case-rail:is(:hover, :active) .case-thumb { background: #000; }
+@media(forced-colors:active) {
+ html, .project-row, .menu { scrollbar-color: auto; }
+}

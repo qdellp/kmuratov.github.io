@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Галерея работ Константина Муратова, не вошедших в избранные проекты.">
+  <link rel="canonical" href="https://kmuratov.com/gallery/">
+  <meta name="theme-color" content="#ffffff">
+  <title>Галерея — K.Muratov</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="works.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body class="gallery-page">
+  <a class="skip" href="#gallery-title">К галерее</a>
+  <nav class="on-paper gallery-nav" aria-label="Навигация">
+    <div class="nav-links">
+      <a class="gallery-return ai-trigger" href="../index.html#personal-gallery"><span data-ai="arrow-left" aria-hidden="true"></span> Назад</a>
+      <a class="brand" href="../index.html" aria-label="K.Muratov — на главную">K.Muratov</a>
+      <a href="../index.html#contacts">Связаться</a>
+    </div>
+  </nav>
+
+  <main class="gallery-main">
+    <div class="gallery-intro">
+      <h1 id="gallery-title">Галерея</h1>
+      <p>Работы, не вошедшие в избранные проекты: интерфейсы, графика, моушн и 3D.</p>
+    </div>
+    <div class="gallery-toolbar">
+      <div class="gallery-filters" role="group" aria-label="Категории галереи">
+        <button data-category="all" aria-pressed="true">Все</button>
+        <button data-category="web" aria-pressed="false">Интерфейсы</button>
+        <button data-category="graphics" aria-pressed="false">Графика</button>
+        <button data-category="motion" aria-pressed="false">Моушн</button>
+        <button data-category="3d" aria-pressed="false">3D</button>
+      </div>
+
+    </div>
+    <div class="gallery-grid" id="gallery-grid" aria-label="Работы"></div>
+    <p class="gallery-empty" hidden>В этой категории пока нет работ.</p>
+    <noscript><p>Для интерактивного просмотра галереи включите JavaScript.</p></noscript>
+    <div class="gallery-end">
+      <a class="gallery-return ai-trigger" href="../index.html#personal-gallery"><span data-ai="arrow-left" aria-hidden="true"></span> Вернуться к портфолио</a>
+      <small>kmuratov.com / 2026</small>
+    </div>
+  </main>
+
+  <dialog class="gallery-viewer" aria-label="Просмотр работы">
+    <div class="gallery-veil" aria-hidden="true"></div>
+    <div class="gallery-viewer-stage"></div>
+    <div class="gallery-viewer-meta gallery-visually-hidden">
+      <span class="gallery-viewer-title"></span>
+      <span class="gallery-viewer-caption"></span>
+    </div>
+    <button class="gallery-prev gallery-overlay-control ai-trigger" type="button" aria-label="Предыдущая работа">
+      <span data-ai="chevron-left" aria-hidden="true"></span>
+    </button>
+    <button class="gallery-next gallery-overlay-control ai-trigger" type="button" aria-label="Следующая работа">
+      <span data-ai="chevron-right" aria-hidden="true"></span>
+    </button>
+    <span class="gallery-position" aria-live="polite"></span>
+    <button class="gallery-close gallery-overlay-control ai-trigger" type="button" aria-label="Закрыть просмотр" autofocus>
+      <span data-ai="x" aria-hidden="true"></span>
+    </button>
+
+  </dialog>
+</body>
+</html>
