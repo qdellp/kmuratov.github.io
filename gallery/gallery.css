@@ -496,3 +496,10 @@ html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; 
  #personal-gallery .gallery-preview-strip .gallery-art { width:73%; height:100%; aspect-ratio:auto; }
  #personal-gallery .gallery-preview-strip .gallery-art img { object-fit:cover; }
 }
+
+@media(max-width:767px){
+ #personal-gallery .gallery-preview-strip .gallery-art { height:auto; aspect-ratio:4/3; width:80%; }
+ #personal-gallery .gallery-preview-strip .gallery-art img { object-fit:contain; }
+ #personal-gallery .gallery-preview-strip [data-position="depth-1"] { --offset:28%; }
+ #personal-gallery .gallery-preview-strip [data-position="depth-2"], #personal-gallery .gallery-preview-strip [data-position="parked"] { --offset:61%; }
+}
