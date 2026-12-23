@@ -144,7 +144,7 @@ function loadSpline(){
 }
 function scene(work){
   const box=document.createElement('div'); box.className='scene-box';
-  const fallback=document.createElement('div');fallback.className='scene-fallback';fallback.innerHTML='<span class="scene-symbol" aria-hidden="true">' + icon('box') + '</span><strong></strong><small>Загрузка…</small>';fallback.querySelector('strong').textContent=work.title;box.append(fallback);
+  const fallback=document.createElement('div');fallback.className='scene-fallback';fallback.innerHTML='<span class="scene-wait-ring" aria-hidden="true"></span><small class="gallery-visually-hidden">Загрузка…</small>';box.append(fallback);
   // Keep the original Spline badge visible on the third scene.
   const patch=work.id==='spline-3'?null:document.createElement('span');
   if(patch){patch.className='scene-brand-patch';patch.hidden=true;patch.setAttribute('aria-hidden','true');box.append(patch);}
@@ -184,7 +184,8 @@ function scene(work){
   el.addEventListener('load-start',fitCanvas);
   el.addEventListener('load-complete',()=>{fitCanvas();fallback.hidden=true;el.classList.add('loaded');startPatch();});
   loadSpline().then(()=>{if(box.isConnected){box.append(el);fitCanvas();el.classList.add('loaded');}}).catch(fail);
-  setTimeout(()=>{if(!fallback.hidden)fail();},18000);
+  const failTimer=setTimeout(()=>{if(!fallback.hidden)fail();},18000);
+  box.disposeScene=()=>{clearTimeout(failTimer);patchObserver?.disconnect();el.remove();};
   // The actual viewer receives pointer events; only the separate expand control opens the modal.
   return box;
 }
@@ -290,13 +291,18 @@ const videoObserver=new IntersectionObserver(entries=>{
 document.addEventListener('visibilitychange',syncVideos);
 reduced.addEventListener('change',syncVideos);
 const sceneObserver=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{const holder=e.target;if(e.isIntersecting){if(!mobileGallery.matches&&!holder.querySelector('.scene-box'))holder.replaceChildren(scene(works[holder.dataset.workId]));}else if(holder.querySelector('.scene-box'))resetSceneHolder(holder);});
-},{rootMargin:'100px'});
+ for(const e of entries){const holder=e.target;if(e.isIntersecting&&!holder.querySelector('.scene-box'))holder.replaceChildren(scene(works[holder.dataset.workId]));}
+},{rootMargin:'0px'});
+const sceneUnloadObserver=new IntersectionObserver(entries=>{
+ for(const e of entries){if(!e.isIntersecting&&e.target.querySelector('.scene-box'))resetSceneHolder(e.target);}
+},{rootMargin:'150% 0px'});
 function resetSceneHolder(holder){
- holder.replaceChildren();const button=document.createElement('button');button.type='button';button.className='scene-fallback scene-activate';button.innerHTML='<span class="scene-symbol" aria-hidden="true">'+icon('box')+'</span><strong>Интерактивная 3D-сцена</strong><small>Нажмите, чтобы открыть</small>';button.onclick=()=>open(visible.indexOf(holder.dataset.workId),button);holder.append(button);
+ holder.querySelector('.scene-box')?.disposeScene?.();
+ holder.replaceChildren();
+ const indicator=document.createElement('span');indicator.className='scene-wait-ring';indicator.setAttribute('aria-label','Загрузка 3D-сцены');holder.append(indicator);
 }
 function media(w,full=false){
-  if(w.kind==='spline'){if(full)return scene(w);const holder=document.createElement('div');holder.className='scene-holder';holder.dataset.workId=w.id;holder.innerHTML='<div class="scene-fallback"><span class="scene-symbol" aria-hidden="true">' + icon('box') + '</span><strong>Интерактивная 3D-сцена</strong><small>Загрузка…</small></div>';if(mobileGallery.matches)resetSceneHolder(holder);sceneObserver.observe(holder);return holder;}
+  if(w.kind==='spline'){if(full)return scene(w);const holder=document.createElement('div');holder.className='scene-holder';holder.dataset.workId=w.id;resetSceneHolder(holder);sceneObserver.observe(holder);sceneUnloadObserver.observe(holder);return holder;}
   if(w.kind==='video'){
     const v=document.createElement('video');v.className='gallery-media';v.poster=w.poster;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='none';
     v.dataset.src=w.src;if(w.stream)v.dataset.stream='true';
@@ -370,7 +376,7 @@ function render(force=false){
  const band=layoutBand(width);const key=selected+'-'+band;const groups=makeGroups(width);
  const rebuilding=force||currentLayout!==key;
  if(rebuilding){
-  clearReveals();currentLayout=key;videoObserver.disconnect();sceneObserver.disconnect();videos.forEach(v=>stopVideo(v,true));onscreenVideos.clear();videos=[];grid.replaceChildren();visible=groups.flat(2);
+  clearReveals();currentLayout=key;videoObserver.disconnect();sceneObserver.disconnect();sceneUnloadObserver.disconnect();grid.querySelectorAll('.scene-box').forEach(b=>b.disposeScene?.());videos.forEach(v=>stopVideo(v,true));onscreenVideos.clear();videos=[];grid.replaceChildren();visible=groups.flat(2);
   for(const group of groups){const row=document.createElement('div');row.className='bento-row';for(const ids of group){const col=document.createElement('div');col.className='bento-col';col.dataset.ids=JSON.stringify(ids);ids.forEach(id=>col.append(tile(id)));row.append(col);}grid.append(row);}
   updateFilterButtons(pendingFilter??selected);$('.gallery-empty').hidden=visible.length>0;
  }
