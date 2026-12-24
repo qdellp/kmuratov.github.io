@@ -946,6 +946,7 @@ window.PRACTICE_DOTS_CONFIG = {
   transitionDuration: 1750, // Total duration of triggered 3D dot morph (ms)
   transitionSweep: 800,     // Left-to-right stagger window across the sculpture (ms)
   scrollLock: true,         // Lock scroll during transition & step 1 stage at a time
+  scrollSkipLead: 300,      // Allow skipping to the next step 300ms before morph ends
   triggerHysteresis: 0.025, // Scroll threshold hysteresis to prevent boundary chatter
   scatterRadius: 0.16,      // Compact 3D scatter amplitude during morph (in model units)
   scatterSwirl: 0.24,       // Subtle 3D swirl angle during morph transition (radians)
@@ -1507,7 +1508,8 @@ window.PRACTICE_DOTS_CONFIG = {
     animElapsed = 0;
     animActive = true;
     const totalDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
-    stepLockUntil = performance.now() + totalDur;
+    const skipLead = Math.max(0, Number(cfg.scrollSkipLead) ?? 300);
+    stepLockUntil = performance.now() + Math.max(0, totalDur - skipLead);
     wake();
   }
 
@@ -1566,7 +1568,7 @@ window.PRACTICE_DOTS_CONFIG = {
     }
 
     // While a step transition is locked (or programmatic tween is running), keep current stage steady.
-    if (scrollTweenRaf || (cfg.scrollLock && (animActive || performance.now() < stepLockUntil))) {
+    if (scrollTweenRaf || (cfg.scrollLock && performance.now() < stepLockUntil)) {
       return;
     }
 
@@ -1974,7 +1976,7 @@ window.PRACTICE_DOTS_CONFIG = {
     const secRect = section.getBoundingClientRect();
     const pinH = pin.clientHeight || window.innerHeight || 1;
     const pinned = isSectionPinned(secRect, pinH);
-    const busy = animActive || performance.now() < stepLockUntil || scrollTweenRaf;
+    const busy = performance.now() < stepLockUntil || scrollTweenRaf;
 
     // Never intercept scroll before the section is actually pinned on screen.
     if (!pinned) {
@@ -2030,7 +2032,7 @@ window.PRACTICE_DOTS_CONFIG = {
       return;
     }
 
-    const busy = animActive || performance.now() < stepLockUntil || scrollTweenRaf;
+    const busy = performance.now() < stepLockUntil || scrollTweenRaf;
     if (busy) {
       event.preventDefault();
       return;
@@ -2076,7 +2078,7 @@ window.PRACTICE_DOTS_CONFIG = {
       return;
     }
 
-    const busy = animActive || performance.now() < stepLockUntil || scrollTweenRaf;
+    const busy = performance.now() < stepLockUntil || scrollTweenRaf;
     if (busy) {
       event.preventDefault();
       return;

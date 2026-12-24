@@ -1425,6 +1425,7 @@ html.has-practice-canvas #about {
   padding: 0;
   position: relative;
   display: block;
+  scroll-margin-top: -92px;
 }
 html.has-practice-canvas #about .practice-pin {
   position: sticky;
