@@ -130,8 +130,10 @@
   }
 
   let featured = null;
+  let closeNavMenu = () => {};
   function feature(card) {
     if (featured === card) return;
+    if (card) closeNavMenu();
     featured?.classList.remove('is-featured');
     featured = card;
     featured?.classList.add('is-featured');
@@ -193,6 +195,7 @@
       navMenuToggle.setAttribute('aria-label', open ? 'Закрыть меню разделов' : 'Открыть меню разделов');
     }
     setNavMenuOpen(false);
+    closeNavMenu = () => setNavMenuOpen(false);
     navMenuToggle.addEventListener('click', () => setNavMenuOpen(!nav.hasAttribute('data-menu-open')));
     document.addEventListener('click', event => {
       if (!nav.contains(event.target) || event.target.closest('#nav-menu a')) setNavMenuOpen(false);
