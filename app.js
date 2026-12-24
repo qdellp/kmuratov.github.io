@@ -1883,9 +1883,9 @@ window.PRACTICE_DOTS_CONFIG = {
       lastDragY = event.clientY;
       const sens = Number(window.PRACTICE_DOTS_CONFIG.dragSensitivity) || 0.0085;
       rotY += dx * sens;
-      rotX += dy * sens;
+      rotX -= dy * sens;
       velY = clamp(dx * sens * 42, -6, 6);
-      velX = clamp(dy * sens * 42, -6, 6);
+      velX = clamp(-dy * sens * 42, -6, 6);
       wake();
       return;
     }
