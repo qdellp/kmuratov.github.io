@@ -90,17 +90,21 @@
       outputColor = vec4(film * ignition, 1.);
     }`;
 
-  // A separate transparent surface follows the changing bounds of the glass pill.
+  // A separate transparent surface follows the changing bounds and corner radius of the glass nav.
   const reflection = `
-    uniform float progress;
+    uniform float progress, corner;
     void main() {
       vec2 p = gl_FragCoord.xy - size*.5;
-      vec2 q = vec2(max(0., abs(p.x) - (size.x-size.y)*.5),p.y);
-      float edge = max(0., size.y*.5 - length(q));
+      vec2 halfSize = size*.5;
+      float r = clamp(corner, 0., min(halfSize.x, halfSize.y));
+      vec2 q = abs(p) - (halfSize - vec2(r));
+      float sd = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r;
+      float edge = max(0., -sd);
+      float refH = max(r * 2., 1.);
       float x = p.x / size.x;
       float sweep = .49 * sin(time*.63 + 2.4 * progress) + pointer.x*.18;
       float shine = exp(-abs(x - sweep + p.y/size.x*.55)*8.);
-      float rim = exp(-edge*78./size.y) * (.19+.66*shine);
+      float rim = exp(-edge*78./refH) * (.19+.66*shine);
       float a = rim + .096*shine * smoothstep(-.5,.5,p.y/size.y);
       outputColor = vec4(vec3(1.),a);
     }`;
@@ -174,7 +178,7 @@
         gl.texImage2D(gl.TEXTURE_2D, 0, modern ? gl.R8 : gl.LUMINANCE, 256,256,0,
           modern ? gl.RED : gl.LUMINANCE, gl.UNSIGNED_BYTE, values);
       }
-      return ['size','time','pointer', canvas === sky ? 'expansion' : transparent ? 'progress' : 'focus', 'converge'].map(name => gl.getUniformLocation(program, name));
+      return ['size','time','pointer', canvas === sky ? 'expansion' : transparent ? 'progress' : 'focus', 'converge', 'corner'].map(name => gl.getUniformLocation(program, name));
     }
     let locations = init();
     canvas.addEventListener('webglcontextlost', event => {
@@ -201,6 +205,10 @@
       gl.uniform2f(locations[2],x,y);
       gl.uniform1f(locations[3],amount);
       if (canvas === light) gl.uniform1f(locations[4], converge);
+      if (transparent) {
+        const radiusCss = parseFloat(getComputedStyle(canvas.parentElement).borderTopLeftRadius) || 26;
+        gl.uniform1f(locations[5], radiusCss * ratio);
+      }
       gl.drawArrays(gl.TRIANGLES,0,3);
       canvas.classList.add('painted');
     };
