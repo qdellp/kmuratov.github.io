@@ -1728,11 +1728,36 @@ nav[data-menu-open] .nav-menu-shell {
 }
 .nav-menu a.nav-menu-gallery {
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 500;
-  border-bottom: 1px solid rgba(0, 0, 0, .06);
-  border-radius: 10px 10px 0 0;
-  margin-bottom: 4px;
-  padding-bottom: 12px;
+  border-radius: 10px;
+  margin-bottom: 2px;
+}
+.nav-gallery-icon {
+  flex: none;
+  overflow: visible;
+}
+.nav-gallery-icon .spark-main {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+.nav-gallery-icon .spark-sub {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes nav-spark-main {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.14) rotate(12deg); }
+}
+@keyframes nav-spark-sub {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.55); opacity: 0.45; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-gallery-icon .spark-main { animation: nav-spark-main 2.4s ease-in-out infinite; }
+  .nav-gallery-icon .spark-sub { animation: nav-spark-sub 2.4s ease-in-out infinite; }
 }
 nav[data-menu-open] .nav-menu a {
   opacity: 1;
