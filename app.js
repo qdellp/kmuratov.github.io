@@ -21,6 +21,7 @@
   let active, origin, scrollFrame;
 
   const stage = $('.stage'), thesis = $('.thesis');
+  const heroKicker = $('.hero-kicker'), scrollHint = $('.scroll-hint');
   const scene = $('.scene'), light = $('#light'), stack = $('.stack');
   const [left, dash, right] = document.querySelectorAll('h1 > span');
   const caseButton = $('.nav-case');
@@ -88,9 +89,10 @@
   });
   // Native sticky positioning provides the timeline, including touch and reverse scrolling.
   function animateIntro(progress, width, height) {
-    const splitAt = ramp(progress, 0, .28);
-    const depart = ramp(progress, .64, .9);
-    const exit = ramp(progress, .58, .81);
+    const introFade = 1 - ramp(progress, 0, .14);
+    const splitAt = ramp(progress, 0, .26);
+    const depart = ramp(progress, .68, .92);
+    const exit = ramp(progress, .68, .88);
     const vertical = mobile.matches && height >= 490;
     // Align unequal phrases to the side columns, independent of their initial widths.
     const scale = 1 - splitAt * (vertical ? .49 : .65);
@@ -107,19 +109,24 @@
     };
     left.style.transform = move(left, -1);
     right.style.transform = move(right, 1);
-    dash.style.opacity = 1 - ramp(progress, 0, .09);
+    dash.style.opacity = 1 - ramp(progress, 0, .08);
     left.style.opacity = right.style.opacity = 1 - depart;
+    if (heroKicker) heroKicker.style.opacity = introFade;
+    if (scrollHint) {
+      scrollHint.style.opacity = introFade;
+      scrollHint.style.pointerEvents = introFade > .1 ? '' : 'none';
+    }
     // Keep the rays in place while reading. Restore the light as the words
     // leave, then let the entire scene recede into the white page.
-    const focus = ramp(progress, 0, .17) * (1 - ramp(progress, .76, .9));
-    const shrink = ramp(progress, .76, 1);
+    const focus = ramp(progress, 0, .16) * (1 - ramp(progress, .78, .92));
+    const shrink = ramp(progress, .78, 1);
     scene.style.transform = shrink ? 'scale(' + (1 - .2 * shrink) + ')' : '';
     scene.style.borderRadius = shrink ? '10px' : '';
     light.dispatchEvent(new CustomEvent('sceneprogress', {detail: {progress, focus}}));
-    const enter = ramp(progress, .16, .45);
-    const offset = vertical ? .07 : .32;
-    thesis.style.opacity = (1 - exit) * ramp(progress, .15, .24);
-    thesis.style.transform = 'translateY(' + ((1 - enter) * offset - exit * Math.min(.31, offset)) * height + 'px)';
+    const enter = ramp(progress, .18, .42);
+    const offset = vertical ? .07 : .28;
+    thesis.style.opacity = (1 - exit) * ramp(progress, .18, .28);
+    thesis.style.transform = 'translateY(' + ((1 - enter) * offset - exit * Math.min(.28, offset)) * height + 'px)';
   }
 
   let featured = null;
@@ -156,6 +163,13 @@
     $('.nav-description').textContent = description;
     caseButton.setAttribute('aria-label', [title, description, 'Открыть кейс'].join(' '));
     caseTitle.textContent = title;
+    if (!reduced.matches) {
+      caseButton.classList.remove('is-changing');
+      void caseButton.offsetWidth;
+      caseButton.classList.add('is-changing');
+    } else {
+      caseButton.classList.remove('is-changing');
+    }
 
     nav.style.setProperty('--case-size', (logo ? 360 : 332) + 'px');
   }
@@ -333,6 +347,18 @@
     try { history.pushState({track}, '', url); } catch { /* The filter still works offline. */ }
     filter(track, true);
   }));
+  document.querySelectorAll('[data-track-cta]').forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const track = link.dataset.trackCta;
+    if (!track) return;
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.searchParams.set('track', track);
+    url.hash = 'work';
+    try { history.pushState({track}, '', url); } catch { /* The filter still works offline. */ }
+    filter(track, true);
+    $('#work').scrollIntoView();
+  }));
   filter(readTrack());
   if (readTrack() !== 'all' && (!location.hash || location.hash === '#work')) {
     requestAnimationFrame(() => $('#work').scrollIntoView());
@@ -457,7 +483,12 @@
     const pos = list.indexOf(card);
     $('#case-position').textContent = (pos + 1) + ' из ' + list.length;
     $('#prev-case').hidden = $('#next-case').hidden = $('#next').hidden = list.length === 1;
-    $('#next').textContent = pos === list.length - 1 ? 'К первому проекту' : 'Далее — ' + list[pos+1].dataset.name;
+    const nextButton = $('#next');
+    const nextLabel = pos === list.length - 1 ? 'К первому проекту' : 'Далее — ' + list[pos+1].dataset.name;
+    nextButton.classList.add('ai-trigger');
+    nextButton.innerHTML = '';
+    nextButton.append(document.createTextNode(nextLabel));
+    nextButton.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" class="ai-icon ai-arrow-right" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>');
     $('#next-case').setAttribute('aria-label','Следующий проект — ' + list[(pos+1)%list.length].dataset.name);
     $('#prev-case').setAttribute('aria-label','Предыдущий проект — ' + list[(pos+list.length-1)%list.length].dataset.name);
     if (!modal.open) {
@@ -552,8 +583,145 @@
   });
   let reach = false;
   const viewer = $('#viewer');
-  viewer.querySelector('button').onclick = () => viewer.close();
-  viewer.addEventListener('close', () => viewer.querySelector('img').removeAttribute('src'));
+  const viewerStage = viewer.querySelector('.gallery-viewer-stage');
+  const viewerVeil = viewer.querySelector('.gallery-veil');
+  const viewerClose = viewer.querySelector('.gallery-close');
+  const viewerEase = 'cubic-bezier(.22,1,.36,1)';
+  let viewerMorphs = [], viewerToken = 0, viewerClosing = false, viewerOrigin = null, viewerLoadToken = 0;
+  function revealCaseOrigin() {
+    viewerOrigin?.classList.remove('is-viewer-origin');
+  }
+  function hideCaseOrigin(el) {
+    revealCaseOrigin();
+    if (el) el.classList.add('is-viewer-origin');
+  }
+  function settleViewerMorph() {
+    ++viewerToken;
+    viewerMorphs.forEach(a => a.cancel());
+    viewerMorphs = [];
+    viewer.classList.remove('is-opening', 'is-closing');
+  }
+  function animateViewerMorph(el, frames, duration) {
+    const anim = el.animate(frames, {duration, easing: viewerEase, fill: 'both'});
+    viewerMorphs.push(anim);
+    return anim;
+  }
+  function awaitViewerMorph(token, callback) {
+    Promise.all(viewerMorphs.map(a => a.finished.catch(() => {}))).then(() => {
+      if (token === viewerToken) callback();
+    });
+  }
+  function viewerTransformToRect(target, rect) {
+    const host = viewerStage.getBoundingClientRect();
+    const w = target.offsetWidth, h = target.offsetHeight;
+    return 'translate3d(' + (rect.x + rect.width / 2 - host.x - host.width / 2) + 'px,' +
+      (rect.y + rect.height / 2 - host.y - host.height / 2) + 'px,0) scale(' +
+      (rect.width / w) + ',' + (rect.height / h) + ')';
+  }
+  function rectInViewport(rect) {
+    return rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.bottom > 0 &&
+      rect.left < innerWidth && rect.top < innerHeight;
+  }
+  function openViewer(zoom) {
+    if (viewer.open) return;
+    viewerOrigin = zoom;
+    viewerClosing = false;
+    settleViewerMorph();
+    const sourceImg = zoom.querySelector('img');
+    const rect = zoom.getBoundingClientRect();
+    const sourceRect = sourceImg?.getBoundingClientRect() || rect;
+    const radius = getComputedStyle(zoom).borderRadius;
+    const ratio = sourceImg?.naturalWidth && sourceImg?.naturalHeight
+      ? sourceImg.naturalWidth / sourceImg.naturalHeight
+      : (sourceRect.width && sourceRect.height ? sourceRect.width / sourceRect.height : 1);
+    const fullSrc = zoom.dataset.src;
+    const initialSrc = sourceImg?.currentSrc || fullSrc;
+    const image = document.createElement('img');
+    image.className = 'gallery-media';
+    image.alt = zoom.dataset.alt || '';
+    image.decoding = 'async';
+    image.loading = 'eager';
+    image.src = initialSrc;
+    const loadId = ++viewerLoadToken;
+    if (fullSrc && fullSrc !== initialSrc) {
+      const full = new Image();
+      full.onload = () => {
+        if (loadId !== viewerLoadToken || !viewer.open || !image.isConnected) return;
+        if (full.naturalWidth && full.naturalHeight) {
+          viewerStage.style.setProperty('--work-ratio', full.naturalWidth / full.naturalHeight);
+        }
+        image.src = fullSrc;
+      };
+      full.src = fullSrc;
+    }
+    viewerStage.style.setProperty('--work-ratio', ratio);
+    viewerStage.replaceChildren(image);
+    if (!reduced.matches) viewer.classList.add('is-opening');
+    viewer.showModal();
+    viewerClose.focus({preventScroll: true});
+    if (reduced.matches) {
+      revealCaseOrigin();
+      return;
+    }
+    const token = ++viewerToken;
+    animateViewerMorph(viewerVeil, [{opacity: 0}, {opacity: 1}], 480);
+    if (rectInViewport(rect) && image.offsetWidth && image.offsetHeight) {
+      hideCaseOrigin(zoom);
+      const insetX = Math.max(0, (sourceRect.width - rect.width) / 2 / sourceRect.width * 100);
+      const insetY = Math.max(0, (sourceRect.height - rect.height) / 2 / sourceRect.height * 100);
+      const openingRadius = parseFloat(radius) * image.offsetWidth / sourceRect.width;
+      animateViewerMorph(image, [
+        {transform: viewerTransformToRect(image, sourceRect), clipPath: 'inset(' + insetY + '% ' + insetX + '% round ' + openingRadius + 'px)'},
+        {transform: 'translate3d(0,0,0) scale(1)', clipPath: 'inset(0% 0% round 0px)'}
+      ], 570);
+    } else {
+      animateViewerMorph(viewerStage, [{opacity: 0}, {opacity: 1}], 420);
+    }
+    awaitViewerMorph(token, settleViewerMorph);
+  }
+  function closeViewer() {
+    if (!viewer.open || viewerClosing) return;
+    viewerClosing = true;
+    const mediaEl = viewerStage.querySelector('.gallery-media');
+    if (reduced.matches) {
+      viewer.close();
+      return;
+    }
+    const rect = viewerOrigin?.isConnected ? viewerOrigin.getBoundingClientRect() : null;
+    const canReturn = mediaEl && rect && rectInViewport(rect) && mediaEl.offsetWidth && mediaEl.offsetHeight;
+    const fromTransform = mediaEl ? getComputedStyle(mediaEl).transform : 'none';
+    const startOpacity = getComputedStyle(viewerVeil).opacity;
+    settleViewerMorph();
+    viewer.classList.add('is-closing');
+    const token = ++viewerToken;
+    if (canReturn) {
+      hideCaseOrigin(viewerOrigin);
+      animateViewerMorph(mediaEl, [
+        {transform: fromTransform, borderRadius: '0px'},
+        {transform: viewerTransformToRect(mediaEl, rect), borderRadius: getComputedStyle(viewerOrigin).borderRadius}
+      ], 450);
+    } else {
+      animateViewerMorph(viewerStage, [{opacity: 1}, {opacity: 0}], 320);
+    }
+    animateViewerMorph(viewerVeil, [{opacity: startOpacity}, {opacity: 0}], canReturn ? 450 : 320);
+    awaitViewerMorph(token, () => viewer.close());
+  }
+  viewerClose.addEventListener('click', closeViewer);
+  viewer.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeViewer();
+  });
+  viewer.addEventListener('close', () => {
+    ++viewerLoadToken;
+    settleViewerMorph();
+    revealCaseOrigin();
+    viewerClosing = false;
+    viewerStage.replaceChildren();
+    const returnTarget = viewerOrigin;
+    viewerOrigin = null;
+    if (returnTarget?.isConnected) returnTarget.focus({preventScroll: true});
+  });
+  viewerStage.addEventListener('dragstart', e => e.preventDefault());
   sheet.addEventListener('click', e => {
     if (e.target.id === 'next') stepCase(1);
     if (e.target.closest('.reach')) {
@@ -563,16 +731,7 @@
       modal.close();
     }
     const zoom = e.target.closest('.zoom');
-    if (zoom) {
-      const image = viewer.querySelector('img');
-      image.alt = zoom.dataset.alt;
-      image.onload = () => {
-        const area = image.parentNode;
-        area.scrollTo((area.scrollWidth-area.clientWidth)/2, (area.scrollHeight-area.clientHeight)/2);
-      };
-      image.src = zoom.dataset.src;
-      viewer.showModal();
-    }
+    if (zoom) openViewer(zoom);
   });
   document.documentElement.classList.add('interactive');
   syncCaseUrl();
@@ -639,4 +798,1280 @@
   work.addEventListener('pointercancel', reset);
   window.addEventListener('blur', () => { mousePosition = null; reset(); });
   motion.addEventListener('change', reset);
+})();
+
+/* Software stack marquee: smooth WAAPI deceleration and acceleration on hover/focus. */
+(() => {
+  const marquee = document.querySelector('.stack-marquee');
+  if (!marquee || typeof Element.prototype.animate !== 'function') return;
+  const tracks = [...marquee.querySelectorAll('.stack-track')];
+  if (!tracks.length) return;
+  const reduced = window.motionState || matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = 34000;
+  let animations = [], rate = 1, targetRate = 1, raf = 0, lastTime = 0;
+
+  function stopAnimations() {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    animations.forEach(a => a.cancel());
+    animations = [];
+    marquee.classList.remove('is-waapi');
+    rate = 1;
+    targetRate = 1;
+  }
+
+  function startAnimations() {
+    stopAnimations();
+    if (reduced.matches) return;
+    marquee.classList.add('is-waapi');
+    animations = tracks.map(track => track.animate(
+      [{transform: 'translate3d(0,0,0)'}, {transform: 'translate3d(-100%,0,0)'}],
+      {duration, iterations: Infinity, easing: 'linear'}
+    ));
+  }
+
+  function tick(now) {
+    raf = 0;
+    if (!animations.length) return;
+    const dt = lastTime ? Math.min(64, now - lastTime) : 16;
+    lastTime = now;
+    const factor = 1 - Math.exp(-dt / 190);
+    rate += (targetRate - rate) * factor;
+    if (Math.abs(targetRate - rate) < 0.004) rate = targetRate;
+    for (const anim of animations) anim.playbackRate = rate;
+    if (rate !== targetRate) raf = requestAnimationFrame(tick);
+    else lastTime = 0;
+  }
+
+  function setTarget(next) {
+    if (targetRate === next || !animations.length) return;
+    targetRate = next;
+    if (!raf) {
+      lastTime = 0;
+      raf = requestAnimationFrame(tick);
+    }
+  }
+
+  marquee.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    setTarget(0);
+  });
+  marquee.addEventListener('pointerleave', () => {
+    if (!marquee.contains(document.activeElement)) setTarget(1);
+  });
+  marquee.addEventListener('focusin', () => setTarget(0));
+  marquee.addEventListener('focusout', event => {
+    if (!marquee.contains(event.relatedTarget) && !marquee.matches(':hover')) setTarget(1);
+  });
+  reduced.addEventListener?.('change', () => {
+    if (reduced.matches) stopAnimations();
+    else startAnimations();
+  });
+  startAnimations();
+})();
+
+/* ============================================================================
+ * PRACTICE (#about — "Как я работаю") — 3D Dotted Sculptures & Morph Aura Config
+ * Edit values below (or live via window.PRACTICE_DOTS_CONFIG in DevTools)
+ * to tune dot size, density, 3D rotation, 800ms morph triggers, cursor & aura.
+ * ============================================================================ */
+window.PRACTICE_DOTS_CONFIG = {
+  // 3D sculpture dots (relative to 460px reference canvas)
+  dotSize: 1.65,            // Base radius of 3D sculpture dots (px)
+  dotDensity: 1,            // Density multiplier for 3D point clouds (0.6 .. 1.6)
+  modelScale: 0.305,        // 3D sculpture radius relative to canvas size
+  perspectiveFov: 820,      // 3D camera focal distance in reference px
+
+  // 3D dotted squircle cage around the sculpture (rotates in 3D with the icon)
+  frameEnabled: true,       // Draw 3D dotted squircle frame
+  frameDotSize: 1.1,        // Radius of 3D squircle border dots (px)
+  frameDotSpacing: 11,      // Arc spacing between squircle dots (px)
+  frameScale: 0.37,         // Squircle half-size relative to canvas
+  frameDepth: 0.14,         // Half-depth of double 3D squircle cage (in model units)
+  frameCornerPower: 4.2,    // Superellipse exponent
+
+  // 2D background dot matrix (fades out toward edges via radial mask)
+  bgDotSize: 0.8,           // Radius of background matrix dots (px)
+  bgDotSpacing: 18,         // Spacing of background dot pattern (px)
+  bgFadeInner: 0.14,        // Inner radius ratio where background dots stay full
+  bgFadeOuter: 0.95,        // Outer radius ratio where background dots fade to 0
+
+  // Colors
+  dotColor: '#1554ed',      // Primary dot color (electric cobalt blue)
+  dotSecondaryColor: '#7c3aed', // Secondary 3D accent color (violet)
+  frameDotColor: '#3b6ef5', // 3D squircle cage dot color
+  bgDotColor: '#64748b',    // Background dot matrix color
+  bgDotAlpha: 0.22,         // Max opacity of background matrix dots
+  frameDotAlpha: 0.52,      // Base opacity of 3D squircle border dots
+
+  // 3D interactive rotation & inertia
+  autoRotateSpeed: 0.36,    // Idle Y-axis rotation speed (rad/s)
+  defaultTiltX: -0.3,       // Resting X-axis isometric tilt (rad, ~ -17 deg)
+  dragSensitivity: 0.0085,  // Radians rotated per pixel dragged
+  inertiaDecay: 340,        // Rotational momentum decay time constant (ms)
+
+  // Discrete trigger transitions & 3D scatter physics (never freezes mid-state)
+  transitionDuration: 1750, // Total duration of triggered 3D dot morph (ms)
+  transitionSweep: 800,     // Left-to-right stagger window across the sculpture (ms)
+  scrollLock: true,         // Lock scroll during transition & step 1 stage at a time
+  triggerHysteresis: 0.025, // Scroll threshold hysteresis to prevent boundary chatter
+  scatterRadius: 0.16,      // Compact 3D scatter amplitude during morph (in model units)
+  scatterSwirl: 0.24,       // Subtle 3D swirl angle during morph transition (radians)
+  transitionSpinImpulse: 0.22, // Gentle Y-rotation impulse when switching stages
+
+  // Idle breathing (diagonal 3D wave, phase-integrated — zero hover flicker)
+  idleWaveSpeed: 1.8,       // Speed of breathing wave (rad/s)
+  idleWaveFrequency: 2.2,   // Spatial frequency across normalized 3D coordinates
+  idleWaveSize: 0.16,       // Dot radius modulation in idle state
+  idleWaveAlpha: 0.14,      // Dot opacity modulation in idle state
+
+  // Hover & magnetic cursor field
+  cursorRadius: 92,         // Radius of magnetic cursor interaction (80-100px)
+  cursorForce: 13,          // Repulsion distance away from cursor (px)
+  cursorScaleBoost: 0.26    // Extra dot scale near cursor
+};
+
+(() => {
+  const section = document.getElementById('about');
+  if (!section) return;
+  const pin = section.querySelector('.practice-pin');
+  const canvas = section.querySelector('.practice-canvas');
+  const stepArticles = [...section.querySelectorAll('.steps article')];
+  const navButtons = [...section.querySelectorAll('[data-step-to]')];
+  if (!pin || !canvas || stepArticles.length < 4) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const reduced = window.motionState || matchMedia('(prefers-reduced-motion: reduce)');
+  const REF = 460;
+
+  const colorCache = new Map();
+  function parseColor(hex) {
+    const key = String(hex || '#1554ed').trim();
+    if (colorCache.has(key)) return colorCache.get(key);
+    let clean = key.replace('#', '');
+    if (clean.length === 3) clean = clean.split('').map(ch => ch + ch).join('');
+    const num = parseInt(clean, 16);
+    const rgb = Number.isFinite(num)
+      ? [(num >> 16) & 255, (num >> 8) & 255, num & 255]
+      : [21, 84, 237];
+    colorCache.set(key, rgb);
+    return rgb;
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const smoothstep = (edge0, edge1, x) => {
+    const t = clamp((x - edge0) / Math.max(1e-5, edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  function seeded(index) {
+    const s = Math.sin(index * 127.1 + 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  }
+
+  /* -------------------------------------------------------------------------
+   * 3D Procedural Dotted Primitives (no solid lines — pure 3D point clouds)
+   * Coordinates live in normalized model space roughly within [-1, 1]^3.
+   * ------------------------------------------------------------------------- */
+  function pushPt(out, x, y, z, w = 1, tone = 0) {
+    out.push({x, y, z, w, tone});
+  }
+
+  function addLine3D(out, a, b, count, w = 1, tone = 0, skipEnds = false) {
+    const n = Math.max(2, Math.round(count));
+    const start = skipEnds ? 1 : 0;
+    const end = skipEnds ? n - 1 : n;
+    for (let i = start; i <= end; i++) {
+      const t = i / n;
+      pushPt(
+        out,
+        a[0] + (b[0] - a[0]) * t,
+        a[1] + (b[1] - a[1]) * t,
+        a[2] + (b[2] - a[2]) * t,
+        w,
+        tone
+      );
+    }
+  }
+
+  function addFibonacciSphere3D(out, center, radius, count, w = 1, toneFn = null) {
+    const n = Math.max(8, Math.round(count));
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < n; i++) {
+      const yLocal = 1 - (i / (n - 1)) * 2;
+      const rRing = Math.sqrt(Math.max(0, 1 - yLocal * yLocal));
+      const theta = golden * i;
+      const lx = Math.cos(theta) * rRing;
+      const lz = Math.sin(theta) * rRing;
+      const px = center[0] + lx * radius;
+      const py = center[1] + yLocal * radius;
+      const pz = center[2] + lz * radius;
+      const tone = typeof toneFn === 'function' ? toneFn(lx, yLocal, lz) : (toneFn || 0);
+      pushPt(out, px, py, pz, w, tone);
+    }
+  }
+
+  function addOrbitRing3D(out, radius, tiltX, tiltZ, count, w = 0.85, tone = 0.35) {
+    const n = Math.max(12, Math.round(count));
+    const cx = Math.cos(tiltX), sx = Math.sin(tiltX);
+    const cz = Math.cos(tiltZ), sz = Math.sin(tiltZ);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const x0 = Math.cos(a) * radius;
+      const z0 = Math.sin(a) * radius;
+      // Tilt around X then Z
+      const y1 = -z0 * sx;
+      const z1 = z0 * cx;
+      const x2 = x0 * cz - y1 * sz;
+      const y2 = x0 * sz + y1 * cz;
+      pushPt(out, x2, y2, z1, w, tone);
+    }
+  }
+
+  function addRoundedPlaneBorder3D(out, cx, cy, z, w, h, radius, step, weight = 1, tone = 0) {
+    const hw = w * 0.5, hh = h * 0.5;
+    const r = Math.min(radius, hw * 0.9, hh * 0.9);
+    const straightX = Math.max(0, w - 2 * r);
+    const straightY = Math.max(0, h - 2 * r);
+    const perim = 2 * (straightX + straightY) + 2 * Math.PI * r;
+    const count = Math.max(16, Math.round(perim / step));
+    for (let i = 0; i < count; i++) {
+      let d = (i / count) * perim;
+      let px = 0, py = 0;
+      const arc = 0.5 * Math.PI * r;
+      if (d < straightX) {
+        px = -hw + r + d; py = -hh;
+      } else if ((d -= straightX) < arc) {
+        const a = -Math.PI * 0.5 + (d / arc) * (Math.PI * 0.5);
+        px = hw - r + Math.cos(a) * r; py = -hh + r + Math.sin(a) * r;
+      } else if ((d -= arc) < straightY) {
+        px = hw; py = -hh + r + d;
+      } else if ((d -= straightY) < arc) {
+        const a = (d / arc) * (Math.PI * 0.5);
+        px = hw - r + Math.cos(a) * r; py = hh - r + Math.sin(a) * r;
+      } else if ((d -= arc) < straightX) {
+        px = hw - r - d; py = hh;
+      } else if ((d -= straightX) < arc) {
+        const a = Math.PI * 0.5 + (d / arc) * (Math.PI * 0.5);
+        px = -hw + r + Math.cos(a) * r; py = hh - r + Math.sin(a) * r;
+      } else if ((d -= arc) < straightY) {
+        px = -hw; py = hh - r - d;
+      } else {
+        d -= straightY;
+        const a = Math.PI + (d / Math.max(1e-5, arc)) * (Math.PI * 0.5);
+        px = -hw + r + Math.cos(a) * r; py = -hh + r + Math.sin(a) * r;
+      }
+      pushPt(out, cx + px, cy + py, z, weight, tone);
+    }
+  }
+
+  function addTubeSegment3D(out, a, b, radius, rings, ringDots, w = 1.05, tone = 0.15) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+    const len = Math.hypot(dx, dy, dz) || 1;
+    const tx = dx / len, ty = dy / len, tz = dz / len;
+    // Orthonormal basis perpendicular to tangent
+    let ux = 0, uy = 0, uz = 1;
+    if (Math.abs(tz) > 0.85) { ux = 1; uz = 0; }
+    let nx = ty * uz - tz * uy;
+    let ny = tz * ux - tx * uz;
+    let nz = tx * uy - ty * ux;
+    const nLen = Math.hypot(nx, ny, nz) || 1;
+    nx /= nLen; ny /= nLen; nz /= nLen;
+    const bx = ty * nz - tz * ny;
+    const by = tz * nx - tx * nz;
+    const bz = tx * ny - ty * nx;
+
+    const rCount = Math.max(3, Math.round(rings));
+    const dCount = Math.max(5, Math.round(ringDots));
+    for (let i = 0; i <= rCount; i++) {
+      const t = i / rCount;
+      const cx = a[0] + dx * t;
+      const cy = a[1] + dy * t;
+      const cz = a[2] + dz * t;
+      pushPt(out, cx, cy, cz, w * 1.06, tone);
+      const taper = 0.85 + 0.15 * Math.sin(Math.PI * t);
+      for (let k = 0; k < dCount; k++) {
+        const ang = (k / dCount) * Math.PI * 2 + i * 0.35;
+        const ca = Math.cos(ang) * radius * taper;
+        const sa = Math.sin(ang) * radius * taper;
+        pushPt(
+          out,
+          cx + nx * ca + bx * sa,
+          cy + ny * ca + by * sa,
+          cz + nz * ca + bz * sa,
+          w * 0.92,
+          tone
+        );
+      }
+    }
+  }
+
+  // Stage 01: "Роли и права доступа" — 3D Orbital Role Constellation & Access Graph
+  function buildStage01(density) {
+    const pts = [];
+    // Central hub sphere
+    addFibonacciSphere3D(pts, [0, 0, 0], 0.25, 92 * density, 1.06, 0.1);
+    // 4 satellite role nodes in 3D tetrahedral space
+    const nodes = [
+      [0, -0.76, 0.20],
+      [-0.70, 0.34, 0.36],
+      [0.70, 0.34, 0.36],
+      [0, 0.14, -0.76]
+    ];
+    nodes.forEach((n, idx) => {
+      addFibonacciSphere3D(pts, n, 0.145, 42 * density, 0.98, 0.25 + idx * 0.18);
+      // 3D dotted access beams from core to each role node
+      addLine3D(pts, [0, 0, 0], n, 14 * density, 0.9, 0.4, true);
+    });
+    // Permission links between role nodes
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        addLine3D(pts, nodes[i], nodes[j], 15 * density, 0.78, 0.55, true);
+      }
+    }
+    // Tilted orbital access rings
+    addOrbitRing3D(pts, 0.95, 0.52, 0.36, 78 * density, 0.82, 0.7);
+    addOrbitRing3D(pts, 0.95, -0.48, -0.42, 78 * density, 0.76, 0.35);
+    return pts;
+  }
+
+  // Stage 02: "Структура и визуальный язык" — 3D Spatial Layered UI Planes
+  function buildStage02(density) {
+    const pts = [];
+    const step = 0.082 / Math.sqrt(density);
+    // Back layer (z = -0.44): modular grid plane
+    addRoundedPlaneBorder3D(pts, 0, 0, -0.44, 1.32, 0.96, 0.16, step, 0.82, 0.65);
+    for (let gy = -2; gy <= 2; gy++) {
+      for (let gx = -3; gx <= 3; gx++) {
+        pushPt(pts, gx * 0.17, gy * 0.16, -0.44, 0.72, 0.65);
+      }
+    }
+    // Middle layer (z = 0): two-column layout wireframe (content + navigation sidebar)
+    addRoundedPlaneBorder3D(pts, 0, 0, 0, 1.32, 0.96, 0.16, step, 0.92, 0.35);
+    addRoundedPlaneBorder3D(pts, -0.22, 0.04, 0, 0.70, 0.66, 0.09, step * 1.05, 0.9, 0.3);
+    addRoundedPlaneBorder3D(pts, 0.38, 0.04, 0, 0.34, 0.66, 0.09, step * 1.05, 0.9, 0.45);
+    // Front layer (z = +0.44): hero header bar + primary action focal card
+    addRoundedPlaneBorder3D(pts, 0, 0, 0.44, 1.32, 0.96, 0.16, step, 1.04, 0.08);
+    addRoundedPlaneBorder3D(pts, 0, -0.27, 0.44, 1.08, 0.18, 0.07, step, 1.0, 0.15);
+    addRoundedPlaneBorder3D(pts, -0.20, 0.14, 0.44, 0.68, 0.42, 0.09, step, 1.05, 0.05);
+    for (let gy = -1; gy <= 1; gy++) {
+      for (let gx = -2; gx <= 2; gx++) {
+        pushPt(pts, -0.20 + gx * 0.11, 0.14 + gy * 0.09, 0.44, 0.95, 0.12);
+      }
+    }
+    // 4 3D corner depth rails connecting the 3 layers
+    const corners = [[-0.56, -0.38], [0.56, -0.38], [0.56, 0.38], [-0.56, 0.38]];
+    for (const [cx, cy] of corners) {
+      addLine3D(pts, [cx, cy, -0.44], [cx, cy, 0.44], 11 * density, 0.84, 0.5);
+    }
+    return pts;
+  }
+
+  // Stage 03: "Компоненты и темы" — 3D Design-System Octahedron & Dual-Theme Core
+  function buildStage03(density) {
+    const pts = [];
+    const R = 0.92;
+    const verts = [
+      [0, -R, 0], [0, R, 0],
+      [-R, 0, 0], [R, 0, 0],
+      [0, 0, -R], [0, 0, R]
+    ];
+    const edges = [
+      [0, 2], [0, 3], [0, 4], [0, 5],
+      [1, 2], [1, 3], [1, 4], [1, 5],
+      [2, 4], [4, 3], [3, 5], [5, 2]
+    ];
+    // Crisp double-row 3D octahedron edges (3D Figma component diamond)
+    for (const [ia, ib] of edges) {
+      addLine3D(pts, verts[ia], verts[ib], 18 * density, 1.02, 0.15);
+      const aInner = verts[ia].map(v => v * 0.88);
+      const bInner = verts[ib].map(v => v * 0.88);
+      addLine3D(pts, aInner, bInner, 13 * density, 0.82, 0.45, true);
+    }
+    // Token nodes at the 6 vertices
+    for (const v of verts) {
+      addFibonacciSphere3D(pts, v, 0.075, 14 * density, 1.08, 0.2);
+    }
+    // Dual-hemisphere spherical core: Light theme (electric blue) vs Dark theme (violet)
+    addFibonacciSphere3D(
+      pts,
+      [0, 0, 0],
+      0.38,
+      170 * density,
+      1.0,
+      (lx, ly) => (lx + ly * 0.35 >= 0 ? 0.05 : 0.92)
+    );
+    // Semantic token equator ring
+    addOrbitRing3D(pts, 0.56, 0.42, -0.3, 68 * density, 0.88, 0.55);
+    return pts;
+  }
+
+  // Stage 04: "Прототипы и проверка реализации" — 3D Geodesic Globe + Volumetric Checkmark
+  function buildStage04(density) {
+    const pts = [];
+    const R = 0.90;
+    // Dotted latitude parallels (like the interactive globe reference)
+    const lats = [-0.68, -0.42, -0.15, 0.15, 0.42, 0.68];
+    for (const lat of lats) {
+      const rLat = R * Math.cos(lat * Math.PI * 0.5);
+      const y = R * Math.sin(lat * Math.PI * 0.5);
+      const cnt = Math.max(14, Math.round(48 * Math.cos(lat * Math.PI * 0.5) * density));
+      for (let i = 0; i < cnt; i++) {
+        const a = (i / cnt) * Math.PI * 2;
+        pushPt(pts, Math.cos(a) * rLat, y, Math.sin(a) * rLat, 0.82, 0.45);
+      }
+    }
+    // Dotted longitude meridians
+    const meridians = 5;
+    for (let m = 0; m < meridians; m++) {
+      const phi = (m / meridians) * Math.PI;
+      const cnt = Math.round(42 * density);
+      for (let i = 0; i < cnt; i++) {
+        const theta = (i / cnt) * Math.PI * 2;
+        const ring = Math.sin(theta) * R;
+        const y = Math.cos(theta) * R;
+        pushPt(pts, Math.cos(phi) * ring, y, Math.sin(phi) * ring, 0.8, 0.35);
+      }
+    }
+    // True 3D volumetric tubular checkmark floating inside the geodesic globe
+    const pStart = [-0.42, 0.04, 0.08];
+    const pMid = [-0.11, 0.35, 0.14];
+    const pEnd = [0.46, -0.34, -0.08];
+    addTubeSegment3D(pts, pStart, pMid, 0.095, 11 * density, 7, 1.12, 0.04);
+    addTubeSegment3D(pts, pMid, pEnd, 0.095, 18 * density, 7, 1.12, 0.08);
+    return pts;
+  }
+
+  function sortCloud3D(pts) {
+    return pts.slice().sort((a, b) => {
+      const bandA = Math.round((a.y + 1.1) * 5);
+      const bandB = Math.round((b.y + 1.1) * 5);
+      if (bandA !== bandB) return bandA - bandB;
+      const az = Math.atan2(a.z, a.x);
+      const bz = Math.atan2(b.z, b.x);
+      const sa = Math.round(((az + Math.PI) / (2 * Math.PI)) * 16);
+      const sb = Math.round(((bz + Math.PI) / (2 * Math.PI)) * 16);
+      if (sa !== sb) return sa - sb;
+      return Math.hypot(a.x, a.y, a.z) - Math.hypot(b.x, b.y, b.z);
+    });
+  }
+
+  let bgDots = [];
+  let frameDots3D = [];
+  let particles = [];
+  let builtSignature = '';
+  let activeStage = 0;
+  const STAGE_COUNT = 4;
+
+  function build3DSquircleCage(cfg) {
+    if (!cfg.frameEnabled) return [];
+    const r = REF * clamp(cfg.frameScale, 0.18, 0.46);
+    const modelR = REF * clamp(cfg.modelScale, 0.18, 0.45);
+    const zOff = (Number(cfg.frameDepth) || 0.14) * modelR;
+    const exp = 2 / clamp(cfg.frameCornerPower || 4.2, 2.2, 8);
+    const samples = 720;
+    const curve = [];
+    let totalLen = 0;
+    for (let i = 0; i <= samples; i++) {
+      const theta = (i / samples) * Math.PI * 2;
+      const ct = Math.cos(theta), st = Math.sin(theta);
+      const x = r * Math.sign(ct) * Math.pow(Math.abs(ct), exp);
+      const y = r * Math.sign(st) * Math.pow(Math.abs(st), exp);
+      if (i > 0) totalLen += Math.hypot(x - curve[i - 1].x, y - curve[i - 1].y);
+      curve.push({x, y, len: totalLen});
+    }
+    const desiredSpacing = clamp(Number(cfg.frameDotSpacing) || 11, 5, 30);
+    const count = Math.max(24, Math.round(totalLen / desiredSpacing));
+    const stepLen = totalLen / count;
+    const result = [];
+    let cursor = 0;
+    for (let k = 0; k < count; k++) {
+      const targetLen = k * stepLen;
+      while (cursor < samples - 1 && curve[cursor + 1].len < targetLen) cursor++;
+      const a = curve[cursor], b = curve[cursor + 1];
+      const f = clamp((targetLen - a.len) / Math.max(1e-5, b.len - a.len), 0, 1);
+      const x = a.x + (b.x - a.x) * f;
+      const y = a.y + (b.y - a.y) * f;
+      const phase = (k / count) * Math.PI * 2;
+      result.push({x, y, z: zOff, phase, ring: 1});
+      if (k % 2 === 0) {
+        result.push({x: x * 0.96, y: y * 0.96, z: -zOff, phase, ring: -1});
+      }
+    }
+    return result;
+  }
+
+  function buildBackgroundMatrix(cfg) {
+    const spacing = clamp(Number(cfg.bgDotSpacing) || 18, 8, 44);
+    const half = Math.floor((REF * 0.5) / spacing);
+    const maxR = REF * 0.5;
+    const inner = clamp(cfg.bgFadeInner ?? 0.14, 0, 0.9);
+    const outer = clamp(cfg.bgFadeOuter ?? 0.95, inner + 0.05, 1.2);
+    const list = [];
+    for (let gy = -half; gy <= half; gy++) {
+      for (let gx = -half; gx <= half; gx++) {
+        const x = gx * spacing;
+        const y = gy * spacing;
+        const mask = 1 - smoothstep(inner, outer, Math.hypot(x, y) / maxR);
+        if (mask > 0.015) list.push({x, y, mask});
+      }
+    }
+    return list;
+  }
+
+  function rebuildGeometry() {
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    const density = clamp(Number(cfg.dotDensity) || 1, 0.5, 1.8);
+    builtSignature = [
+      density, cfg.modelScale,
+      cfg.frameEnabled, cfg.frameDotSpacing, cfg.frameScale, cfg.frameDepth, cfg.frameCornerPower,
+      cfg.bgDotSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
+    ].join('|');
+
+    bgDots = buildBackgroundMatrix(cfg);
+    frameDots3D = build3DSquircleCage(cfg);
+
+    const stageSets = [
+      sortCloud3D(buildStage01(density)),
+      sortCloud3D(buildStage02(density)),
+      sortCloud3D(buildStage03(density)),
+      sortCloud3D(buildStage04(density))
+    ];
+    const maxCount = Math.max(1, ...stageSets.map(s => s.length));
+
+    particles = Array.from({length: maxCount}, (_, idx) => {
+      const r1 = seeded(idx + 1);
+      const r2 = seeded(idx * 3 + 7);
+      const r3 = seeded(idx * 7 + 19);
+      // Random 3D unit vector for spherical scatter burst
+      const u = r1 * 2 - 1;
+      const phi = r2 * Math.PI * 2;
+      const sq = Math.sqrt(Math.max(0, 1 - u * u));
+      const sx = sq * Math.cos(phi);
+      const sy = u;
+      const sz = sq * Math.sin(phi);
+
+      const targets = stageSets.map(set => {
+        if (!set.length) return {x: 0, y: 0, z: 0, w: 0, tone: 0};
+        if (idx < set.length) return set[idx];
+        const fb = set[idx % set.length];
+        return {x: fb.x, y: fb.y, z: fb.z, w: 0, tone: fb.tone};
+      });
+      const init = targets[activeStage] || targets[0];
+      return {
+        targets,
+        fromX: init.x, fromY: init.y, fromZ: init.z, fromW: init.w, fromTone: init.tone,
+        curX: init.x, curY: init.y, curZ: init.z, curW: init.w, curTone: init.tone,
+        burstVec: [sx, sy, sz],
+        scatterMag: 0.45 + 0.75 * r3,
+        spinDir: r3 > 0.5 ? 1 : -1,
+        sweepOrder: 0.5,
+        phase: r1 * Math.PI * 2
+      };
+    });
+  }
+  window.rebuildPracticeDots = rebuildGeometry;
+
+  let canvasSize = 0, dpr = 1;
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const nextSize = Math.max(160, Math.round(Math.min(rect.width || 360, rect.height || 360)));
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (nextSize === canvasSize && nextDpr === dpr) return;
+    canvasSize = nextSize;
+    dpr = nextDpr;
+    canvas.width = Math.round(canvasSize * dpr);
+    canvas.height = Math.round(canvasSize * dpr);
+  }
+
+  // 3D rotation & drag inertia state
+  let rotY = 0.42;
+  let rotX = -0.3;
+  let velY = 0;
+  let velX = 0;
+  let isDragging = false;
+  let dragPointerId = null;
+  let lastDragX = 0, lastDragY = 0;
+
+  // Discrete triggered transition state & scroll-step lock
+  let animActive = false;
+  let animElapsed = 0;
+  let hasEnteredOnce = false;
+  let stepLockUntil = 0;
+  let bypassLockUntil = 0;
+  let scrollTweenRaf = 0;
+
+  // Incremental phase accumulator (zero hover strobing!)
+  let wavePhase = 0;
+
+  // Smoothed cursor field state
+  let rawPtrX = 0, rawPtrY = 0, smoothPtrX = 0, smoothPtrY = 0;
+  let pointerInside = false, ptrStrength = 0;
+  let rafId = 0, lastNow = 0, isVisible = false;
+
+  // Reusable render buffer for Z-sorted 3D dots
+  const drawBuffer = [];
+
+  let lastAppliedStage = -1;
+  function applyStageDOM(index) {
+    if (index === lastAppliedStage) return;
+    lastAppliedStage = index;
+    stepArticles.forEach((article, i) => {
+      article.classList.toggle('is-active', i === index);
+      article.classList.toggle('is-past', i < index);
+    });
+    navButtons.forEach((btn, i) => {
+      const active = i === index;
+      btn.classList.toggle('is-active', active);
+      if (active) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+
+  function triggerStage(nextIndex, fromScatter = false) {
+    const prev = activeStage;
+    activeStage = clamp(nextIndex, 0, STAGE_COUNT - 1);
+    applyStageDOM(activeStage);
+
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    const baseScatter = Number(cfg.scatterRadius) ?? 0.16;
+    const cY = Math.cos(rotY), sY = Math.sin(rotY);
+    let minScreenX = Infinity, maxScreenX = -Infinity;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const t = p.targets[activeStage];
+      if (fromScatter) {
+        const dist = baseScatter * 1.15 * p.scatterMag;
+        p.fromX = t.x + p.burstVec[0] * dist;
+        p.fromY = t.y + p.burstVec[1] * dist;
+        p.fromZ = t.z + p.burstVec[2] * dist;
+        p.fromW = t.w * 0.55;
+        p.fromTone = t.tone;
+      } else {
+        p.fromX = p.curX;
+        p.fromY = p.curY;
+        p.fromZ = p.curZ;
+        p.fromW = p.curW;
+        p.fromTone = p.curTone;
+      }
+      const sxFrom = p.fromX * cY + p.fromZ * sY;
+      const sxTo = t.x * cY + t.z * sY;
+      const avgX = 0.5 * (sxFrom + sxTo);
+      p.sweepOrder = avgX;
+      if (avgX < minScreenX) minScreenX = avgX;
+      if (avgX > maxScreenX) maxScreenX = avgX;
+    }
+    const spanX = Math.max(1e-4, maxScreenX - minScreenX);
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].sweepOrder = clamp((particles[i].sweepOrder - minScreenX) / spanX, 0, 1);
+    }
+    // Gentle 3D rotational impulse on stage transition
+    if (!isDragging && !fromScatter) {
+      const dir = activeStage >= prev ? 1 : -1;
+      velY += dir * (Number(cfg.transitionSpinImpulse) ?? 0.22);
+    }
+    animElapsed = 0;
+    animActive = true;
+    const totalDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
+    stepLockUntil = performance.now() + totalDur;
+    wake();
+  }
+
+  function stopScrollTween() {
+    if (scrollTweenRaf) {
+      cancelAnimationFrame(scrollTweenRaf);
+      scrollTweenRaf = 0;
+    }
+  }
+
+  function goToStage(nextIndex, lockScroll = true) {
+    const idx = clamp(nextIndex, 0, STAGE_COUNT - 1);
+    const secRect = section.getBoundingClientRect();
+    const pinH = pin.clientHeight || window.innerHeight || 1;
+    const scrollSpan = Math.max(1, secRect.height - pinH);
+    const targetProgress = (idx + 0.5) / STAGE_COUNT;
+    const targetY = window.scrollY + secRect.top + targetProgress * scrollSpan;
+
+    if (idx !== activeStage || !hasEnteredOnce) {
+      hasEnteredOnce = true;
+      triggerStage(idx, false);
+    } else if (lockScroll) {
+      const totalDur = Math.max(450, Number(window.PRACTICE_DOTS_CONFIG.transitionDuration) || 1750);
+      stepLockUntil = performance.now() + totalDur;
+    }
+
+    stopScrollTween();
+    const startY = window.scrollY;
+    const diff = targetY - startY;
+    if (Math.abs(diff) < 2) return;
+    const startTime = performance.now();
+    const tweenDur = 520;
+
+    function stepTween(now) {
+      const u = clamp((now - startTime) / tweenDur, 0, 1);
+      const eased = 1 - Math.pow(1 - u, 3);
+      window.scrollTo(0, startY + diff * eased);
+      if (u < 1) scrollTweenRaf = requestAnimationFrame(stepTween);
+      else scrollTweenRaf = 0;
+    }
+    scrollTweenRaf = requestAnimationFrame(stepTween);
+  }
+
+  function evaluateScrollTriggers() {
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    const secRect = section.getBoundingClientRect();
+    const pinH = pin.clientHeight || window.innerHeight || 1;
+    const scrollSpan = Math.max(1, secRect.height - pinH);
+    const progress = clamp(-secRect.top / scrollSpan, 0, 1);
+
+    if (!hasEnteredOnce && secRect.top < pinH * 0.55 && secRect.bottom > pinH * 0.45) {
+      hasEnteredOnce = true;
+      const initialBucket = clamp(Math.floor(progress * STAGE_COUNT), 0, STAGE_COUNT - 1);
+      triggerStage(initialBucket, true);
+      return;
+    }
+
+    // While a step transition is locked (or programmatic tween is running), keep current stage steady.
+    if (scrollTweenRaf || (cfg.scrollLock && (animActive || performance.now() < stepLockUntil))) {
+      return;
+    }
+
+    // Increase scroll hysteresis slightly so boundary scroll never toggles tabs back and forth.
+    const stepSpan = 1 / STAGE_COUNT;
+    const hyst = clamp(Number(cfg.triggerHysteresis) || 0.04, 0.03, 0.12);
+    const rawBucket = clamp(Math.floor(progress * STAGE_COUNT), 0, STAGE_COUNT - 1);
+    let desired = activeStage;
+
+    if (rawBucket > activeStage) {
+      const boundary = (activeStage + 1) * stepSpan + (rawBucket === activeStage + 1 ? hyst : 0);
+      if (progress >= boundary) desired = rawBucket;
+    } else if (rawBucket < activeStage) {
+      const boundary = activeStage * stepSpan - (rawBucket === activeStage - 1 ? hyst : 0);
+      if (progress <= boundary) desired = rawBucket;
+    }
+
+    if (desired !== activeStage) {
+      if (cfg.scrollLock && performance.now() >= bypassLockUntil && Math.abs(desired - activeStage) > 1) {
+        desired = activeStage + Math.sign(desired - activeStage);
+        goToStage(desired);
+      } else {
+        triggerStage(desired, false);
+      }
+    }
+  }
+
+  function rotateAndProject(x, y, z, cosY, sinY, cosX, sinX, fov) {
+    // Rotate around Y, then around X
+    const x1 = x * cosY + z * sinY;
+    const z1 = -x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+    const persp = fov / Math.max(120, fov - z2);
+    return {sx: x1 * persp, sy: y2 * persp, z: z2, persp};
+  }
+
+  function renderFrame(now) {
+    rafId = 0;
+    if (reduced.matches) return;
+
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    const density = clamp(Number(cfg.dotDensity) || 1, 0.5, 1.8);
+    const sig = [
+      density, cfg.modelScale,
+      cfg.frameEnabled, cfg.frameDotSpacing, cfg.frameScale, cfg.frameDepth, cfg.frameCornerPower,
+      cfg.bgDotSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
+    ].join('|');
+    if (sig !== builtSignature) rebuildGeometry();
+
+    resizeCanvas();
+    evaluateScrollTriggers();
+
+    const dt = lastNow ? Math.min(50, Math.max(1, now - lastNow)) : 16;
+    lastNow = now;
+    const dtSec = dt * 0.001;
+
+    // Smoothed cursor coordinates (only magnetic when not dragging)
+    const ptrEase = 1 - Math.exp(-dt / 75);
+    smoothPtrX += (rawPtrX - smoothPtrX) * ptrEase;
+    smoothPtrY += (rawPtrY - smoothPtrY) * ptrEase;
+    const wantField = pointerInside && !isDragging ? 1 : 0;
+    ptrStrength += (wantField - ptrStrength) * (1 - Math.exp(-dt / 120));
+    if (ptrStrength < 0.001) ptrStrength = 0;
+
+    // 3D rotation integration: user drag -> momentum inertia -> gentle auto-rotation
+    if (!isDragging) {
+      const decay = Math.exp(-dt / Math.max(80, Number(cfg.inertiaDecay) || 340));
+      velY *= decay;
+      velX *= decay;
+      if (Math.abs(velY) < 0.002) velY = 0;
+      if (Math.abs(velX) < 0.002) velX = 0;
+
+      const autoSpeed = Number(cfg.autoRotateSpeed) ?? 0.36;
+      rotY += (autoSpeed + velY) * dtSec;
+      rotX += velX * dtSec;
+
+      // Gently relax X tilt subtly toward comfortable viewing range only if extreme
+      const restTilt = Number(cfg.defaultTiltX) ?? -0.3;
+      if (Math.abs(velX) < 0.05 && Math.abs(velY) < 0.05) {
+        rotX += (restTilt - rotX) * (1 - Math.exp(-dt / 4200)) * 0.18;
+      }
+    }
+
+    // Incremental wave phase accumulator (zero hover strobing)
+    wavePhase += dtSec * (Number(cfg.idleWaveSpeed) || 1.8);
+
+    // Advance discrete stage transition timer
+    let morphU = 1, easedT = 1, burst = 0;
+    if (animActive) {
+      const dur = Math.max(200, Number(cfg.transitionDuration) || 1750);
+      animElapsed += dt;
+      morphU = clamp(animElapsed / dur, 0, 1);
+      easedT = easeInOutCubic(morphU);
+      burst = Math.sin(Math.PI * morphU);
+      if (morphU >= 1) {
+        animActive = false;
+        burst = 0;
+      }
+    }
+
+    if (!isVisible && !animActive) {
+      lastNow = 0;
+      return;
+    }
+
+    const scale = canvasSize / REF;
+    const half = canvasSize * 0.5;
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+    const [pr, pg, pb] = parseColor(cfg.dotColor);
+    const [sr, sg, sb] = parseColor(cfg.dotSecondaryColor);
+    const [fr, fg, fb] = parseColor(cfg.frameDotColor);
+    const [br, bgc, bb] = parseColor(cfg.bgDotColor);
+
+    const curR = Math.max(1, Number(cfg.cursorRadius) || 92);
+    const curForce = (Number(cfg.cursorForce) || 0) * ptrStrength;
+    const curBoost = (Number(cfg.cursorScaleBoost) || 0) * ptrStrength;
+    const waveFreq = Number(cfg.idleWaveFrequency) || 2.2;
+    const waveSize = Number(cfg.idleWaveSize) || 0;
+    const waveAlpha = Number(cfg.idleWaveAlpha) || 0;
+
+    // 1. 2D background dot matrix with radial edge fade
+    const bgBaseR = Math.max(0.4, (Number(cfg.bgDotSize) || 1.15) * scale);
+    const bgBaseA = clamp(Number(cfg.bgDotAlpha) ?? 0.22, 0, 1);
+    for (let i = 0; i < bgDots.length; i++) {
+      const d = bgDots[i];
+      let x = d.x, y = d.y, boost = 0;
+      if (ptrStrength > 0.002) {
+        const dx = x - smoothPtrX, dy = y - smoothPtrY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < curR) {
+          const f = 1 - dist / curR;
+          const f2 = f * f;
+          const inv = dist > 0.001 ? 1 / dist : 0;
+          x += dx * inv * curForce * 0.6 * f2;
+          y += dy * inv * curForce * 0.6 * f2;
+          boost = f2 * ptrStrength;
+        }
+      }
+      const wave = Math.sin((d.x + d.y) * 0.015 - wavePhase * 0.7);
+      const r = bgBaseR * (1 + 0.1 * wave + curBoost * 0.75 * boost);
+      const alpha = clamp(d.mask * bgBaseA * (0.9 + 0.1 * wave) + boost * 0.24, 0, 0.92);
+      if (boost > 0.02) {
+        const mr = Math.round(br + (pr - br) * boost * 0.7);
+        const mg = Math.round(bgc + (pg - bgc) * boost * 0.7);
+        const mb = Math.round(bb + (pb - bb) * boost * 0.7);
+        ctx.fillStyle = `rgba(${mr},${mg},${mb},${alpha.toFixed(3)})`;
+      } else {
+        ctx.fillStyle = `rgba(${br},${bgc},${bb},${alpha.toFixed(3)})`;
+      }
+      ctx.beginPath();
+      ctx.arc(half + x * scale, half + y * scale, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Prepare 3D projection constants
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const fov = Math.max(300, Number(cfg.perspectiveFov) || 820);
+    const modelR = REF * clamp(Number(cfg.modelScale) || 0.305, 0.15, 0.45);
+    drawBuffer.length = 0;
+
+    // 2. Project 3D dotted squircle cage (rotates in 3D together with the sculpture)
+    if (frameDots3D.length) {
+      const frameBaseR = Math.max(0.45, (Number(cfg.frameDotSize) || 1.55) * scale);
+      const frameBaseA = clamp(Number(cfg.frameDotAlpha) ?? 0.52, 0, 1);
+      for (let i = 0; i < frameDots3D.length; i++) {
+        const fd = frameDots3D[i];
+        const expand = 1 + 0.018 * burst * Math.sin(fd.phase * 3 + wavePhase);
+        const proj = rotateAndProject(fd.x * expand, fd.y * expand, fd.z * expand, cosY, sinY, cosX, sinX, fov);
+        let sx = proj.sx, sy = proj.sy, boost = 0;
+        if (ptrStrength > 0.002) {
+          const dx = sx - smoothPtrX, dy = sy - smoothPtrY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < curR) {
+            const f = 1 - dist / curR;
+            const f2 = f * f;
+            const inv = dist > 0.001 ? 1 / dist : 0;
+            sx += dx * inv * curForce * 0.7 * f2;
+            sy += dy * inv * curForce * 0.7 * f2;
+            boost = f2 * ptrStrength;
+          }
+        }
+        const depthNorm = clamp((proj.z / (REF * 0.42) + 1) * 0.5, 0, 1);
+        const wave = Math.sin(fd.phase * 2 - wavePhase);
+        const r = frameBaseR * proj.persp * (0.78 + 0.34 * depthNorm) * (1 + waveSize * 0.6 * wave + curBoost * 0.5 * boost);
+        const alpha = clamp(frameBaseA * (0.38 + 0.72 * depthNorm) * (fd.ring > 0 ? 1 : 0.72) + boost * 0.25, 0.06, 0.96);
+        const mix = clamp(0.35 + 0.35 * (1 - depthNorm) + burst * 0.3, 0, 1);
+        const cr = Math.round(fr + (sr - fr) * mix);
+        const cg = Math.round(fg + (sg - fg) * mix);
+        const cb = Math.round(fb + (sb - fb) * mix);
+        drawBuffer.push({z: proj.z, x: half + sx * scale, y: half + sy * scale, r, cr, cg, cb, alpha});
+      }
+    }
+
+    // 3. Project 3D morphing sculpture particles (with left-to-right 400ms sweep)
+    const dotBaseR = Math.max(0.55, (Number(cfg.dotSize) ?? 1.65) * scale);
+    const scatterAmp = Number(cfg.scatterRadius) ?? 0.16;
+    const swirlAmp = Number(cfg.scatterSwirl) ?? 0.24;
+    const totalDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
+    const sweepMs = clamp(Number(cfg.transitionSweep) ?? 800, 0, totalDur - 180);
+    const particleDur = Math.max(180, totalDur - sweepMs);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const target = p.targets[activeStage];
+
+      let pEased = 1, pBurst = 0;
+      if (animActive) {
+        const localU = clamp((animElapsed - p.sweepOrder * sweepMs) / particleDur, 0, 1);
+        pEased = easeInOutCubic(localU);
+        pBurst = Math.sin(Math.PI * localU);
+      }
+
+      let mx = animActive ? p.fromX + (target.x - p.fromX) * pEased : target.x;
+      let my = animActive ? p.fromY + (target.y - p.fromY) * pEased : target.y;
+      let mz = animActive ? p.fromZ + (target.z - p.fromZ) * pEased : target.z;
+      const weight = animActive ? p.fromW + (target.w - p.fromW) * pEased : target.w;
+      const tone = animActive ? p.fromTone + (target.tone - p.fromTone) * pEased : target.tone;
+
+      if (pBurst > 0.001) {
+        const swirl = swirlAmp * pBurst * p.spinDir * (0.6 + 0.4 * p.scatterMag);
+        const cs = Math.cos(swirl), sn = Math.sin(swirl);
+        const rx = mx * cs + mz * sn;
+        const rz = -mx * sn + mz * cs;
+        const push = scatterAmp * pBurst * p.scatterMag;
+        mx = rx + p.burstVec[0] * push;
+        my = my + p.burstVec[1] * push;
+        mz = rz + p.burstVec[2] * push;
+      }
+
+      p.curX = mx; p.curY = my; p.curZ = mz; p.curW = weight; p.curTone = tone;
+      if (weight <= 0.02) continue;
+
+      const proj = rotateAndProject(mx * modelR, my * modelR, mz * modelR, cosY, sinY, cosX, sinX, fov);
+      let sx = proj.sx, sy = proj.sy, boost = 0;
+
+      if (ptrStrength > 0.002) {
+        const dx = sx - smoothPtrX, dy = sy - smoothPtrY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < curR) {
+          const f = 1 - dist / curR;
+          const f2 = f * f;
+          const inv = dist > 0.001 ? 1 / dist : 0;
+          sx += dx * inv * curForce * f2;
+          sy += dy * inv * curForce * f2;
+          boost = f2 * ptrStrength;
+        }
+      }
+
+      const depthNorm = clamp((proj.z / (modelR * 1.15) + 1) * 0.5, 0, 1);
+      const wave = Math.sin((target.x + target.y + target.z) * waveFreq - wavePhase + p.phase * 0.1);
+      const r = dotBaseR * weight * proj.persp * (0.72 + 0.42 * depthNorm) * (1 + waveSize * wave + curBoost * boost) * (1 - 0.08 * pBurst);
+      if (r <= 0.15) continue;
+
+      const colorMix = clamp(tone * 0.72 + (1 - depthNorm) * 0.25 + pBurst * 0.35 + boost * 0.3, 0, 1);
+      const cr = Math.round(pr + (sr - pr) * colorMix);
+      const cg = Math.round(pg + (sg - pg) * colorMix);
+      const cb = Math.round(pb + (sb - pb) * colorMix);
+      const alpha = clamp(
+        (0.34 + 0.66 * depthNorm) * (0.84 + 0.16 * weight) * (1 - waveAlpha * (0.5 - 0.5 * wave)) * (1 - 0.14 * pBurst) + boost * 0.2,
+        0.08,
+        1
+      );
+
+      drawBuffer.push({z: proj.z, x: half + sx * scale, y: half + sy * scale, r, cr, cg, cb, alpha});
+    }
+
+    // Back-to-front Z-sorting gives authentic 3D occlusion & volumetric depth
+    drawBuffer.sort((a, b) => a.z - b.z);
+    for (let i = 0; i < drawBuffer.length; i++) {
+      const item = drawBuffer[i];
+      ctx.fillStyle = `rgba(${item.cr},${item.cg},${item.cb},${item.alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+
+    if (isVisible || animActive || isDragging || ptrStrength > 0.002) {
+      rafId = requestAnimationFrame(renderFrame);
+    } else {
+      lastNow = 0;
+    }
+  }
+
+  function wake() {
+    if (reduced.matches) return;
+    if (!rafId && !document.hidden) rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function syncMode() {
+    if (reduced.matches) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      document.documentElement.classList.remove('has-practice-canvas');
+    } else {
+      document.documentElement.classList.add('has-practice-canvas');
+      rebuildGeometry();
+      resizeCanvas();
+      applyStageDOM(activeStage);
+      evaluateScrollTriggers();
+      wake();
+    }
+  }
+
+  // Pointer events: drag to rotate in 3D + hover magnetic field
+  canvas.addEventListener('pointerdown', event => {
+    if (reduced.matches) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    isDragging = true;
+    dragPointerId = event.pointerId;
+    lastDragX = event.clientX;
+    lastDragY = event.clientY;
+    velX = 0;
+    velY = 0;
+    canvas.classList.add('is-dragging');
+    try { canvas.setPointerCapture(event.pointerId); } catch {}
+    wake();
+  });
+
+  canvas.addEventListener('pointermove', event => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    if (isDragging && event.pointerId === dragPointerId) {
+      const dx = event.clientX - lastDragX;
+      const dy = event.clientY - lastDragY;
+      lastDragX = event.clientX;
+      lastDragY = event.clientY;
+      const sens = Number(window.PRACTICE_DOTS_CONFIG.dragSensitivity) || 0.0085;
+      rotY += dx * sens;
+      rotX += dy * sens;
+      velY = clamp(dx * sens * 42, -6, 6);
+      velX = clamp(dy * sens * 42, -6, 6);
+      wake();
+      return;
+    }
+
+    if (event.pointerType === 'touch') return;
+    rawPtrX = ((event.clientX - rect.left) / rect.width - 0.5) * REF;
+    rawPtrY = ((event.clientY - rect.top) / rect.height - 0.5) * REF;
+    if (!pointerInside) {
+      smoothPtrX = rawPtrX;
+      smoothPtrY = rawPtrY;
+      pointerInside = true;
+    }
+    wake();
+  }, {passive: true});
+
+  function endDrag(event) {
+    if (!isDragging || (event && event.pointerId !== dragPointerId)) return;
+    isDragging = false;
+    canvas.classList.remove('is-dragging');
+    try { if (dragPointerId != null) canvas.releasePointerCapture(dragPointerId); } catch {}
+    dragPointerId = null;
+    wake();
+  }
+
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('lostpointercapture', () => {
+    isDragging = false;
+    dragPointerId = null;
+    canvas.classList.remove('is-dragging');
+  });
+  canvas.addEventListener('pointerleave', () => {
+    pointerInside = false;
+    wake();
+  });
+
+  // Clicking 01-04 step buttons switches smoothly to that step.
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (reduced.matches) return;
+      const idx = clamp(Number(btn.dataset.stepTo) || 0, 0, STAGE_COUNT - 1);
+      goToStage(idx);
+    });
+  });
+
+  // Allow anchor navigation (nav links, skip links, etc.) to jump cleanly past the section lock.
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) {
+      stopScrollTween();
+      stepLockUntil = 0;
+      bypassLockUntil = performance.now() + 1200;
+    }
+  }, true);
+
+  function isSectionPinned(secRect, pinH) {
+    return secRect.top <= 4 && secRect.bottom >= pinH - 4;
+  }
+
+  window.addEventListener('wheel', event => {
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    if (!cfg.scrollLock || reduced.matches || document.querySelector('dialog[open]')) return;
+    if (performance.now() < bypassLockUntil) return;
+    if (Math.abs(event.deltaY) < 2) return;
+
+    const secRect = section.getBoundingClientRect();
+    const pinH = pin.clientHeight || window.innerHeight || 1;
+    const pinned = isSectionPinned(secRect, pinH);
+    const busy = animActive || performance.now() < stepLockUntil || scrollTweenRaf;
+
+    // Never intercept scroll before the section is actually pinned on screen.
+    if (!pinned) {
+      return;
+    }
+
+    if (event.deltaY < 0 && activeStage === 0) {
+      stopScrollTween();
+      return;
+    }
+    if (event.deltaY > 0 && activeStage === STAGE_COUNT - 1) {
+      stopScrollTween();
+      return;
+    }
+
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
+
+    if (event.deltaY > 0 && activeStage < STAGE_COUNT - 1) {
+      event.preventDefault();
+      goToStage(activeStage + 1);
+    } else if (event.deltaY < 0 && activeStage > 0) {
+      event.preventDefault();
+      goToStage(activeStage - 1);
+    }
+  }, {passive: false});
+
+  let touchStartY = 0, touchHandled = false;
+  window.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) return;
+    touchStartY = event.touches[0].clientY;
+    touchHandled = false;
+  }, {passive: true});
+
+  window.addEventListener('touchmove', event => {
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    if (!cfg.scrollLock || reduced.matches || isDragging || document.querySelector('dialog[open]')) return;
+    if (performance.now() < bypassLockUntil || event.touches.length !== 1) return;
+
+    const secRect = section.getBoundingClientRect();
+    const pinH = pin.clientHeight || window.innerHeight || 1;
+    if (!isSectionPinned(secRect, pinH)) return;
+
+    const dy = touchStartY - event.touches[0].clientY;
+    if (dy < 0 && activeStage === 0) {
+      stopScrollTween();
+      return;
+    }
+    if (dy > 0 && activeStage === STAGE_COUNT - 1) {
+      stopScrollTween();
+      return;
+    }
+
+    const busy = animActive || performance.now() < stepLockUntil || scrollTweenRaf;
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
+    if (touchHandled || Math.abs(dy) < 24) {
+      if ((dy > 0 && activeStage < STAGE_COUNT - 1) || (dy < 0 && activeStage > 0)) {
+        event.preventDefault();
+      }
+      return;
+    }
+
+    if (dy > 0 && activeStage < STAGE_COUNT - 1) {
+      event.preventDefault();
+      touchHandled = true;
+      goToStage(activeStage + 1);
+    } else if (dy < 0 && activeStage > 0) {
+      event.preventDefault();
+      touchHandled = true;
+      goToStage(activeStage - 1);
+    }
+  }, {passive: false});
+
+  window.addEventListener('keydown', event => {
+    const cfg = window.PRACTICE_DOTS_CONFIG;
+    if (!cfg.scrollLock || reduced.matches || document.querySelector('dialog[open]')) return;
+    if (event.target.closest('input, textarea, select')) return;
+
+    let dir = 0;
+    if (event.key === 'ArrowDown' || event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) dir = 1;
+    else if (event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) dir = -1;
+    if (!dir) return;
+
+    const secRect = section.getBoundingClientRect();
+    const pinH = pin.clientHeight || window.innerHeight || 1;
+    if (!isSectionPinned(secRect, pinH)) return;
+
+    if (dir < 0 && activeStage === 0) {
+      stopScrollTween();
+      return;
+    }
+    if (dir > 0 && activeStage === STAGE_COUNT - 1) {
+      stopScrollTween();
+      return;
+    }
+
+    const busy = animActive || performance.now() < stepLockUntil || scrollTweenRaf;
+    if (busy) {
+      event.preventDefault();
+      return;
+    }
+    if (dir > 0 && activeStage < STAGE_COUNT - 1) {
+      event.preventDefault();
+      goToStage(activeStage + 1);
+    } else if (dir < 0 && activeStage > 0) {
+      event.preventDefault();
+      goToStage(activeStage - 1);
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) wake();
+    }, {rootMargin: '25% 0px 25% 0px'}).observe(section);
+  } else {
+    isVisible = true;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (isVisible) wake();
+  }, {passive: true});
+  window.addEventListener('resize', () => { resizeCanvas(); wake(); }, {passive: true});
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && isVisible) wake(); });
+  reduced.addEventListener?.('change', syncMode);
+
+  syncMode();
 })();

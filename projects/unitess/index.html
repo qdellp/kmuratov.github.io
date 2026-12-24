@@ -14,28 +14,21 @@
 <meta property="og:description" content="Кейс UX/UI-дизайнера Константина Муратова. Как я спроектировал работу с заявками, дизайн-систему на Prime UI и интерактивный прототип Unitess.">
 <meta property="og:image" content="https://kmuratov.com/preview/unitess.png">
 <link rel="stylesheet" href="unitess.css">
-<script>
-(() => {
-  if (!document.referrer || location.hash) return;
-  const from = new URL(document.referrer);
-  const nav = performance.getEntriesByType('navigation')[0];
-  if (from.origin !== location.origin || from.pathname.replace(/\/$/,'') === location.pathname.replace(/\/$/,'') || (nav && nav.type !== 'navigate')) return;
-  document.documentElement.classList.add('case-enter');
-})();
-</script>
 <style>
 @media screen and (prefers-reduced-motion:no-preference) {
-  .case-enter .opening :is(.kicker,.project-name,.headline p,.hero,.intro) {
-    animation: unitess-enter 820ms cubic-bezier(.22,1,.36,1) both;
+  .dock,
+  .case-contact,
+  .opening :is(.kicker,.project-name,.headline p,.hero,.intro) {
+    animation: unitess-page-focus 720ms cubic-bezier(.22,1,.36,1) both;
   }
-  .case-enter .opening .kicker {animation-delay:40ms}
-  .case-enter .opening .project-name {animation-delay:150ms}
-  .case-enter .opening .headline p {animation-delay:260ms}
-  .case-enter .opening .hero {animation-delay:380ms}
-  .case-enter .opening .intro {animation-delay:500ms}
-  .case-enter .opening :focus-within {animation:none}
-  @keyframes unitess-enter {
-    from {opacity:0;filter:blur(12px);translate:0 14px}
+  .opening .project-name {animation-duration:850ms;animation-delay:70ms}
+  .opening .headline p {animation-delay:140ms}
+  .opening .hero {animation-duration:850ms;animation-delay:200ms}
+  .opening .intro {animation-delay:280ms}
+  :is(.dock,.opening) :focus-within,
+  .case-contact:focus-visible {animation:none}
+  @keyframes unitess-page-focus {
+    from {opacity:0;filter:blur(14px);translate:0 12px}
     to {opacity:1;filter:blur(0);translate:0 0}
   }
 }
@@ -300,45 +293,45 @@ SOFTWARE.
 <div class="contact-scene">
 <canvas aria-hidden="true" id="sky"></canvas>
 <div class="contact-content">
-<div class="contact-role">
-<svg aria-hidden="true" fill="none" height="34" stroke="currentColor" stroke-width="1.5" viewbox="0 0 34 34" width="34">
-<circle cx="17" cy="17" r="15"></circle><circle cx="17" cy="17" r="10"></circle><circle cx="17" cy="17" r="5"></circle>
+<div class="contact-role ai-trigger">
+<svg aria-hidden="true" class="ai-icon ai-target" fill="none" focusable="false" height="34" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="34" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
 </svg>
 <p>Константин Муратов<br/>Продуктовый и веб-дизайнер</p>
 </div>
 <div class="contact-intro">
 <h2>Обсудим вакансию<br/>или проект?</h2>
 <p>Рассматриваю удалённую работу в продуктовой команде. Также беру отдельные проекты.</p>
-<a href="https://t.me/KMurat0v">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M2.2 10.2 20.6 3c1.4-.54 2.1.1 1.8 1.7L19.6 20c-.2 1.2-1.1 1.5-2.1.8l-6.8-5.1c-.7-.5-.7-1 .1-1.8l7.2-7c.4-.4.1-.7-.4-.4L8 12.6c-.7.4-1.2.5-2 .2l-3.8-1.2c-1.1-.3-1.1-1 0-1.4Z" fill="currentColor" stroke="none"></path></svg>
+<a class="ai-trigger" href="https://t.me/KMurat0v">
+<svg aria-hidden="true" class="ai-icon ai-telegram" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.9854 15.4083L15.2268 19.0936C16.4277 20.4589 17.0282 21.1416 17.6567 20.9754C18.2852 20.8092 18.5008 19.9108 18.9318 18.1138L21.3229 8.1459C21.9868 5.37832 22.3187 3.99454 21.5808 3.312C20.843 2.62947 19.564 3.13725 17.0061 4.15282L5.13876 8.86449C3.09293 9.67674 2.07001 10.0829 2.00507 10.7808C1.99842 10.8522 1.99831 10.9241 2.00474 10.9955C2.06754 11.6937 3.08921 12.1033 5.13255 12.9223C6.05838 13.2934 6.5213 13.479 6.8532 13.8344C6.89052 13.8743 6.9264 13.9157 6.96078 13.9584C7.26658 14.3384 7.39709 14.8371 7.65808 15.8344L8.14653 17.701C8.4005 18.6715 8.52749 19.1568 8.86008 19.223C9.19267 19.2891 9.48225 18.8867 10.0614 18.0819L11.9854 15.4083ZM11.9854 15.4083L11.6676 15.0771C11.3059 14.7001 11.1251 14.5117 11.1251 14.2775C11.1251 14.0433 11.3059 13.8548 11.6676 13.4778L15.2406 9.75409"/></svg>
 <span>Написать в Telegram</span>
 </a>
 </div><div class="contact-mail">
 <h3>Почта</h3>
-<a href="mailto:hello@kmuratov.com" id="email">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="15" rx="3" width="20" x="2" y="4.5"></rect><path d="m3 6 7.8 6.1a2 2 0 0 0 2.4 0L21 6"></path></svg>
+<a class="ai-trigger" href="mailto:hello@kmuratov.com" id="email">
+<svg aria-hidden="true" class="ai-icon ai-mail" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path class="ai-flap" d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect height="16" rx="2" width="20" x="2" y="4"/></svg>
 <span>hello@kmuratov.com</span>
 </a>
 <button hidden="" id="copy">Скопировать адрес</button><p id="feedback" role="status"></p></div>
 <div aria-labelledby="contact-links" class="contact-channels" role="group">
 <h3 id="contact-links">Портфолио</h3>
-<a href="https://www.behance.net/Sterax/">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M1 5h6c5.1 0 5.7 5.4 2.6 6.6C13 12.5 13 19 7.3 19H1Zm3 2.4v3.2h2.7c2.6 0 2.6-3.2 0-3.2Zm0 5.4v3.8h3c2.8 0 2.8-3.8 0-3.8ZM15 5h6v1.8h-6ZM23 14.7h-7.4c.1 2.9 3.8 3.3 4.7 1.6h2.5c-1.4 4.8-9.9 4.1-9.9-2.3 0-7.4 10.4-7.6 10.1.7Zm-7.4-1.9h4.6c-.3-2.9-4.1-2.9-4.6 0Z" fill="currentColor" fill-rule="evenodd" stroke="none"></path></svg>
+<a class="ai-trigger" href="https://www.behance.net/Sterax/">
+<svg aria-hidden="true" class="ai-icon ai-behance" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path class="ai-box" d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z"/><path class="ai-glyph" d="M6.75085 11.985V9.00492C6.75085 8.72282 6.9824 8.49414 7.26802 8.49414H9.24582C9.68571 8.49414 10.1378 8.56982 10.4656 8.8595C10.8163 9.16935 11.1564 9.64935 11.1395 10.2909C11.1199 11.0391 10.5736 11.9234 9.77316 11.985C8.97271 12.0466 8.22065 11.985 6.75085 11.985ZM6.75085 11.985V14.9675C6.75085 15.2496 6.98243 15.478 7.26804 15.4808C8.40871 15.4917 9.07239 15.5322 9.77316 15.4783C10.5736 15.4166 11.1199 14.5323 11.1395 13.7841C11.1564 13.1426 10.8163 12.6626 10.4656 12.3527C10.1378 12.063 9.68571 11.9873 9.24582 11.9873L6.75085 11.985ZM16.7954 14.9655C16.3572 15.3901 14.2227 16.2293 13.4537 14.0205C13.3738 13.8 13.3102 13.3244 13.3473 12.957M13.3473 12.957C13.4106 12.3314 13.6867 11.4539 14.7115 11.0958C16.1791 10.583 17.102 12.0065 17.341 12.957H13.3473ZM14.5888 9.00095H15.949"/></svg>
 <span>Behance</span>
 </a>
-<a href="https://designer.ru/user/1708798780/?pro=Y">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3 3 13 3 2 7-5 5-7-2L3 3Zm0 0 6 6m4 9 2.5 3 6-6-3.5-2"></path><circle cx="10.5" cy="10.5" r="2"></circle></svg>
+<a class="ai-trigger" href="https://designer.ru/user/1708798780/?pro=Y">
+<svg aria-hidden="true" class="ai-icon ai-pen-tool" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></g></svg>
 <span>designer.ru</span>
 </a>
 </div>
 <div aria-labelledby="contact-cv" class="resumes" role="group">
 <h3 id="contact-cv" tabindex="-1">Резюме</h3>
-<a href="https://hh.ru/resume/9e9ea4feff0d00e9a60039ed1f6e6839385277">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M9 12h6m-6 4h6"></path></svg>
+<a class="ai-trigger" href="https://hh.ru/resume/9e9ea4feff0d00e9a60039ed1f6e6839385277">
+<svg aria-hidden="true" class="ai-icon ai-file-text" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path class="ai-line" d="M10 9H8" stroke-dasharray="3" stroke-dashoffset="0" style="--dash:3;--delay:0s"/><path class="ai-line" d="M16 13H8" stroke-dasharray="9" stroke-dashoffset="0" style="--dash:9;--delay:.15s"/><path class="ai-line" d="M16 17H8" stroke-dasharray="9" stroke-dashoffset="0" style="--dash:9;--delay:.3s"/></g></svg>
 <span>Продуктовый дизайн на hh.ru</span>
 </a>
-<a href="https://hh.ru/resume/bdfe6956ff1148d6fd0039ed1f335230434651">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M9 12h6m-6 4h6"></path></svg>
+<a class="ai-trigger" href="https://hh.ru/resume/bdfe6956ff1148d6fd0039ed1f335230434651">
+<svg aria-hidden="true" class="ai-icon ai-file-text" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path class="ai-line" d="M10 9H8" stroke-dasharray="3" stroke-dashoffset="0" style="--dash:3;--delay:0s"/><path class="ai-line" d="M16 13H8" stroke-dasharray="9" stroke-dashoffset="0" style="--dash:9;--delay:.15s"/><path class="ai-line" d="M16 17H8" stroke-dasharray="9" stroke-dashoffset="0" style="--dash:9;--delay:.3s"/></g></svg>
 <span>Веб-дизайн на hh.ru</span>
 </a>
 </div>

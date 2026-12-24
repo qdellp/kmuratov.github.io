@@ -24,7 +24,7 @@
 .gallery-filters button[aria-pressed=true] { background:#191919; color:white; }
 .gallery-toolbar .gallery-demo-note { text-align:right; }
 .gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:start; }
-.gallery-tile { display:block; min-width:0; width:100%; overflow:hidden; border-radius:10px; contain:paint; position:relative; }
+.gallery-tile { display:block; min-width:0; width:100%; overflow:hidden; border-radius:10px; position:relative; }
 .gallery-tile .gallery-art { width:100%; transition:transform .65s var(--ease); aspect-ratio:var(--art-ratio,4/5); }
 .gallery-tile .gallery-image { width:100%; height:auto; display:block; transition:transform .65s var(--ease); }
 .gallery-tile::after { content:'↗'; font-size:21px; width:38px; height:38px; display:grid; place-items:center; position:absolute; bottom:14px; right:14px; border-radius:50%; color:#202020; background:rgba(255,255,255,.86); backdrop-filter:blur(16px); opacity:0; transform:translateY(6px); transition:opacity .2s,transform .3s var(--ease); }
@@ -238,7 +238,7 @@ main > .gallery-preview + #work { margin-top:clamp(82px,12vw,144px); }
 }
 
 
-main > .intro + #personal-gallery { margin-top: calc(var(--gap) / 2); }
+main > .intro + #personal-gallery { margin-top: clamp(82px,12vw,144px); }
 
 
 /* Standalone gallery CTA; ArrowUpRight path and hover motion from animateicons. */
@@ -248,9 +248,9 @@ main > .intro + #personal-gallery { margin-top: calc(var(--gap) / 2); }
   min-height:48px;
   gap:15px;
   padding:0 18px 0 20px;
-  border:1px solid #e3e3e3;
+  border:0;
   border-radius:999px;
-  background:#eeeeee;
+  background:#eff2f5;
   color:#202020;
   text-decoration:none;
   font-size:14px;
@@ -259,11 +259,10 @@ main > .intro + #personal-gallery { margin-top: calc(var(--gap) / 2); }
   white-space:nowrap;
   align-items:center;
   justify-content:center;
-  transition:background-color .3s ease,border-color .3s ease,transform .45s cubic-bezier(.22,1,.36,1);
+  transition:background-color .3s ease,transform .45s cubic-bezier(.22,1,.36,1);
 }
 #personal-gallery .gallery-enter:where(:hover,:focus-visible) {
-  background:#dcdcdc;
-  border-color:#d4d4d4;
+  background:#e2e6eb;
   transform:translateY(-1px);
 }
 #personal-gallery .gallery-enter:focus-visible { outline:2px solid #0041d7; outline-offset:3px; }
@@ -394,7 +393,7 @@ html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; 
 
 /* Same sliding selection as #work on the homepage. */
 .gallery-page .gallery-filters {
- position:relative; isolation:isolate; border-radius:50px; background:#f8f9fa;
+ position:relative; isolation:isolate; border-radius:50px; background:#eff2f5;
  padding:4px; gap:0; flex-wrap:nowrap; width:fit-content; max-width:100%;
 }
 .gallery-page .gallery-filters button {
@@ -470,7 +469,7 @@ html.locked:has(.gallery-viewer[open])::-webkit-scrollbar { background:#101010; 
 @media(prefers-reduced-motion:reduce) { .video-ring { animation:none; } .video-loading { transition:none; } }
 
 /* Gallery scroll performance; navigation deliberately unchanged. */
-.gallery-page .bento-row { content-visibility:auto; contain-intrinsic-size:auto 420px; }
+.gallery-page .bento-row { }
 .gallery-page .scene-activate { width:100%;height:100%;border:0;cursor:pointer;font:inherit;color:inherit; }
 @media (hover:none) and (pointer:coarse) {
  .gallery-page .gallery-tile.reveal-pending { filter:none; }
