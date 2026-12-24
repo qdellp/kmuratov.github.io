@@ -1374,28 +1374,15 @@ window.PRACTICE_DOTS_CONFIG = {
   window.rebuildPracticeDots = rebuildGeometry;
 
   let canvasSize = 0, dpr = 1;
-  const practiceBlock = section.querySelector('.practice');
-  const nextSection = section.nextElementSibling;
-  function updateNextSectionGap() {
-    if (!practiceBlock || !nextSection) return;
-    const pinH = pin.clientHeight || window.innerHeight || 0;
-    const contentH = practiceBlock.offsetHeight || 0;
-    const bottomPad = Math.max(0, (pinH - contentH) * 0.5);
-    const desiredGap = clamp(window.innerWidth * 0.055, 48, 84);
-    const computedMargin = Math.round(desiredGap - bottomPad);
-    nextSection.style.setProperty('--practice-next-gap', computedMargin + 'px');
-  }
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     const nextSize = Math.max(160, Math.round(Math.min(rect.width || 360, rect.height || 360)));
     const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (nextSize !== canvasSize || nextDpr !== dpr) {
-      canvasSize = nextSize;
-      dpr = nextDpr;
-      canvas.width = Math.round(canvasSize * dpr);
-      canvas.height = Math.round(canvasSize * dpr);
-    }
-    updateNextSectionGap();
+    if (nextSize === canvasSize && nextDpr === dpr) return;
+    canvasSize = nextSize;
+    dpr = nextDpr;
+    canvas.width = Math.round(canvasSize * dpr);
+    canvas.height = Math.round(canvasSize * dpr);
   }
 
   // 3D rotation & drag inertia state
