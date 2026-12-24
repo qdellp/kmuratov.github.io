@@ -177,6 +177,36 @@
   const links = $('.nav-links');
   links.addEventListener('focusin', e => nav.classList.toggle('keyboard', e.target.matches(':focus-visible')));
   links.addEventListener('focusout', () => nav.classList.remove('keyboard'));
+
+  // Homepage dropdown menu (same Unitess open/close behavior).
+  const navMenuToggle = $('.nav-menu-toggle');
+  const navMenu = $('#nav-menu');
+  if (navMenuToggle && navMenu) {
+    function setNavMenuOpen(open) {
+      if (!open && navMenu.contains(document.activeElement)) {
+        navMenuToggle.focus({preventScroll: true});
+      }
+      nav.toggleAttribute('data-menu-open', open);
+      navMenu.inert = !open;
+      navMenu.setAttribute('aria-hidden', String(!open));
+      navMenuToggle.setAttribute('aria-expanded', String(open));
+      navMenuToggle.setAttribute('aria-label', open ? 'Закрыть меню разделов' : 'Открыть меню разделов');
+    }
+    setNavMenuOpen(false);
+    navMenuToggle.addEventListener('click', () => setNavMenuOpen(!nav.hasAttribute('data-menu-open')));
+    document.addEventListener('click', event => {
+      if (!nav.contains(event.target) || event.target.closest('#nav-menu a')) setNavMenuOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.hasAttribute('data-menu-open')) {
+        setNavMenuOpen(false);
+        navMenuToggle.focus({preventScroll: true});
+      }
+    });
+    nav.addEventListener('focusout', event => {
+      if (event.relatedTarget && !nav.contains(event.relatedTarget)) setNavMenuOpen(false);
+    });
+  }
   caseButton.addEventListener('click', () => {
     if (featured?.dataset.id === 'unitess') location.assign(featured.href);
     else if (featured) show(featured);
