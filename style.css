@@ -1581,6 +1581,12 @@ html.has-practice-canvas #about .steps p {
   opacity: .8;
 }
 
+html.has-practice-canvas #about + .experience {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--practice-next-gap, clamp(48px, 6vw, 84px));
+}
+
 @media (max-width: 820px), (hover: none) and (pointer: coarse) {
   html.has-practice-canvas #about {
     height: 340vh;
