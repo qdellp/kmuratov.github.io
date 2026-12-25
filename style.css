@@ -1713,6 +1713,7 @@ nav[data-menu-open] .nav-menu-shell {
   padding: 4px 14px 14px;
   max-height: calc(100dvh - 100px);
   overflow: auto;
+  isolation: isolate;
 }
 .nav-menu a {
   display: flex;
@@ -1725,7 +1726,8 @@ nav[data-menu-open] .nav-menu-shell {
   opacity: 0;
   filter: blur(5px);
   transform: translateY(-8px);
-  transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, color 200ms ease, background-color 200ms ease;
+  backface-visibility: hidden;
+  transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, background-color 200ms ease;
 }
 .nav-item-icon {
   flex: none;
@@ -1734,7 +1736,7 @@ nav[data-menu-open] .nav-menu-shell {
   height: 16px;
   opacity: .72;
   overflow: visible;
-  transition: opacity .2s ease, color .2s ease;
+  transition: opacity 200ms ease;
 }
 .nav-menu a:hover .nav-item-icon,
 .nav-menu a:focus-visible .nav-item-icon {
@@ -1801,19 +1803,15 @@ nav[data-menu-open] .nav-menu-shell {
   font-weight: 500;
   border-radius: 12px;
   margin-bottom: 4px;
-  background: rgba(255, 255, 255, .08);
-  transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, color 200ms ease, background-color 200ms ease;
+  background-color: rgba(255, 255, 255, .08);
+  transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, background-color 200ms ease, color 200ms ease;
 }
 nav.on-paper .nav-menu a.nav-menu-gallery {
-  background: rgba(0, 0, 0, .04);
+  background-color: rgba(0, 0, 0, .04);
 }
 .nav-menu a.nav-menu-gallery:hover,
 nav.on-paper .nav-menu a.nav-menu-gallery:hover {
-  background: #215dee;
-  color: #fff;
-}
-.nav-menu a.nav-menu-gallery:hover .nav-gallery-icon,
-nav.on-paper .nav-menu a.nav-menu-gallery:hover .nav-gallery-icon {
+  background-color: #215dee;
   color: #fff;
 }
 .nav-gallery-icon {
@@ -1823,7 +1821,6 @@ nav.on-paper .nav-menu a.nav-menu-gallery:hover .nav-gallery-icon {
   height: 20px;
   color: currentColor;
   overflow: visible;
-  transition: color .2s ease;
 }
 .nav-gallery-ld rect {
   transform-box: fill-box;
@@ -1842,18 +1839,19 @@ nav.on-paper .nav-menu a.nav-menu-gallery:hover .nav-gallery-icon {
 nav[data-menu-open] .nav-menu a {
   opacity: 1;
   filter: none;
-  transform: none;
-  transition: opacity 315ms ease 85ms, filter 315ms ease 85ms, transform 390ms cubic-bezier(.22, .75, .22, 1) 60ms, color 200ms ease 0s, background-color 200ms ease 0s;
+  transform: translateZ(0);
+  transition: opacity 315ms ease 85ms, filter 315ms ease 85ms, transform 390ms cubic-bezier(.22, .75, .22, 1) 60ms, background-color 200ms ease 0s;
+}
+nav[data-menu-open] .nav-menu a.nav-menu-gallery {
+  transition: opacity 315ms ease 85ms, filter 315ms ease 85ms, transform 390ms cubic-bezier(.22, .75, .22, 1) 60ms, background-color 200ms ease 0s, color 200ms ease 0s;
 }
 .nav-menu a:hover,
 .nav-menu a:focus-visible {
   background-color: rgba(255, 255, 255, .2);
-  transition-delay: 0s;
 }
 nav.on-paper .nav-menu a:hover,
 nav.on-paper .nav-menu a:focus-visible {
   background-color: #fff;
-  transition-delay: 0s;
 }
 @media (max-width: 530px) {
   .nav-menu-toggle { width: 30px; height: 30px; margin-left: -8px; }
