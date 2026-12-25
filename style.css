@@ -1012,11 +1012,31 @@ dialog::backdrop {
   to { opacity: 1; transform: none; }
 }
 @keyframes veil-out { to { opacity: 0; } }
-.sheet > h2, .sheet > .meta, .sheet > .summary, .sheet > .scan, .sheet > .visual {
-  animation: enter 550ms var(--ease) backwards;
+@keyframes sheet-cascade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
 }
-.sheet > .scan { animation-delay: 150ms; }
-.sheet > .visual { animation-delay: 90ms; }
+.sheet > .meta,
+.sheet > h2,
+.sheet > .summary,
+.sheet > .scan,
+.sheet > .visual,
+.sheet > .case-art,
+.sheet > .project-actions,
+.sheet > article,
+.sheet > .case-links {
+  animation: sheet-cascade 460ms var(--ease) backwards;
+}
+.sheet > .meta { animation-delay: 0ms; }
+.sheet > h2 { animation-delay: 45ms; }
+.sheet > .summary { animation-delay: 85ms; }
+.sheet > .scan { animation-delay: 125ms; }
+.sheet > .visual, .sheet > .case-art { animation-delay: 170ms; }
+.sheet > .project-actions { animation-delay: 215ms; }
+.sheet > article:nth-of-type(1) { animation-delay: 250ms; }
+.sheet > article:nth-of-type(2) { animation-delay: 285ms; }
+.sheet > article:nth-of-type(3) { animation-delay: 320ms; }
+.sheet > .case-links { animation-delay: 350ms; }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
