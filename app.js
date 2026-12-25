@@ -1039,7 +1039,7 @@ window.PRACTICE_DOTS_CONFIG = {
   dotSecondaryColor: '#7c3aed', // Secondary 3D accent color (violet)
   frameDotColor: '#3b6ef5', // 3D squircle cage dot color
   bgDotColor: '#64748b',    // Background dot matrix color
-  bgDotAlpha: 0.22,         // Max opacity of background matrix dots
+  bgDotAlpha: 0,            // Max opacity of background matrix dots (0 = disabled)
   frameDotAlpha: 0.52,      // Base opacity of 3D squircle border dots
 
   // 3D interactive rotation & inertia
@@ -1567,7 +1567,7 @@ window.PRACTICE_DOTS_CONFIG = {
       bgSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
     ].join('|');
 
-    bgDots = buildBackgroundMatrix({...cfg, bgDotSpacing: bgSpacing});
+    bgDots = (Number(cfg.bgDotAlpha) || 0) > 0 ? buildBackgroundMatrix({...cfg, bgDotSpacing: bgSpacing}) : [];
     frameDots3D = build3DSquircleCage({...cfg, frameDotSpacing: frameSpacing});
     bgCacheDirty = true;
 
