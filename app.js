@@ -1638,6 +1638,7 @@ window.PRACTICE_DOTS_CONFIG = {
   // Discrete triggered transition state & scroll-step lock
   let animActive = false;
   let animElapsed = 0;
+  let animSpeedScale = 1;
   let hasEnteredOnce = false;
   let stepLockUntil = 0;
   let bypassLockUntil = 0;
@@ -1670,9 +1671,10 @@ window.PRACTICE_DOTS_CONFIG = {
     });
   }
 
-  function triggerStage(nextIndex, fromScatter = false) {
+  function triggerStage(nextIndex, fromScatter = false, fast = false) {
     const prev = activeStage;
     activeStage = clamp(nextIndex, 0, STAGE_COUNT - 1);
+    section.classList.toggle('is-fast-step', !!fast);
     applyStageDOM(activeStage);
 
     const cfg = window.PRACTICE_DOTS_CONFIG;
@@ -1713,10 +1715,12 @@ window.PRACTICE_DOTS_CONFIG = {
       velY += dir * (Number(cfg.transitionSpinImpulse) ?? 0.22);
     }
     animElapsed = 0;
+    animSpeedScale = fast ? 0.42 : 1;
     animActive = true;
-    const totalDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
-    const skipLead = Math.max(0, Number(cfg.scrollSkipLead) ?? 300);
-    stepLockUntil = performance.now() + Math.max(0, totalDur - skipLead);
+    const baseDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
+    const totalDur = Math.round(baseDur * animSpeedScale);
+    const skipLead = fast ? Math.round(totalDur * 0.34) : Math.max(0, Number(cfg.scrollSkipLead) ?? 300);
+    stepLockUntil = performance.now() + Math.max(220, totalDur - skipLead);
     wake();
   }
 
@@ -1727,7 +1731,7 @@ window.PRACTICE_DOTS_CONFIG = {
     }
   }
 
-  function goToStage(nextIndex, lockScroll = true) {
+  function goToStage(nextIndex, lockScroll = true, fast = false) {
     const idx = clamp(nextIndex, 0, STAGE_COUNT - 1);
     const secRect = section.getBoundingClientRect();
     const pinH = pin.clientHeight || window.innerHeight || 1;
@@ -1737,9 +1741,9 @@ window.PRACTICE_DOTS_CONFIG = {
 
     if (idx !== activeStage || !hasEnteredOnce) {
       hasEnteredOnce = true;
-      triggerStage(idx, false);
+      triggerStage(idx, false, fast);
     } else if (lockScroll) {
-      const totalDur = Math.max(450, Number(window.PRACTICE_DOTS_CONFIG.transitionDuration) || 1750);
+      const totalDur = Math.round(Math.max(450, Number(window.PRACTICE_DOTS_CONFIG.transitionDuration) || 1750) * (fast ? 0.42 : 1));
       stepLockUntil = performance.now() + totalDur;
     }
 
@@ -1748,7 +1752,7 @@ window.PRACTICE_DOTS_CONFIG = {
     const diff = targetY - startY;
     if (Math.abs(diff) < 2) return;
     const startTime = performance.now();
-    const tweenDur = 520;
+    const tweenDur = fast ? 280 : 520;
 
     function stepTween(now) {
       if (now < bypassLockUntil) { scrollTweenRaf = 0; return; }
@@ -1795,8 +1799,13 @@ window.PRACTICE_DOTS_CONFIG = {
     }
 
     if (desired !== activeStage) {
-      // Never hijack native/fast scroll with window.scrollTo; just sync the visual stage.
-      triggerStage(desired, false);
+      // On mobile, catch strong momentum flings only while actively pinned inside #about
+      // so every step pauses briefly and animates faster instead of skipping the whole section.
+      if (isMobileTier && cfg.scrollLock && isSectionPinned(secRect, pinH) && performance.now() >= bypassLockUntil && Math.abs(desired - activeStage) > 1) {
+        goToStage(activeStage + Math.sign(desired - activeStage), true, true);
+      } else {
+        triggerStage(desired, false, isMobileTier && Math.abs(desired - activeStage) > 1);
+      }
     }
   }
 
@@ -1871,7 +1880,7 @@ window.PRACTICE_DOTS_CONFIG = {
 
     let morphU = 1, burst = 0;
     if (animActive) {
-      const dur = Math.max(200, Number(cfg.transitionDuration) || 1750);
+      const dur = Math.max(200, (Number(cfg.transitionDuration) || 1750) * animSpeedScale);
       animElapsed += dt;
       morphU = clamp(animElapsed / dur, 0, 1);
       burst = Math.sin(Math.PI * morphU);
@@ -1958,9 +1967,9 @@ window.PRACTICE_DOTS_CONFIG = {
     const dotBaseR = Math.max(0.5, (Number(cfg.dotSize) ?? 1.16) * scale * mobileRadiusBoost);
     const scatterAmp = Number(cfg.scatterRadius) ?? 0.16;
     const swirlAmp = Number(cfg.scatterSwirl) ?? 0.24;
-    const totalDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
-    const sweepMs = clamp(Number(cfg.transitionSweep) ?? 800, 0, totalDur - 180);
-    const invParticleDur = 1 / Math.max(180, totalDur - sweepMs);
+    const totalDur = Math.max(220, (Number(cfg.transitionDuration) || 1750) * animSpeedScale);
+    const sweepMs = clamp((Number(cfg.transitionSweep) ?? 800) * animSpeedScale, 0, totalDur - 120);
+    const invParticleDur = 1 / Math.max(120, totalDur - sweepMs);
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
@@ -2203,10 +2212,11 @@ window.PRACTICE_DOTS_CONFIG = {
     }
   }, {passive: false});
 
-  let touchStartY = 0, touchHandled = false;
+  let touchStartY = 0, touchStartTime = 0, touchHandled = false;
   window.addEventListener('touchstart', event => {
     if (event.touches.length !== 1) return;
     touchStartY = event.touches[0].clientY;
+    touchStartTime = performance.now();
     touchHandled = false;
   }, {passive: true});
 
@@ -2241,14 +2251,17 @@ window.PRACTICE_DOTS_CONFIG = {
       return;
     }
 
+    const elapsedTouch = Math.max(16, performance.now() - touchStartTime);
+    const isFastSwipe = (Math.abs(dy) / elapsedTouch) > 0.55 || Math.abs(dy) > 95;
+
     if (dy > 0 && activeStage < STAGE_COUNT - 1) {
       event.preventDefault();
       touchHandled = true;
-      goToStage(activeStage + 1);
+      goToStage(activeStage + 1, true, isFastSwipe);
     } else if (dy < 0 && activeStage > 0) {
       event.preventDefault();
       touchHandled = true;
-      goToStage(activeStage - 1);
+      goToStage(activeStage - 1, true, isFastSwipe);
     }
   }, {passive: false});
 

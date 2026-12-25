@@ -1689,6 +1689,20 @@ html.has-practice-canvas #about .steps article.is-active {
     filter 800ms var(--ease),
     visibility 0s;
 }
+html.has-practice-canvas #about.is-fast-step .steps article {
+  transition:
+    opacity 320ms var(--ease),
+    transform 320ms var(--ease),
+    filter 320ms var(--ease),
+    visibility 0s linear 320ms;
+}
+html.has-practice-canvas #about.is-fast-step .steps article.is-active {
+  transition:
+    opacity 320ms var(--ease),
+    transform 320ms var(--ease),
+    filter 320ms var(--ease),
+    visibility 0s;
+}
 html.has-practice-canvas #about .steps .step-icon {
   display: none;
 }
