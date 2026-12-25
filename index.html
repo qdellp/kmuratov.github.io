@@ -153,7 +153,7 @@ SOFTWARE.
 <div aria-hidden="true" class="nav-menu-shell" id="nav-menu">
 <div class="nav-menu-clip">
 <div class="nav-menu">
-<a class="nav-menu-gallery" href="gallery/index.html"><svg aria-hidden="true" class="nav-gallery-icon" fill="none" focusable="false" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="3" width="18" x="3" y="3"/><circle class="gal-sun" cx="9" cy="9" r="2"/><path class="gal-mount" d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>Галерея</span></a>
+<a class="nav-menu-gallery" href="gallery/index.html"><span aria-hidden="true" class="nav-gallery-icon nav-gallery-lottie" id="nav-gallery-lottie"></span><span>Галерея</span></a>
 <a href="#top">В начало</a>
 <a href="#intro">Обо мне</a>
 <a href="#work">Избранные проекты</a>
@@ -466,5 +466,5 @@ SOFTWARE.
 <svg aria-hidden="true" class="ai-icon ai-x" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><g><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></g></svg>
 </button>
 </dialog>
-<script src="app.js"></script><script src="tunnel.js"></script><script src="gallery/gallery-preview.js"></script></body>
+<script src="app.js"></script><script src="tunnel.js"></script><script src="gallery/gallery-preview.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js"></script><script>window.addEventListener("DOMContentLoaded",function(){var el=document.getElementById("nav-gallery-lottie");if(!el||!window.lottie)return;var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.lottie.loadAnimation({container:el,renderer:"svg",loop:!reduce,autoplay:!reduce,path:"assets/picture-icon.json"})});</script></body>
 </html>

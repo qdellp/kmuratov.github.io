@@ -1745,32 +1745,23 @@ nav.on-paper .nav-menu a.nav-menu-gallery:hover {
 .nav-menu a.nav-menu-gallery:hover .nav-gallery-icon,
 nav.on-paper .nav-menu a.nav-menu-gallery:hover .nav-gallery-icon {
   color: #fff;
+  filter: brightness(0) invert(1);
 }
 .nav-gallery-icon {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
   color: #215dee;
   overflow: hidden;
-  transition: color .2s ease;
+  transition: color .2s ease, filter .2s ease;
 }
-.nav-gallery-icon .gal-sun {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.nav-gallery-icon .gal-mount {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-}
-@keyframes nav-gal-sun {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(1px, -1px) scale(1.18); }
-}
-@keyframes nav-gal-mount {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-1.2px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nav-gallery-icon .gal-sun { animation: nav-gal-sun 2.6s ease-in-out infinite; }
-  .nav-gallery-icon .gal-mount { animation: nav-gal-mount 2.6s ease-in-out infinite; }
+.nav-gallery-lottie svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
 }
 nav[data-menu-open] .nav-menu a {
   opacity: 1;
