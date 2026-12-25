@@ -134,11 +134,29 @@ function requestFilter(category){
  filterTimer=setTimeout(apply,170);
 }
 
+let splineAttempt=0;
 function loadSpline(){
+  if(customElements.get('spline-viewer'))return Promise.resolve();
   if(!splinePromise) splinePromise=new Promise((resolve,reject)=>{
-    const script=document.createElement('script');script.type='module';script.src='https://cdn.spline.design/@splinetool/viewer@2.0.259/build/spline-viewer.js';
-    script.onload=()=>customElements.whenDefined('spline-viewer').then(resolve);
-    script.onerror=()=>{splinePromise=null;script.remove();reject(Error('Spline unavailable'));};document.head.append(script);
+    const script=document.createElement('script');
+    script.type='module';
+    // Browsers cache failed module imports by URL.
+    const url='https://cdn.spline.design/@splinetool/viewer@2.0.259/build/spline-viewer.js';
+    script.src=splineAttempt++ ? url+'?retry='+Date.now() : url;
+    const timer=setTimeout(onError,18000);
+    function onError(){
+      clearTimeout(timer);
+      script.onerror=script.onload=null;
+      script.remove();
+      splinePromise=null;
+      reject(Error('Spline unavailable'));
+    }
+    script.onload=()=>customElements.whenDefined('spline-viewer').then(()=>{
+      clearTimeout(timer);
+      resolve();
+    });
+    script.onerror=onError;
+    document.head.append(script);
   });
   return splinePromise;
 }
@@ -180,12 +198,41 @@ function scene(work){
     const logo=el.shadowRoot?.querySelector('#logo');if(logo)patchObserver.observe(logo);
     syncPatch();requestAnimationFrame(syncPatch);
   };
-  const fail=()=>{if(!box.isConnected)return; fallback.querySelector('small').textContent='Не удалось загрузить сцену';};
+  let disposed=false, failTimer;
+  box.disposeScene=()=>{
+    disposed=true;
+    clearTimeout(failTimer);
+    patchObserver?.disconnect();
+    el.remove();
+  };
+  function fail(){
+    if(disposed||!box.isConnected||fallback.hidden)return;
+    box.disposeScene();
+    const message=document.createElement('small');
+    message.setAttribute('role','status');
+    message.textContent='Не удалось загрузить 3D-сцену';
+    const retry=document.createElement('button');
+    retry.type='button';
+    retry.className='scene-retry';
+    retry.textContent='Загрузить снова';
+    retry.addEventListener('click',()=>{
+      box.replaceWith(scene(work));
+    },{once:true});
+    fallback.replaceChildren(message,retry);
+  }
   el.addEventListener('load-start',fitCanvas);
-  el.addEventListener('load-complete',()=>{fitCanvas();fallback.hidden=true;el.classList.add('loaded');startPatch();});
-  loadSpline().then(()=>{if(box.isConnected){box.append(el);fitCanvas();el.classList.add('loaded');}}).catch(fail);
-  const failTimer=setTimeout(()=>{if(!fallback.hidden)fail();},18000);
-  box.disposeScene=()=>{clearTimeout(failTimer);patchObserver?.disconnect();el.remove();};
+  el.addEventListener('error',fail);
+  el.addEventListener('load-error',fail);
+  el.addEventListener('load-complete',()=>{
+    if(disposed||!box.isConnected)return;
+    clearTimeout(failTimer);
+    fitCanvas();fallback.hidden=true;el.classList.add('loaded');startPatch();
+  });
+  loadSpline().then(()=>{
+    if(disposed||!box.isConnected)return;
+    failTimer=setTimeout(fail,18000);
+    box.append(el);fitCanvas();
+  }).catch(fail);
   // The actual viewer receives pointer events; only the separate expand control opens the modal.
   return box;
 }
@@ -396,6 +443,7 @@ function render(force=false){
 }
 function show(i){
  if(i<0||i>=visible.length)return;index=i;const w=works[visible[i]];const old=stage.querySelector('video');if(old)stopVideo(old,true);
+ stage.querySelector('.scene-box')?.disposeScene?.();
  const content=media(w,true);stage.replaceChildren(content);stage.dataset.kind=w.kind;stage.style.setProperty('--work-ratio',w.ratio);
  if(w.kind==='video'){attachVideoIndicator(content,stage);startVideo(content,!reduced.matches);}
  $('.gallery-viewer-title').textContent=w.title;$('.gallery-viewer-caption').textContent=categories[w.category];$('.gallery-position').textContent=(i+1)+' / '+visible.length;prev.disabled=i===0;next.disabled=i===visible.length-1;
@@ -486,6 +534,7 @@ viewer.addEventListener('cancel',e=>{e.preventDefault();closeViewer();});
 viewer.addEventListener('close',()=>{
  settleMorph();revealGridTile();isClosing=false;
  const old=stage.querySelector('video');if(old)stopVideo(old,true);
+ stage.querySelector('.scene-box')?.disposeScene?.();
  stage.replaceChildren();document.documentElement.classList.remove('locked');
  render();origin?.focus({preventScroll:true});
  syncVideos();

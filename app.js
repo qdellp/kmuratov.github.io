@@ -1088,10 +1088,8 @@ window.PRACTICE_DOTS_CONFIG = {
   inertiaDecay: 340,        // Rotational momentum decay time constant (ms)
 
   // Discrete trigger transitions & 3D scatter physics (never freezes mid-state)
-  transitionDuration: 1750, // Total duration of triggered 3D dot morph (ms)
-  transitionSweep: 800,     // Left-to-right stagger window across the sculpture (ms)
-  scrollLock: true,         // Lock scroll during transition & step 1 stage at a time
-  scrollSkipLead: 300,      // Allow skipping to the next step 300ms before morph ends
+  transitionDuration: 1100, // Total duration of triggered 3D dot morph (ms)
+  transitionSweep: 500,     // Left-to-right stagger window across the sculpture (ms)
   triggerHysteresis: 0.025, // Scroll threshold hysteresis to prevent boundary chatter
   scatterRadius: 0.16,      // Compact 3D scatter amplitude during morph (in model units)
   scatterSwirl: 0.24,       // Subtle 3D swirl angle during morph transition (radians)
@@ -1679,8 +1677,6 @@ window.PRACTICE_DOTS_CONFIG = {
   let animElapsed = 0;
   let animSpeedScale = 1;
   let hasEnteredOnce = false;
-  let stepLockUntil = 0;
-  let bypassLockUntil = 0;
   let scrollTweenRaf = 0;
 
   // Incremental phase accumulator (zero hover strobing!)
@@ -1756,10 +1752,6 @@ window.PRACTICE_DOTS_CONFIG = {
     animElapsed = 0;
     animSpeedScale = fast ? 0.42 : 1;
     animActive = true;
-    const baseDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
-    const totalDur = Math.round(baseDur * animSpeedScale);
-    const skipLead = fast ? Math.round(totalDur * 0.34) : Math.max(0, Number(cfg.scrollSkipLead) ?? 300);
-    stepLockUntil = performance.now() + Math.max(220, totalDur - skipLead);
     wake();
   }
 
@@ -1770,7 +1762,7 @@ window.PRACTICE_DOTS_CONFIG = {
     }
   }
 
-  function goToStage(nextIndex, lockScroll = true, fast = false) {
+  function goToStage(nextIndex) {
     const idx = clamp(nextIndex, 0, STAGE_COUNT - 1);
     const secRect = section.getBoundingClientRect();
     const pinH = pin.clientHeight || window.innerHeight || 1;
@@ -1780,10 +1772,7 @@ window.PRACTICE_DOTS_CONFIG = {
 
     if (idx !== activeStage || !hasEnteredOnce) {
       hasEnteredOnce = true;
-      triggerStage(idx, false, fast);
-    } else if (lockScroll) {
-      const totalDur = Math.round(Math.max(450, Number(window.PRACTICE_DOTS_CONFIG.transitionDuration) || 1750) * (fast ? 0.42 : 1));
-      stepLockUntil = performance.now() + totalDur;
+      triggerStage(idx, false, animActive);
     }
 
     stopScrollTween();
@@ -1791,13 +1780,12 @@ window.PRACTICE_DOTS_CONFIG = {
     const diff = targetY - startY;
     if (Math.abs(diff) < 2) return;
     const startTime = performance.now();
-    const tweenDur = fast ? 280 : 520;
+    const tweenDur = 380;
 
     function stepTween(now) {
-      if (now < bypassLockUntil) { scrollTweenRaf = 0; return; }
       const u = clamp((now - startTime) / tweenDur, 0, 1);
       const eased = 1 - Math.pow(1 - u, 3);
-      window.scrollTo(0, startY + diff * eased);
+      window.scrollTo({top: startY + diff * eased, behavior: 'instant'});
       if (u < 1) scrollTweenRaf = requestAnimationFrame(stepTween);
       else scrollTweenRaf = 0;
     }
@@ -1818,10 +1806,8 @@ window.PRACTICE_DOTS_CONFIG = {
       return;
     }
 
-    // While a step transition is locked (or programmatic tween is running), keep current stage steady.
-    if (scrollTweenRaf || (cfg.scrollLock && performance.now() < stepLockUntil)) {
-      return;
-    }
+    // Only the numbered buttons move the viewport programmatically.
+    if (scrollTweenRaf) return;
 
     // Increase scroll hysteresis slightly so boundary scroll never toggles tabs back and forth.
     const stepSpan = 1 / STAGE_COUNT;
@@ -1838,13 +1824,8 @@ window.PRACTICE_DOTS_CONFIG = {
     }
 
     if (desired !== activeStage) {
-      // On mobile, catch strong momentum flings only while actively pinned inside #about
-      // so every step pauses briefly and animates faster instead of skipping the whole section.
-      if (isMobileTier && cfg.scrollLock && isSectionPinned(secRect, pinH) && performance.now() >= bypassLockUntil && Math.abs(desired - activeStage) > 1) {
-        goToStage(activeStage + Math.sign(desired - activeStage), true, true);
-      } else {
-        triggerStage(desired, false, isMobileTier && Math.abs(desired - activeStage) > 1);
-      }
+      // Continue from the current particle positions even during rapid reversals.
+      triggerStage(desired, false, animActive || Math.abs(desired - activeStage) > 1);
     }
   }
 
@@ -1919,7 +1900,7 @@ window.PRACTICE_DOTS_CONFIG = {
 
     let morphU = 1, burst = 0;
     if (animActive) {
-      const dur = Math.max(200, (Number(cfg.transitionDuration) || 1750) * animSpeedScale);
+      const dur = Math.max(200, (Number(cfg.transitionDuration) || 1100) * animSpeedScale);
       animElapsed += dt;
       morphU = clamp(animElapsed / dur, 0, 1);
       burst = Math.sin(Math.PI * morphU);
@@ -2006,8 +1987,8 @@ window.PRACTICE_DOTS_CONFIG = {
     const dotBaseR = Math.max(0.5, (Number(cfg.dotSize) ?? 1.16) * scale * mobileRadiusBoost);
     const scatterAmp = Number(cfg.scatterRadius) ?? 0.16;
     const swirlAmp = Number(cfg.scatterSwirl) ?? 0.24;
-    const totalDur = Math.max(220, (Number(cfg.transitionDuration) || 1750) * animSpeedScale);
-    const sweepMs = clamp((Number(cfg.transitionSweep) ?? 800) * animSpeedScale, 0, totalDur - 120);
+    const totalDur = Math.max(220, (Number(cfg.transitionDuration) || 1100) * animSpeedScale);
+    const sweepMs = clamp((Number(cfg.transitionSweep) ?? 500) * animSpeedScale, 0, totalDur - 120);
     const invParticleDur = 1 / Math.max(120, totalDur - sweepMs);
 
     for (let i = 0; i < particles.length; i++) {
@@ -2103,6 +2084,7 @@ window.PRACTICE_DOTS_CONFIG = {
 
   function syncMode() {
     if (reduced.matches) {
+      stopScrollTween();
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       document.documentElement.classList.remove('has-practice-canvas');
     } else {
@@ -2189,157 +2171,10 @@ window.PRACTICE_DOTS_CONFIG = {
     });
   });
 
-  // Also allow scrollbar drag to cancel any pending stage tween/lock cleanly.
-  document.addEventListener('pointerdown', event => {
-    if (event.target.closest?.('.page-scrollbar-thumb')) {
-      stopScrollTween();
-      stepLockUntil = 0;
-      bypassLockUntil = performance.now() + 900;
-    }
-  }, true);
-
-  // Allow anchor navigation (nav links, skip links, etc.) to jump cleanly past the section lock.
-  document.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href^="#"]');
-    if (anchor) {
-      stopScrollTween();
-      stepLockUntil = 0;
-      bypassLockUntil = performance.now() + 1200;
-    }
-  }, true);
-
-  function isSectionPinned(secRect, pinH) {
-    return secRect.top <= 4 && secRect.bottom >= pinH - 4;
+  // Manual input always takes precedence over a button-triggered scroll.
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(type, stopScrollTween, {passive: true, capture: true});
   }
-
-  window.addEventListener('wheel', event => {
-    const cfg = window.PRACTICE_DOTS_CONFIG;
-    if (!cfg.scrollLock || reduced.matches || document.querySelector('dialog[open]')) return;
-    if (performance.now() < bypassLockUntil) return;
-    if (Math.abs(event.deltaY) < 2) return;
-
-    const secRect = section.getBoundingClientRect();
-    const pinH = pin.clientHeight || window.innerHeight || 1;
-    const pinned = isSectionPinned(secRect, pinH);
-    const busy = performance.now() < stepLockUntil || scrollTweenRaf;
-
-    // Never intercept scroll before the section is actually pinned on screen.
-    if (!pinned) {
-      return;
-    }
-
-    if (event.deltaY < 0 && activeStage === 0) {
-      stopScrollTween();
-      return;
-    }
-    if (event.deltaY > 0 && activeStage === STAGE_COUNT - 1) {
-      stopScrollTween();
-      return;
-    }
-
-    if (busy) {
-      event.preventDefault();
-      return;
-    }
-
-    if (event.deltaY > 0 && activeStage < STAGE_COUNT - 1) {
-      event.preventDefault();
-      goToStage(activeStage + 1);
-    } else if (event.deltaY < 0 && activeStage > 0) {
-      event.preventDefault();
-      goToStage(activeStage - 1);
-    }
-  }, {passive: false});
-
-  let touchStartY = 0, touchStartTime = 0, touchHandled = false;
-  window.addEventListener('touchstart', event => {
-    if (event.touches.length !== 1) return;
-    touchStartY = event.touches[0].clientY;
-    touchStartTime = performance.now();
-    touchHandled = false;
-  }, {passive: true});
-
-  window.addEventListener('touchmove', event => {
-    const cfg = window.PRACTICE_DOTS_CONFIG;
-    if (!cfg.scrollLock || reduced.matches || isDragging || document.querySelector('dialog[open]')) return;
-    if (performance.now() < bypassLockUntil || event.touches.length !== 1) return;
-
-    const secRect = section.getBoundingClientRect();
-    const pinH = pin.clientHeight || window.innerHeight || 1;
-    if (!isSectionPinned(secRect, pinH)) return;
-
-    const dy = touchStartY - event.touches[0].clientY;
-    if (dy < 0 && activeStage === 0) {
-      stopScrollTween();
-      return;
-    }
-    if (dy > 0 && activeStage === STAGE_COUNT - 1) {
-      stopScrollTween();
-      return;
-    }
-
-    const busy = performance.now() < stepLockUntil || scrollTweenRaf;
-    if (busy) {
-      event.preventDefault();
-      return;
-    }
-    if (touchHandled || Math.abs(dy) < 24) {
-      if ((dy > 0 && activeStage < STAGE_COUNT - 1) || (dy < 0 && activeStage > 0)) {
-        event.preventDefault();
-      }
-      return;
-    }
-
-    const elapsedTouch = Math.max(16, performance.now() - touchStartTime);
-    const isFastSwipe = (Math.abs(dy) / elapsedTouch) > 0.55 || Math.abs(dy) > 95;
-
-    if (dy > 0 && activeStage < STAGE_COUNT - 1) {
-      event.preventDefault();
-      touchHandled = true;
-      goToStage(activeStage + 1, true, isFastSwipe);
-    } else if (dy < 0 && activeStage > 0) {
-      event.preventDefault();
-      touchHandled = true;
-      goToStage(activeStage - 1, true, isFastSwipe);
-    }
-  }, {passive: false});
-
-  window.addEventListener('keydown', event => {
-    const cfg = window.PRACTICE_DOTS_CONFIG;
-    if (!cfg.scrollLock || reduced.matches || document.querySelector('dialog[open]')) return;
-    if (event.target.closest('input, textarea, select')) return;
-
-    let dir = 0;
-    if (event.key === 'ArrowDown' || event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) dir = 1;
-    else if (event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) dir = -1;
-    if (!dir) return;
-
-    const secRect = section.getBoundingClientRect();
-    const pinH = pin.clientHeight || window.innerHeight || 1;
-    if (!isSectionPinned(secRect, pinH)) return;
-
-    if (dir < 0 && activeStage === 0) {
-      stopScrollTween();
-      return;
-    }
-    if (dir > 0 && activeStage === STAGE_COUNT - 1) {
-      stopScrollTween();
-      return;
-    }
-
-    const busy = performance.now() < stepLockUntil || scrollTweenRaf;
-    if (busy) {
-      event.preventDefault();
-      return;
-    }
-    if (dir > 0 && activeStage < STAGE_COUNT - 1) {
-      event.preventDefault();
-      goToStage(activeStage + 1);
-    } else if (dir < 0 && activeStage > 0) {
-      event.preventDefault();
-      goToStage(activeStage - 1);
-    }
-  });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

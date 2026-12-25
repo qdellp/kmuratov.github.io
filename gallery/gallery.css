@@ -296,7 +296,22 @@ main > .intro + #personal-gallery { margin-top: clamp(82px,12vw,144px); }
 .scene-holder > .scene-box { position:absolute; inset:0; width:auto; height:auto; }
 .gallery-page .scene-box > spline-viewer { display:block; position:absolute; inset:0; width:100%; height:100%; min-width:0; min-height:0; margin:0; pointer-events:auto; touch-action:none; cursor:grab; }
 .gallery-page .scene-box > spline-viewer:active { cursor:grabbing; }
-.scene-fallback { pointer-events:none; }
+.scene-fallback { pointer-events:none; z-index:1; }
+.scene-retry {
+  pointer-events:auto;
+  cursor:pointer;
+  border:0;
+  border-radius:999px;
+  padding:0 18px;
+  min-height:44px;
+  background:#fff;
+  color:#191919;
+  font:inherit;
+  font-size:14px;
+}
+.scene-retry:hover { background:#f7f7f8; }
+.scene-retry:focus-visible { outline:2px solid #0041d7; outline-offset:3px; }
+.gallery-tile--scene:has(.scene-retry) .scene-interaction-label { display:none; }
 .scene-interaction-label { max-width:calc(100% - 72px); }
 .gallery-overlay-control { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid rgba(255,255,255,.18); border-radius:50%; background:rgba(20,20,20,.62); color:#fff; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); transition:background .22s ease,opacity .22s ease; }
 .gallery-overlay-control svg { display:block; width:22px; height:22px; }
