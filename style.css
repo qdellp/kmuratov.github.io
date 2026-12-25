@@ -1076,7 +1076,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
   .nav-thumb{width:32px;height:32px}
 }
 :root:not(.motion){scroll-behavior:auto}
-.motion #top{height:150svh;height:calc(100dvh + 50svh)}
+.motion #top{height:250svh;height:calc(100dvh + 150svh)}
 .stage{height:100vh;height:100dvh}
 .scene h1,.thesis,.hero-kicker,.scroll-hint{z-index:1;text-shadow:none}
 .hero-kicker{position:absolute;top:clamp(88px,13vh,132px);left:50%;transform:translateX(-50%);width:min(88vw,640px);text-align:center;font-size:clamp(13px,1.15vw,15px);font-weight:500;line-height:1.35;letter-spacing:-.015em;color:rgba(255,255,255,.82);pointer-events:none;text-wrap:balance}
@@ -1450,7 +1450,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
    The large viewport keeps the full-screen art covered even with bars hidden. */
 @media (max-width:767px), (hover:none) and (pointer:coarse) {
   .stage { height:100vh; height:100lvh; }
-  .motion #top { height:150vh; height:calc(100lvh + 50svh); }
+  .motion #top { height:250vh; height:calc(100lvh + 150svh); }
   #about, .experience, #contacts { min-height:100vh; min-height:100lvh; }
 }
 @media (min-width:768px) and (hover:none) and (pointer:coarse) {
