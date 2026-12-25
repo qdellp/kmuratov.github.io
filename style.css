@@ -1836,7 +1836,7 @@ nav.in-work[data-menu-open]:not(.keyboard) .nav-case {
   bottom: auto;
 }
 nav.in-work[data-menu-open]:not(.keyboard) .nav-menu-shell {
-  padding-top: 54px;
+  padding-top: 0;
 }
 .nav-menu-toggle:hover { background-color: rgba(255, 255, 255, .28); }
 nav.on-paper + .nav-menu-toggle:hover { background-color: rgba(255, 255, 255, .95); }
@@ -2034,7 +2034,7 @@ nav.on-paper .nav-menu a:focus-visible {
     height: 50px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) .nav-menu-shell {
-    padding-top: 50px;
+    padding-top: 0;
   }
   .nav-menu { padding: 8px 10px 10px; }
   .nav-menu a { padding: 10px 9px; font-size: 13px; }
