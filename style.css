@@ -1066,11 +1066,11 @@ nav.in-work:not(.keyboard){height:54px}
 nav[data-logo-project="orbt"]{--logo-background:linear-gradient(110deg,#081a39f2,#155790f2)}
 nav[data-logo-project="orbt"] .nav-action{color:white}
 @media(max-width:530px) {
-  nav {top:12px;min-height:58px;height:auto;width:calc(100% - 24px)}
+  nav {top:12px;min-height:58px;height:auto;width:calc(100% - 24px);border-radius:29px}
   .nav-links{height:58px;padding:0 16px}
   .nav-links .brand{font-size:clamp(19px,5.4vw,22px)}
   .nav-links a,.nav-action{font-size:14px}
-  nav.in-work:not(.keyboard){width:calc(100% - 20px);max-width:356px;height:62px}
+  nav.in-work:not(.keyboard){width:calc(100% - 20px);max-width:356px;height:62px;border-radius:31px}
   .nav-case{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:5px 13px 5px 9px}
   .nav-title {font-size:13px}
   .nav-thumb{width:32px;height:32px}
@@ -2029,6 +2029,7 @@ nav.on-paper .nav-menu a:focus-visible {
   }
   nav.in-work[data-menu-open]:not(.keyboard) {
     min-height: 62px;
+    border-radius: 26px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) .nav-case {
     height: 62px;
