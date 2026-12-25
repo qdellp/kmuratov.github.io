@@ -1060,7 +1060,7 @@ nav { --nav-size:500px; width:min(var(--nav-size),100% - 32px); animation:none }
 .nav-title,.nav-description {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-title {font-weight:500;font-size:14px}
 .nav-description {font-weight:400;font-size:12px}
-.nav-action{font-size:13px;font-weight:500}
+.nav-action{font-size:14px;font-weight:400}
 nav.in-work:not(.keyboard){height:54px}
 .nav-case{padding:6px 16px 6px 9px}
 nav[data-logo-project="orbt"]{--logo-background:linear-gradient(110deg,#081a39f2,#155790f2)}
