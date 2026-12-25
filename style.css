@@ -158,7 +158,7 @@ nav.in-work[data-logo-project="ozon-bank"] .nav-thumb {
   height: 100%;
   padding: 0 16px;
   border-radius: 999px;
-  background: url("assets/ozon-pattern.svg") center / cover no-repeat;
+  background: url("assets/ozon-pattern.svg") center / 260% auto no-repeat;
   overflow: hidden;
 }
 nav[data-logo-project="ozon-bank"] .nav-thumb img {
