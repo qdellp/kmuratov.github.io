@@ -1078,7 +1078,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 :root:not(.motion){scroll-behavior:auto}
 .motion #top{height:150svh;height:calc(100dvh + 50svh)}
 .stage{height:100vh;height:100dvh}
-.scene h1,.thesis,.hero-kicker,.scroll-hint{z-index:1;text-shadow:0 2px 12px #02071999}
+.scene h1,.thesis,.hero-kicker,.scroll-hint{z-index:1;text-shadow:none}
 .hero-kicker{position:absolute;top:clamp(88px,13vh,132px);left:50%;transform:translateX(-50%);width:min(88vw,640px);text-align:center;font-size:clamp(13px,1.15vw,15px);font-weight:500;line-height:1.35;letter-spacing:-.015em;color:rgba(255,255,255,.82);pointer-events:none;text-wrap:balance}
 .scroll-hint{position:absolute;bottom:clamp(20px,3.8vh,36px);left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;font-size:13px;font-weight:500;line-height:1;letter-spacing:-.015em;color:rgba(255,255,255,.76);transition:color 200ms ease,opacity 200ms ease}
 .scroll-hint:hover,.scroll-hint:focus-visible{color:#fff}
