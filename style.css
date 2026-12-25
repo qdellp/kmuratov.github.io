@@ -132,7 +132,7 @@ nav.in-work:not([data-logo-project]) .nav-case {
   from { opacity: 0; transform: scale(.74); }
 }
 .nav-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.nav-action { font-size: 12px; opacity: 1; }
+.nav-action { font-size: 12px; opacity: 1; transition: color 300ms ease; }
 nav.in-work:not(.keyboard) {
   width: min(var(--case-size), 100% - 32px);
   height: 46px;
@@ -1527,14 +1527,9 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
   from{opacity:0;filter:blur(8px);transform:translateX(-10px);clip-path:inset(0 100% -4px 0)}
   to{opacity:1;filter:blur(0);transform:none;clip-path:inset(0 0 -4px 0)}
 }
-@keyframes nav-case-fade{
-  from{opacity:0}
-  to{opacity:1}
-}
 @media(prefers-reduced-motion:no-preference){
   .nav-case.is-changing .nav-title{animation:nav-case-reveal 520ms var(--ease) both}
   .nav-case.is-changing .nav-description{animation:nav-case-reveal 560ms var(--ease) 55ms both}
-  .nav-case.is-changing .nav-action{animation:nav-case-fade 420ms var(--ease) both}
 }
 
 /* Practice (#about) scrollytelling: 3D rotatable dot-morphing Canvas + 800ms switching copy. */
