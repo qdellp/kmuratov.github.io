@@ -1162,8 +1162,12 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 @media(max-width:767px){
   .stack-bar{grid-column:1;padding-bottom:12px}
   .stack-track{gap:26px;padding-right:26px}
-  .stack-item{font-size:14px;gap:8px}
-  .stack-icon{width:20px;height:20px}
+  .stack-item{font-size:14px;gap:8px;color:var(--graphite)}
+  .stack-icon{width:20px;height:20px;filter:none;opacity:1}
+}
+@media(hover:none){
+  .stack-item{color:var(--graphite)}
+  .stack-icon{filter:none;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
   .stack-marquee{-webkit-mask-image:none;mask-image:none}
