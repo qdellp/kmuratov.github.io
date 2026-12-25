@@ -790,47 +790,144 @@
   const work = document.querySelector('#work');
   if (!work) return;
   const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  let active = null, mousePosition = null, frame = 0;
-  function reset() {
+  let active = null, mousePosition = null, raf = 0, lastTime = 0, hitDirty = false;
+  let curX = 0, curY = 0, curZ = 1;
+  let tgtX = 0, tgtY = 0, tgtZ = 1;
+  let rect = null, maxX = 6, maxY = 5;
+
+  function applyTransform() {
+    if (!active) return;
+    active.style.setProperty('--hover-x', curX.toFixed(3) + 'px');
+    active.style.setProperty('--hover-y', curY.toFixed(3) + 'px');
+    active.style.setProperty('--hover-zoom', curZ.toFixed(4));
+  }
+
+  function clearActive(immediate) {
     if (!active) return;
     active.classList.remove('cover-hover');
-    active.style.removeProperty('--hover-x');
-    active.style.removeProperty('--hover-y');
-    active = null;
+    if (immediate) {
+      active.style.removeProperty('--hover-x');
+      active.style.removeProperty('--hover-y');
+      active.style.removeProperty('--hover-zoom');
+      active = null;
+      curX = curY = tgtX = tgtY = 0;
+      curZ = tgtZ = 1;
+      return;
+    }
+    tgtX = 0;
+    tgtY = 0;
+    tgtZ = 1;
+    startLoop();
   }
-  function update() {
-    if (!motion.matches || !mousePosition) return reset();
-    const event = mousePosition;
-    const target = document.elementFromPoint(event.clientX,event.clientY);
+
+  function refreshHit() {
+    hitDirty = false;
+    if (!motion.matches || !mousePosition || document.querySelector('dialog[open]')) {
+      clearActive(false);
+      return;
+    }
+    const target = document.elementFromPoint(mousePosition.clientX, mousePosition.clientY);
     const cover = target?.closest('#work .card .frame, #work .card .tile-cover');
-    if (!cover || document.querySelector('dialog[open]')) return reset();
-    if (active !== cover) { reset(); active = cover; active.classList.add('cover-hover'); }
-    const rect = cover.getBoundingClientRect();
-    const x = Math.max(-1,Math.min(1,2*(event.clientX-rect.left)/rect.width-1));
-    const y = Math.max(-1,Math.min(1,2*(event.clientY-rect.top)/rect.height-1));
-    const image = cover.querySelector('img');
-    if (!image) return;
-    active.style.setProperty('--hover-x', (x*Math.min(6,image.offsetWidth*.009)).toFixed(2)+'px');
-    active.style.setProperty('--hover-y', (y*Math.min(5,image.offsetHeight*.009)).toFixed(2)+'px');
+    if (!cover) {
+      clearActive(false);
+      return;
+    }
+    if (active !== cover) {
+      if (active) {
+        active.classList.remove('cover-hover');
+        active.style.removeProperty('--hover-x');
+        active.style.removeProperty('--hover-y');
+        active.style.removeProperty('--hover-zoom');
+        curX = curY = 0;
+        curZ = 1;
+      }
+      active = cover;
+      active.classList.add('cover-hover');
+      const image = cover.querySelector('img');
+      maxX = image ? Math.min(6, image.offsetWidth * 0.009) : 6;
+      maxY = image ? Math.min(5, image.offsetHeight * 0.009) : 5;
+    }
+    rect = active.getBoundingClientRect();
+    const nx = rect.width ? Math.max(-1, Math.min(1, 2 * (mousePosition.clientX - rect.left) / rect.width - 1)) : 0;
+    const ny = rect.height ? Math.max(-1, Math.min(1, 2 * (mousePosition.clientY - rect.top) / rect.height - 1)) : 0;
+    tgtX = nx * maxX;
+    tgtY = ny * maxY;
+    tgtZ = 1.0225;
   }
+
+  function tick(now) {
+    raf = 0;
+    if (hitDirty) refreshHit();
+    if (!active) return;
+
+    const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+    lastTime = now;
+    const speed = active.classList.contains('cover-hover') ? 10 : 7;
+    const k = 1 - Math.exp(-dt * speed);
+
+    curX += (tgtX - curX) * k;
+    curY += (tgtY - curY) * k;
+    curZ += (tgtZ - curZ) * k;
+
+    const dx = Math.abs(tgtX - curX);
+    const dy = Math.abs(tgtY - curY);
+    const dz = Math.abs(tgtZ - curZ);
+
+    if (dx < 0.02 && dy < 0.02 && dz < 0.0002) {
+      curX = tgtX;
+      curY = tgtY;
+      curZ = tgtZ;
+      applyTransform();
+      if (!active.classList.contains('cover-hover')) {
+        active.style.removeProperty('--hover-x');
+        active.style.removeProperty('--hover-y');
+        active.style.removeProperty('--hover-zoom');
+        active = null;
+      }
+      lastTime = 0;
+      return;
+    }
+
+    applyTransform();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function scheduleHit() {
+    hitDirty = true;
+    startLoop();
+  }
+
   window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') { mousePosition = null; return reset(); }
-    mousePosition = {clientX:event.clientX,clientY:event.clientY};
-    update();
+    if (event.pointerType !== 'mouse') { mousePosition = null; clearActive(true); return; }
+    mousePosition = {clientX: event.clientX, clientY: event.clientY};
+    if (!motion.matches) { clearActive(true); return; }
+    if (active && rect && !hitDirty) {
+      const over = mousePosition.clientX >= rect.left && mousePosition.clientX <= rect.right &&
+        mousePosition.clientY >= rect.top && mousePosition.clientY <= rect.bottom;
+      if (over && active.classList.contains('cover-hover')) {
+        const nx = Math.max(-1, Math.min(1, 2 * (mousePosition.clientX - rect.left) / rect.width - 1));
+        const ny = Math.max(-1, Math.min(1, 2 * (mousePosition.clientY - rect.top) / rect.height - 1));
+        tgtX = nx * maxX;
+        tgtY = ny * maxY;
+        tgtZ = 1.0225;
+        startLoop();
+        return;
+      }
+    }
+    scheduleHit();
   }, {passive:true});
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
-  }
-  window.addEventListener('scroll', schedule, {passive:true,capture:true});
-  window.addEventListener('resize', schedule, {passive:true});
-  document.documentElement.addEventListener('pointerleave', () => { mousePosition = null; reset(); });
-  work.addEventListener('pointerout', event => {
-    if (active && !active.contains(event.relatedTarget)) reset();
-  });
-  work.addEventListener('pointerleave', reset);
-  work.addEventListener('pointercancel', reset);
-  window.addEventListener('blur', () => { mousePosition = null; reset(); });
-  motion.addEventListener('change', reset);
+
+  window.addEventListener('scroll', scheduleHit, {passive:true,capture:true});
+  window.addEventListener('resize', () => { rect = null; scheduleHit(); }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', () => { mousePosition = null; clearActive(false); });
+  work.addEventListener('pointerleave', () => { mousePosition = null; clearActive(false); });
+  work.addEventListener('pointercancel', () => { mousePosition = null; clearActive(false); });
+  window.addEventListener('blur', () => { mousePosition = null; clearActive(true); });
+  motion.addEventListener('change', () => { if (!motion.matches) clearActive(true); });
 })();
 
 /* Software stack marquee: smooth WAAPI deceleration and acceleration on hover/focus. */

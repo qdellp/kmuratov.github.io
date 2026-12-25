@@ -1233,11 +1233,10 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   #work .card .frame img, #work .card .tile-cover img {
     transform: translate3d(var(--hover-x,0px),var(--hover-y,0px),0) scale(var(--hover-zoom,1));
-    transition: transform 650ms cubic-bezier(.22,1,.36,1);
+    transition: none;
   }
   #work .card .cover-hover img {
-    --hover-zoom:1.0225;
-    transition: transform 420ms cubic-bezier(.2,.75,.25,1);
+    will-change: transform;
   }
 }
 
