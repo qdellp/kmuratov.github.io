@@ -147,10 +147,13 @@ nav[data-logo-project="ozon-bank"] {
   --logo-background: rgba(255,255,255,.66);
   --logo-foreground: var(--ink);
 }
-nav[data-logo-project="ozon-bank"] .nav-case {
+nav.in-work[data-logo-project="ozon-bank"] .nav-case {
+  height: 100%;
+  box-sizing: border-box;
   grid-template-columns: 92px minmax(0, 1fr) auto;
   gap: 14px;
-  padding: 0 18px 0 0;
+  padding: 2px 18px 2px 2px;
+  align-items: center;
   overflow: hidden;
 }
 nav.in-work[data-logo-project="ozon-bank"] .nav-thumb {
@@ -167,6 +170,20 @@ nav[data-logo-project="ozon-bank"] .nav-thumb img {
   max-height: 18px;
   object-fit: contain;
   filter: none;
+}
+@media (max-width: 530px) {
+  nav.in-work[data-logo-project="ozon-bank"] .nav-case {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 2px 12px 2px 2px;
+  }
+  nav.in-work[data-logo-project="ozon-bank"] .nav-thumb {
+    width: 78px;
+    padding: 0 12px;
+  }
+  nav[data-logo-project="ozon-bank"] .nav-thumb img {
+    max-height: 15px;
+  }
 }
 nav[data-logo-project="ozon-bank"] .nav-title,
 nav[data-logo-project="ozon-bank"] .nav-description,
