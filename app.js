@@ -131,6 +131,20 @@
 
   let featured = null;
   let closeNavMenu = () => {};
+  // Preload and decode all case logos (+ Ozon badge pattern) so the header never flashes empty.
+  const logoCache = new Map();
+  function preloadAsset(src) {
+    if (!src || logoCache.has(src)) return;
+    const img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    img.src = src;
+    img.decode?.().catch(() => {});
+    logoCache.set(src, img);
+  }
+  cards.forEach(c => { if (c.dataset.logoSrc) preloadAsset(c.dataset.logoSrc); });
+  preloadAsset('assets/ozon-pattern.svg');
+
   function feature(card) {
     if (featured === card) return;
     if (card) closeNavMenu();
@@ -154,9 +168,14 @@
     thumb.replaceChildren();
     if (logo) {
       nav.dataset.logoProject = card.dataset.id;
-      const mini = new Image();
-      mini.alt = '';
-      mini.src = logo;
+      let mini = logoCache.get(logo);
+      if (mini) {
+        mini = mini.cloneNode(false);
+      } else {
+        mini = new Image();
+        mini.alt = '';
+        mini.src = logo;
+      }
       thumb.append(mini);
     } else {
       delete nav.dataset.logoProject;
