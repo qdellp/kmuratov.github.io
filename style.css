@@ -1804,6 +1804,9 @@ nav[data-menu-open] .nav-menu-shell {
   background: rgba(255, 255, 255, .08);
   transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, color 200ms ease, background-color 200ms ease;
 }
+nav.on-paper .nav-menu a.nav-menu-gallery {
+  background: rgba(0, 0, 0, .08);
+}
 .nav-menu a.nav-menu-gallery:hover,
 nav.on-paper .nav-menu a.nav-menu-gallery:hover {
   background: #215dee;
