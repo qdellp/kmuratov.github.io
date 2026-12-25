@@ -1771,7 +1771,7 @@ html.has-practice-canvas #about + .experience {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: clamp(16px, 2.6svh, 28px);
+    gap: clamp(12px, 2svh, 22px);
   }
   html.has-practice-canvas .practice-visual {
     flex: 1 1 auto;
@@ -1781,7 +1781,7 @@ html.has-practice-canvas #about + .experience {
     justify-content: center;
   }
   .practice-canvas-shell {
-    width: min(88vw, 46svh, 420px);
+    width: min(98vw, 55svh, 500px);
     max-height: 100%;
     aspect-ratio: 1 / 1;
   }
