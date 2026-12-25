@@ -157,7 +157,7 @@ nav.in-work[data-logo-project="ozon-bank"] .nav-case {
   box-sizing: border-box;
   grid-template-columns: 92px minmax(0, 1fr) auto;
   gap: 14px;
-  padding: 2px 18px 2px 2px;
+  padding: 2px 16px 2px 2px;
   align-items: center;
   overflow: hidden;
 }
@@ -180,7 +180,7 @@ nav[data-logo-project="ozon-bank"] .nav-thumb img {
   nav.in-work[data-logo-project="ozon-bank"] .nav-case {
     grid-template-columns: 78px minmax(0, 1fr) auto;
     gap: 10px;
-    padding: 2px 12px 2px 2px;
+    padding: 2px 13px 2px 2px;
   }
   nav.in-work[data-logo-project="ozon-bank"] .nav-thumb {
     width: 78px;
