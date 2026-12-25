@@ -1758,6 +1758,9 @@ html.has-practice-canvas #about + .experience {
     align-items: center;
     gap: 12px;
     flex: none;
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
   }
   .practice-dot-btn {
     min-width: 34px;
@@ -1770,6 +1773,7 @@ html.has-practice-canvas #about + .experience {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     justify-content: space-between;
     gap: clamp(12px, 2svh, 22px);
   }
@@ -1787,6 +1791,12 @@ html.has-practice-canvas #about + .experience {
   }
   html.has-practice-canvas #about .steps {
     flex: none;
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+  }
+  html.has-practice-canvas #about .steps p {
+    max-width: none;
   }
   html.has-practice-canvas #about .steps article {
     gap: 10px;
