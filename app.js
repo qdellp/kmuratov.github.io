@@ -2207,3 +2207,97 @@ window.PRACTICE_DOTS_CONFIG = {
 
   syncMode();
 })();
+
+/* Transparent floating overlay scrollbar for desktop. */
+(() => {
+  if (!matchMedia('(pointer: fine)').matches) return;
+  const rail = document.createElement('div');
+  rail.className = 'page-scrollbar';
+  rail.setAttribute('aria-hidden', 'true');
+  const thumb = document.createElement('div');
+  thumb.className = 'page-scrollbar-thumb';
+  rail.appendChild(thumb);
+  document.body.appendChild(rail);
+
+  let raf = 0, hideTimer = 0, dragging = false;
+  let dragStartY = 0, dragStartScroll = 0;
+
+  function metrics() {
+    const viewH = window.innerHeight;
+    const scrollH = document.documentElement.scrollHeight;
+    const maxScroll = Math.max(0, scrollH - viewH);
+    const trackH = rail.clientHeight || (viewH - 8);
+    const thumbH = maxScroll > 0 ? Math.max(36, (viewH / scrollH) * trackH) : 0;
+    const maxY = Math.max(0, trackH - thumbH);
+    return { maxScroll, thumbH, maxY };
+  }
+
+  function update() {
+    raf = 0;
+    const { maxScroll, thumbH, maxY } = metrics();
+    if (maxScroll <= 1) {
+      rail.classList.remove('is-visible');
+      thumb.style.height = '0px';
+      return;
+    }
+    const y = (window.scrollY / maxScroll) * maxY;
+    thumb.style.height = thumbH.toFixed(1) + 'px';
+    thumb.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+  }
+
+  function show() {
+    if (document.documentElement.classList.contains('locked')) return;
+    rail.classList.add('is-visible');
+    clearTimeout(hideTimer);
+    if (!dragging && !hovering) {
+      hideTimer = setTimeout(() => rail.classList.remove('is-visible'), 900);
+    }
+  }
+
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(update);
+  }
+
+  let hovering = false;
+  rail.addEventListener('pointerenter', () => { hovering = true; clearTimeout(hideTimer); show(); });
+  rail.addEventListener('pointerleave', () => { hovering = false; show(); });
+
+  window.addEventListener('scroll', () => { schedule(); show(); }, { passive: true });
+  window.addEventListener('resize', () => { schedule(); }, { passive: true });
+
+  thumb.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    dragging = true;
+    dragStartY = e.clientY;
+    dragStartScroll = window.scrollY;
+    rail.classList.add('is-dragging');
+    clearTimeout(hideTimer);
+    thumb.setPointerCapture?.(e.pointerId);
+  });
+
+  window.addEventListener('pointermove', e => {
+    if (dragging) {
+      const { maxScroll, maxY } = metrics();
+      if (maxY > 0) {
+        const delta = e.clientY - dragStartY;
+        window.scrollTo({ top: dragStartScroll + (delta / maxY) * maxScroll, behavior: 'instant' });
+      }
+      return;
+    }
+    if (window.innerWidth - e.clientX <= 22) {
+      show();
+    }
+  }, { passive: true });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    rail.classList.remove('is-dragging');
+    show();
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  update();
+})();
