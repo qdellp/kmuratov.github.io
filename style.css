@@ -1737,27 +1737,28 @@ nav[data-menu-open] .nav-menu-shell {
 }
 .nav-gallery-icon {
   flex: none;
-  overflow: visible;
+  color: #215dee;
+  overflow: hidden;
 }
-.nav-gallery-icon .spark-main {
-  transform-box: view-box;
-  transform-origin: 12px 12px;
-}
-.nav-gallery-icon .spark-sub {
+.nav-gallery-icon .gal-sun {
   transform-box: fill-box;
   transform-origin: center;
 }
-@keyframes nav-spark-main {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.14) rotate(12deg); }
+.nav-gallery-icon .gal-mount {
+  transform-box: fill-box;
+  transform-origin: center bottom;
 }
-@keyframes nav-spark-sub {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(0.55); opacity: 0.45; }
+@keyframes nav-gal-sun {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(1px, -1px) scale(1.18); }
+}
+@keyframes nav-gal-mount {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .nav-gallery-icon .spark-main { animation: nav-spark-main 2.4s ease-in-out infinite; }
-  .nav-gallery-icon .spark-sub { animation: nav-spark-sub 2.4s ease-in-out infinite; }
+  .nav-gallery-icon .gal-sun { animation: nav-gal-sun 2.6s ease-in-out infinite; }
+  .nav-gallery-icon .gal-mount { animation: nav-gal-mount 2.6s ease-in-out infinite; }
 }
 nav[data-menu-open] .nav-menu a {
   opacity: 1;
