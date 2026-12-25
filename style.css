@@ -158,7 +158,7 @@ nav.in-work[data-logo-project="ozon-bank"] .nav-thumb {
   height: 100%;
   padding: 0 16px;
   border-radius: 999px;
-  background: url("assets/ozon-pattern.svg") center / 260% auto no-repeat;
+  background: url("assets/ozon-pattern.svg") center / 338% auto no-repeat;
   overflow: hidden;
 }
 nav[data-logo-project="ozon-bank"] .nav-thumb img {
@@ -166,7 +166,7 @@ nav[data-logo-project="ozon-bank"] .nav-thumb img {
   height: auto;
   max-height: 18px;
   object-fit: contain;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .28));
+  filter: none;
 }
 nav[data-logo-project="ozon-bank"] .nav-title,
 nav[data-logo-project="ozon-bank"] .nav-description,
