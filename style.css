@@ -180,6 +180,12 @@ nav[data-logo-project="moya-bron"] {
   --logo-background: linear-gradient(82deg, rgba(169,80,225,.86), rgba(14,83,254,.86));
   --logo-foreground: var(--paper);
 }
+nav[data-logo-project="moya-bron"] .nav-thumb img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  transform: scale(1.28);
+}
 nav[data-logo-project="orbt"] {
   --logo-background: linear-gradient(130deg, rgba(1,5,28,.86), rgba(12,64,136,.86) 35%, rgba(161,192,213,.86) 80%, rgba(210,225,236,.86));
   --logo-foreground: var(--paper);
