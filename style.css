@@ -2024,8 +2024,8 @@ nav.on-paper .nav-menu a:focus-visible {
     transform: none;
   }
   nav.in-work:not(.keyboard) + .nav-menu-toggle .nav-menu-chevron {
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) {
     min-height: 62px;
