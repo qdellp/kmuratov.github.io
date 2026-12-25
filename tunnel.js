@@ -206,7 +206,7 @@
       gl.uniform1f(locations[3],amount);
       if (canvas === light) gl.uniform1f(locations[4], converge);
       if (transparent) {
-        const radiusCss = parseFloat(getComputedStyle(canvas.parentElement).borderTopLeftRadius) || 26;
+        const radiusCss = canvas.parentElement.hasAttribute('data-menu-open') ? 24 : Math.min(26, h * 0.5);
         gl.uniform1f(locations[5], radiusCss * ratio);
       }
       gl.drawArrays(gl.TRIANGLES,0,3);
