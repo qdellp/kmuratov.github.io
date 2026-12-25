@@ -1293,7 +1293,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
  html:not(.locked) nav.in-work:not(.keyboard) + .contact-link{left:auto;right:10px;transform:none;padding:0 10px;font-size:12px;bottom:10px}
 }
 /* Case details */
-.sheet .scan{padding-block:24px;gap:14px}
+.sheet .scan{padding:24px 0 96px;gap:14px}
 .scan dd{margin-top:5px;font-size:16px}
 .sheet .project-actions{flex-wrap:wrap;margin-bottom:26px}
 .case-links{flex-wrap:wrap}
@@ -1323,7 +1323,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
  .sheet{padding-top:18px}
  .sheet #case-title{font-size:clamp(24px,6.8vw,33px);margin-top:10px}
  .sheet .summary{font-size:16px;line-height:1.35;margin-top:12px}
- .sheet .scan{gap:10px;padding-block:18px}
+ .sheet .scan{gap:10px;padding:18px 0 72px}
  .sheet .scan dd{font-size:15px;margin-top:2px}
  .sheet .scan dt{font-size:13px}
  .sheet .project-actions{margin-bottom:18px}
