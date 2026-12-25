@@ -215,7 +215,7 @@
     else if (featured) show(featured);
   });
 
-  let visualProgress, lastScrollTime = 0;
+  let visualProgress, lastScrollTime = 0, pastHero = false, inFooter = false, isOnPaper = null;
   function updateScroll(time) {
     scrollFrame = null;
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -264,8 +264,16 @@
       else scheduleScroll();
       animateIntro(visualProgress, w, h);
     }
-    const onPaper = (bounds.bottom <= 46 || visualProgress > .88) && footTop > 46;
-    nav.classList.toggle('on-paper', onPaper);
+    // Hysteresis prevents nav from flickering at hero/light and light/footer edges.
+    if (!pastHero && (bounds.bottom <= 40 || visualProgress >= 0.90)) pastHero = true;
+    else if (pastHero && bounds.bottom >= 68 && visualProgress <= 0.84) pastHero = false;
+    if (!inFooter && footTop <= 40) inFooter = true;
+    else if (inFooter && footTop >= 68) inFooter = false;
+    const onPaper = pastHero && !inFooter;
+    if (onPaper !== isOnPaper) {
+      isOnPaper = onPaper;
+      nav.classList.toggle('on-paper', onPaper);
+    }
     lastScrollTime = time;
     for (const [image, y] of frames) image.style.setProperty('--pan', y + 'px');
   }
