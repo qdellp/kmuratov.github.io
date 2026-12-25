@@ -1812,18 +1812,16 @@ nav.in-work:not(.keyboard) .nav-menu-toggle {
   height: 54px;
   transform: translate3d(calc(-100% - 8px), 0, 0);
   border-color: transparent;
-  background-color: rgba(237, 237, 237, .7);
-  color: var(--graphite);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .05), 0 8px 32px rgba(0, 0, 0, .08);
+  background-color: rgba(255, 255, 255, .9);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 8px 28px rgba(0, 0, 0, .1);
 }
 nav.in-work:not(.keyboard) .nav-menu-chevron {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
 }
 nav.in-work:not(.keyboard) .nav-menu-toggle:hover {
-  background-color: rgba(237, 237, 237, .88);
+  background-color: #fff;
 }
 nav.in-work[data-menu-open]:not(.keyboard) {
   height: auto;
@@ -2021,8 +2019,8 @@ nav.on-paper .nav-menu a:focus-visible {
     transform: translate3d(calc(-100% - 8px), 0, 0);
   }
   nav.in-work:not(.keyboard) .nav-menu-chevron {
-    width: 17px;
-    height: 17px;
+    width: 20px;
+    height: 20px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) {
     min-height: 50px;
