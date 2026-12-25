@@ -1066,11 +1066,11 @@ nav.in-work:not(.keyboard){height:54px}
 nav[data-logo-project="orbt"]{--logo-background:linear-gradient(110deg,#081a39f2,#155790f2)}
 nav[data-logo-project="orbt"] .nav-action{color:white}
 @media(max-width:530px) {
-  nav {top:12px;min-height:46px;height:auto;width:calc(100% - 24px)}
-  .nav-links{height:46px;padding:0 16px}
+  nav {top:12px;min-height:58px;height:auto;width:calc(100% - 24px)}
+  .nav-links{height:58px;padding:0 16px}
   .nav-links .brand{font-size:clamp(16px,5vw,19px)}
   .nav-links a,.nav-action{font-size:12px}
-  nav.in-work:not(.keyboard){width:calc(100% - 20px);max-width:356px;height:50px}
+  nav.in-work:not(.keyboard){width:calc(100% - 20px);max-width:356px;height:62px}
   .nav-case{grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:5px 13px 5px 9px}
   .nav-title {font-size:13px}
   .nav-thumb{width:32px;height:32px}
@@ -2010,17 +2010,17 @@ nav.on-paper .nav-menu a:focus-visible {
   background-color: #fff;
 }
 @media (max-width: 530px) {
-  .nav-menu-toggle { left: 20px; top: 20px; width: 30px; height: 30px; }
+  .nav-menu-toggle { left: 20px; top: 26px; width: 30px; height: 30px; }
   .nav-menu-chevron { width: 14px; height: 14px; }
   nav.in-work:not(.keyboard) {
-    width: min(356px, calc(100% - 82px));
-    transform: translate3d(calc(-50% + 29px), 0, 0);
+    width: min(356px, calc(100% - 94px));
+    transform: translate3d(calc(-50% + 35px), 0, 0);
   }
   nav.in-work:not(.keyboard) + .nav-menu-toggle {
     top: 12px;
-    left: calc(50% + 29px - min(178px, 50vw - 41px) - 58px);
-    width: 50px;
-    height: 50px;
+    left: calc(50% + 35px - min(178px, 50vw - 47px) - 70px);
+    width: 62px;
+    height: 62px;
     transform: none;
   }
   nav.in-work:not(.keyboard) + .nav-menu-toggle .nav-menu-chevron {
@@ -2028,10 +2028,10 @@ nav.on-paper .nav-menu a:focus-visible {
     height: 20px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) {
-    min-height: 50px;
+    min-height: 62px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) .nav-case {
-    height: 50px;
+    height: 62px;
   }
   nav.in-work[data-menu-open]:not(.keyboard) .nav-menu-shell {
     padding-top: 0;
