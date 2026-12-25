@@ -2013,12 +2013,12 @@ nav.on-paper .nav-menu a:focus-visible {
   .nav-menu-toggle { left: 20px; top: 22px; width: 38px; height: 38px; }
   .nav-menu-chevron { width: 18px; height: 18px; }
   nav.in-work:not(.keyboard) {
-    width: min(356px, calc(100% - 94px));
+    width: min(356px, calc(100% - 110px));
     transform: translate3d(calc(-50% + 35px), 0, 0);
   }
   nav.in-work:not(.keyboard) + .nav-menu-toggle {
     top: 12px;
-    left: calc(50% + 35px - min(178px, 50vw - 47px) - 70px);
+    left: calc(50% + 35px - min(178px, 50vw - 55px) - 70px);
     width: 62px;
     height: 62px;
     transform: none;
