@@ -1015,22 +1015,22 @@
  * ============================================================================ */
 window.PRACTICE_DOTS_CONFIG = {
   // 3D sculpture dots (relative to 460px reference canvas)
-  dotSize: 1.65,            // Base radius of 3D sculpture dots (px)
-  dotDensity: 1,            // Density multiplier for 3D point clouds (0.6 .. 1.6)
+  dotSize: 1.16,            // Base radius of 3D sculpture dots (px)
+  dotDensity: 1.5,          // Density multiplier for 3D point clouds (0.6 .. 1.6)
   modelScale: 0.305,        // 3D sculpture radius relative to canvas size
   perspectiveFov: 820,      // 3D camera focal distance in reference px
 
   // 3D dotted squircle cage around the sculpture (rotates in 3D with the icon)
   frameEnabled: true,       // Draw 3D dotted squircle frame
-  frameDotSize: 1.1,        // Radius of 3D squircle border dots (px)
-  frameDotSpacing: 11,      // Arc spacing between squircle dots (px)
+  frameDotSize: 0.77,       // Radius of 3D squircle border dots (px)
+  frameDotSpacing: 7.3,     // Arc spacing between squircle dots (px)
   frameScale: 0.37,         // Squircle half-size relative to canvas
   frameDepth: 0.14,         // Half-depth of double 3D squircle cage (in model units)
   frameCornerPower: 4.2,    // Superellipse exponent
 
   // 2D background dot matrix (fades out toward edges via radial mask)
-  bgDotSize: 0.8,           // Radius of background matrix dots (px)
-  bgDotSpacing: 18,         // Spacing of background dot pattern (px)
+  bgDotSize: 0.56,          // Radius of background matrix dots (px)
+  bgDotSpacing: 12,         // Spacing of background dot pattern (px)
   bgFadeInner: 0.14,        // Inner radius ratio where background dots stay full
   bgFadeOuter: 0.95,        // Outer radius ratio where background dots fade to 0
 
