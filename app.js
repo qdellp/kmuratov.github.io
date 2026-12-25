@@ -1649,6 +1649,7 @@ window.PRACTICE_DOTS_CONFIG = {
     const tweenDur = 520;
 
     function stepTween(now) {
+      if (now < bypassLockUntil) { scrollTweenRaf = 0; return; }
       const u = clamp((now - startTime) / tweenDur, 0, 1);
       const eased = 1 - Math.pow(1 - u, 3);
       window.scrollTo(0, startY + diff * eased);
@@ -1692,12 +1693,8 @@ window.PRACTICE_DOTS_CONFIG = {
     }
 
     if (desired !== activeStage) {
-      if (cfg.scrollLock && performance.now() >= bypassLockUntil && Math.abs(desired - activeStage) > 1) {
-        desired = activeStage + Math.sign(desired - activeStage);
-        goToStage(desired);
-      } else {
-        triggerStage(desired, false);
-      }
+      // Never hijack native/fast scroll with window.scrollTo; just sync the visual stage.
+      triggerStage(desired, false);
     }
   }
 
@@ -2057,6 +2054,15 @@ window.PRACTICE_DOTS_CONFIG = {
       goToStage(idx);
     });
   });
+
+  // Also allow scrollbar drag to cancel any pending stage tween/lock cleanly.
+  document.addEventListener('pointerdown', event => {
+    if (event.target.closest?.('.page-scrollbar-thumb')) {
+      stopScrollTween();
+      stepLockUntil = 0;
+      bypassLockUntil = performance.now() + 900;
+    }
+  }, true);
 
   // Allow anchor navigation (nav links, skip links, etc.) to jump cleanly past the section lock.
   document.addEventListener('click', event => {
