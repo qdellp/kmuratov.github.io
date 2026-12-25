@@ -1276,35 +1276,44 @@ window.PRACTICE_DOTS_CONFIG = {
     return pts;
   }
 
-  // Stage 02: "Структура и визуальный язык" — 3D Spatial Layered UI Planes
+  // Stage 02: "Структура и визуальный язык" — 3D Modular Architectural Cube & Visual Hierarchy Core
   function buildStage02(density) {
     const pts = [];
-    const step = 0.082 / Math.sqrt(density);
-    // Back layer (z = -0.44): modular grid plane
-    addRoundedPlaneBorder3D(pts, 0, 0, -0.44, 1.32, 0.96, 0.16, step, 0.82, 0.65);
-    for (let gy = -2; gy <= 2; gy++) {
-      for (let gx = -3; gx <= 3; gx++) {
-        pushPt(pts, gx * 0.17, gy * 0.16, -0.44, 0.72, 0.65);
-      }
+    const S = 0.62;
+    const cubeVerts = [
+      [-S, -S, -S], [S, -S, -S], [S, S, -S], [-S, S, -S],
+      [-S, -S,  S], [S, -S,  S], [S, S,  S], [-S, S,  S]
+    ];
+    const cubeEdges = [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7]
+    ];
+    // Crisp double-row 3D structural cube frame
+    for (const [ia, ib] of cubeEdges) {
+      addLine3D(pts, cubeVerts[ia], cubeVerts[ib], 16 * density, 1.04, 0.16);
+      const aIn = cubeVerts[ia].map(v => v * 0.9);
+      const bIn = cubeVerts[ib].map(v => v * 0.9);
+      addLine3D(pts, aIn, bIn, 11 * density, 0.78, 0.48, true);
     }
-    // Middle layer (z = 0): two-column layout wireframe (content + navigation sidebar)
-    addRoundedPlaneBorder3D(pts, 0, 0, 0, 1.32, 0.96, 0.16, step, 0.92, 0.35);
-    addRoundedPlaneBorder3D(pts, -0.22, 0.04, 0, 0.70, 0.66, 0.09, step * 1.05, 0.9, 0.3);
-    addRoundedPlaneBorder3D(pts, 0.38, 0.04, 0, 0.34, 0.66, 0.09, step * 1.05, 0.9, 0.45);
-    // Front layer (z = +0.44): hero header bar + primary action focal card
-    addRoundedPlaneBorder3D(pts, 0, 0, 0.44, 1.32, 0.96, 0.16, step, 1.04, 0.08);
-    addRoundedPlaneBorder3D(pts, 0, -0.27, 0.44, 1.08, 0.18, 0.07, step, 1.0, 0.15);
-    addRoundedPlaneBorder3D(pts, -0.20, 0.14, 0.44, 0.68, 0.42, 0.09, step, 1.05, 0.05);
-    for (let gy = -1; gy <= 1; gy++) {
-      for (let gx = -2; gx <= 2; gx++) {
-        pushPt(pts, -0.20 + gx * 0.11, 0.14 + gy * 0.09, 0.44, 0.95, 0.12);
-      }
+    // 8 dense corner grid anchor nodes
+    for (const v of cubeVerts) {
+      addFibonacciSphere3D(pts, v, 0.062, 14 * density, 1.08, 0.12);
     }
-    // 4 3D corner depth rails connecting the 3 layers
-    const corners = [[-0.56, -0.38], [0.56, -0.38], [0.56, 0.38], [-0.56, 0.38]];
-    for (const [cx, cy] of corners) {
-      addLine3D(pts, [cx, cy, -0.44], [cx, cy, 0.44], 11 * density, 0.84, 0.5);
-    }
+    // Internal Swiss modular grid axes (X, Y, Z) intersecting at center
+    addLine3D(pts, [-S, 0, 0], [S, 0, 0], 14 * density, 0.76, 0.62, true);
+    addLine3D(pts, [0, -S, 0], [0, S, 0], 14 * density, 0.76, 0.62, true);
+    addLine3D(pts, [0, 0, -S], [0, 0, S], 14 * density, 0.76, 0.62, true);
+
+    // Volumetric 3D focal pillar (primary action) — dense electric-blue tubular bar
+    addTubeSegment3D(pts, [-0.28, -0.26, 0.18], [0.28, -0.26, 0.18], 0.082, 13 * density, 8, 1.12, 0.05);
+    // Volumetric 3D layout block (visual hierarchy core) — dense contrasting sphere + supporting bar
+    addFibonacciSphere3D(pts, [-0.16, 0.16, 0.06], 0.25, 115 * density, 1.06, 0.08);
+    addTubeSegment3D(pts, [0.22, 0.02, -0.14], [0.22, 0.34, -0.14], 0.075, 10 * density, 7, 1.04, 0.88);
+    addFibonacciSphere3D(pts, [0.22, 0.34, -0.14], 0.11, 32 * density, 1.02, 0.88);
+
+    // Tilted kinetic motion ring around the modular cube
+    addOrbitRing3D(pts, 0.94, 0.44, -0.34, 84 * density, 0.86, 0.58);
     return pts;
   }
 
