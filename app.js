@@ -1469,17 +1469,107 @@ window.PRACTICE_DOTS_CONFIG = {
     return list;
   }
 
+  const mobileTierMq = matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)');
+  let isMobileTier = mobileTierMq.matches;
+  const TWO_PI = Math.PI * 2;
+
+  // Offscreen static cache for 2D background dot matrix (1 drawImage instead of ~5800 arc() calls/frame)
+  const bgCache = document.createElement('canvas');
+  const bgCacheCtx = bgCache.getContext('2d');
+  let bgCacheDirty = true;
+
+  // 4 depth bands (back-to-front) x 4 tone bands (blue -> violet) = 16 pre-allocated draw buckets (O(N), zero GC)
+  const DEPTH_BANDS = 4;
+  const TONE_BANDS = 4;
+  const BUCKET_COUNT = DEPTH_BANDS * TONE_BANDS;
+  const buckets = Array.from({length: BUCKET_COUNT}, () => []);
+  const bucketStyles = new Array(BUCKET_COUNT);
+  let paletteSig = '';
+  let cachedColors = null;
+
+  function syncPalette(cfg) {
+    const sig = `${cfg.dotColor}|${cfg.dotSecondaryColor}|${cfg.frameDotColor}|${cfg.bgDotColor}`;
+    if (sig === paletteSig && cachedColors) return;
+    paletteSig = sig;
+    const primary = parseColor(cfg.dotColor);
+    const secondary = parseColor(cfg.dotSecondaryColor);
+    const frame = parseColor(cfg.frameDotColor);
+    const bg = parseColor(cfg.bgDotColor);
+    cachedColors = {primary, secondary, frame, bg};
+    for (let d = 0; d < DEPTH_BANDS; d++) {
+      const depthNorm = (d + 0.5) / DEPTH_BANDS;
+      const alpha = clamp(0.28 + 0.72 * depthNorm, 0.14, 0.98);
+      for (let t = 0; t < TONE_BANDS; t++) {
+        const toneMix = t / (TONE_BANDS - 1);
+        const r = Math.round(primary[0] + (secondary[0] - primary[0]) * toneMix);
+        const g = Math.round(primary[1] + (secondary[1] - primary[1]) * toneMix);
+        const b = Math.round(primary[2] + (secondary[2] - primary[2]) * toneMix);
+        bucketStyles[d * TONE_BANDS + t] = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
+      }
+    }
+    bgCacheDirty = true;
+  }
+
+  function renderBgCache(cfg) {
+    if (!canvasSize || !bgCacheCtx) return;
+    const w = Math.round(canvasSize * dpr);
+    const h = Math.round(canvasSize * dpr);
+    if (bgCache.width !== w || bgCache.height !== h) {
+      bgCache.width = w;
+      bgCache.height = h;
+    }
+    bgCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bgCacheCtx.clearRect(0, 0, canvasSize, canvasSize);
+    if (!bgDots.length) { bgCacheDirty = false; return; }
+
+    syncPalette(cfg);
+    const [br, bgc, bb] = cachedColors.bg;
+    const scale = canvasSize / REF;
+    const half = canvasSize * 0.5;
+    const bgBaseR = Math.max(0.45, (Number(cfg.bgDotSize) || 0.8) * scale * (isMobileTier ? 1.15 : 1));
+    const bgBaseA = clamp(Number(cfg.bgDotAlpha) ?? 0.22, 0, 1);
+
+    // Quantize static background dots into 4 alpha bands -> only 4 fill() calls total
+    const alphaBuckets = [[], [], [], []];
+    for (let i = 0; i < bgDots.length; i++) {
+      const d = bgDots[i];
+      const bi = Math.min(3, Math.max(0, Math.floor(d.mask * 4)));
+      alphaBuckets[bi].push(half + d.x * scale, half + d.y * scale);
+    }
+    for (let bi = 0; bi < 4; bi++) {
+      const arr = alphaBuckets[bi];
+      if (!arr.length) continue;
+      const a = clamp(((bi + 0.5) / 4) * bgBaseA, 0.02, 0.6);
+      bgCacheCtx.fillStyle = `rgba(${br},${bgc},${bb},${a.toFixed(3)})`;
+      bgCacheCtx.beginPath();
+      for (let i = 0; i < arr.length; i += 2) {
+        const x = arr[i], y = arr[i + 1];
+        bgCacheCtx.moveTo(x + bgBaseR, y);
+        bgCacheCtx.arc(x, y, bgBaseR, 0, TWO_PI);
+      }
+      bgCacheCtx.fill();
+    }
+    bgCacheDirty = false;
+  }
+
   function rebuildGeometry() {
     const cfg = window.PRACTICE_DOTS_CONFIG;
-    const density = clamp(Number(cfg.dotDensity) || 1, 0.5, 4);
+    isMobileTier = mobileTierMq.matches;
+    const rawDensity = clamp(Number(cfg.dotDensity) || 1, 0.5, 4);
+    const density = isMobileTier ? Math.min(rawDensity, 1.35) : rawDensity;
+    const bgSpacing = isMobileTier ? Math.max(Number(cfg.bgDotSpacing) || 12, 12) : cfg.bgDotSpacing;
+    const frameSpacing = isMobileTier ? Math.max(Number(cfg.frameDotSpacing) || 7, 7) : cfg.frameDotSpacing;
+
     builtSignature = [
-      density, cfg.modelScale,
-      cfg.frameEnabled, cfg.frameDotSpacing, cfg.frameScale, cfg.frameDepth, cfg.frameCornerPower,
-      cfg.bgDotSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
+      isMobileTier ? 'm' : 'd',
+      rawDensity, cfg.modelScale,
+      cfg.frameEnabled, frameSpacing, cfg.frameScale, cfg.frameDepth, cfg.frameCornerPower,
+      bgSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
     ].join('|');
 
-    bgDots = buildBackgroundMatrix(cfg);
-    frameDots3D = build3DSquircleCage(cfg);
+    bgDots = buildBackgroundMatrix({...cfg, bgDotSpacing: bgSpacing});
+    frameDots3D = build3DSquircleCage({...cfg, frameDotSpacing: frameSpacing});
+    bgCacheDirty = true;
 
     const stageSets = [
       sortCloud3D(buildStage01(density)),
@@ -1526,12 +1616,14 @@ window.PRACTICE_DOTS_CONFIG = {
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     const nextSize = Math.max(160, Math.round(Math.min(rect.width || 360, rect.height || 360)));
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const maxDpr = mobileTierMq.matches ? 1.5 : 2;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     if (nextSize === canvasSize && nextDpr === dpr) return;
     canvasSize = nextSize;
     dpr = nextDpr;
     canvas.width = Math.round(canvasSize * dpr);
     canvas.height = Math.round(canvasSize * dpr);
+    bgCacheDirty = true;
   }
 
   // 3D rotation & drag inertia state
@@ -1723,28 +1815,39 @@ window.PRACTICE_DOTS_CONFIG = {
     if (reduced.matches) return;
 
     const cfg = window.PRACTICE_DOTS_CONFIG;
-    const density = clamp(Number(cfg.dotDensity) || 1, 0.5, 4);
+    const mobileNow = mobileTierMq.matches;
+    const rawDensity = clamp(Number(cfg.dotDensity) || 1, 0.5, 4);
+    const bgSpacing = mobileNow ? Math.max(Number(cfg.bgDotSpacing) || 12, 12) : cfg.bgDotSpacing;
+    const frameSpacing = mobileNow ? Math.max(Number(cfg.frameDotSpacing) || 7, 7) : cfg.frameDotSpacing;
     const sig = [
-      density, cfg.modelScale,
-      cfg.frameEnabled, cfg.frameDotSpacing, cfg.frameScale, cfg.frameDepth, cfg.frameCornerPower,
-      cfg.bgDotSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
+      mobileNow ? 'm' : 'd',
+      rawDensity, cfg.modelScale,
+      cfg.frameEnabled, frameSpacing, cfg.frameScale, cfg.frameDepth, cfg.frameCornerPower,
+      bgSpacing, cfg.bgFadeInner, cfg.bgFadeOuter
     ].join('|');
-    if (sig !== builtSignature) rebuildGeometry();
+    if (sig !== builtSignature) {
+      rebuildGeometry();
+      resizeCanvas();
+    }
+    if (!canvasSize) resizeCanvas();
 
-    resizeCanvas();
     evaluateScrollTriggers();
 
     const dt = lastNow ? Math.min(50, Math.max(1, now - lastNow)) : 16;
     lastNow = now;
     const dtSec = dt * 0.001;
 
-    // Smoothed cursor coordinates (only magnetic when not dragging)
-    const ptrEase = 1 - Math.exp(-dt / 75);
-    smoothPtrX += (rawPtrX - smoothPtrX) * ptrEase;
-    smoothPtrY += (rawPtrY - smoothPtrY) * ptrEase;
-    const wantField = pointerInside && !isDragging ? 1 : 0;
-    ptrStrength += (wantField - ptrStrength) * (1 - Math.exp(-dt / 120));
-    if (ptrStrength < 0.001) ptrStrength = 0;
+    // Smoothed cursor coordinates (desktop only; zero magnetic overhead on touch)
+    if (!isMobileTier) {
+      const ptrEase = 1 - Math.exp(-dt / 75);
+      smoothPtrX += (rawPtrX - smoothPtrX) * ptrEase;
+      smoothPtrY += (rawPtrY - smoothPtrY) * ptrEase;
+      const wantField = pointerInside && !isDragging ? 1 : 0;
+      ptrStrength += (wantField - ptrStrength) * (1 - Math.exp(-dt / 120));
+      if (ptrStrength < 0.001) ptrStrength = 0;
+    } else {
+      ptrStrength = 0;
+    }
 
     // 3D rotation integration: user drag -> momentum inertia -> gentle auto-rotation
     if (!isDragging) {
@@ -1758,23 +1861,19 @@ window.PRACTICE_DOTS_CONFIG = {
       rotY += (autoSpeed + velY) * dtSec;
       rotX += velX * dtSec;
 
-      // Gently relax X tilt subtly toward comfortable viewing range only if extreme
       const restTilt = Number(cfg.defaultTiltX) ?? -0.3;
       if (Math.abs(velX) < 0.05 && Math.abs(velY) < 0.05) {
         rotX += (restTilt - rotX) * (1 - Math.exp(-dt / 4200)) * 0.18;
       }
     }
 
-    // Incremental wave phase accumulator (zero hover strobing)
     wavePhase += dtSec * (Number(cfg.idleWaveSpeed) || 1.8);
 
-    // Advance discrete stage transition timer
-    let morphU = 1, easedT = 1, burst = 0;
+    let morphU = 1, burst = 0;
     if (animActive) {
       const dur = Math.max(200, Number(cfg.transitionDuration) || 1750);
       animElapsed += dt;
       morphU = clamp(animElapsed / dur, 0, 1);
-      easedT = easeInOutCubic(morphU);
       burst = Math.sin(Math.PI * morphU);
       if (morphU >= 1) {
         animActive = false;
@@ -1787,79 +1886,57 @@ window.PRACTICE_DOTS_CONFIG = {
       return;
     }
 
+    syncPalette(cfg);
+    if (bgCacheDirty) renderBgCache(cfg);
+
     const scale = canvasSize / REF;
     const half = canvasSize * 0.5;
 
-    ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, canvasSize, canvasSize);
 
-    const [pr, pg, pb] = parseColor(cfg.dotColor);
-    const [sr, sg, sb] = parseColor(cfg.dotSecondaryColor);
-    const [fr, fg, fb] = parseColor(cfg.frameDotColor);
-    const [br, bgc, bb] = parseColor(cfg.bgDotColor);
+    // 1. Blit pre-rendered static 2D background dot matrix in 1 GPU call
+    if (bgCache.width && bgCache.height) {
+      ctx.drawImage(bgCache, 0, 0, canvasSize, canvasSize);
+    }
 
     const curR = Math.max(1, Number(cfg.cursorRadius) || 92);
+    const curR2 = curR * curR;
     const curForce = (Number(cfg.cursorForce) || 0) * ptrStrength;
     const curBoost = (Number(cfg.cursorScaleBoost) || 0) * ptrStrength;
+    const hasPtr = ptrStrength > 0.002;
     const waveFreq = Number(cfg.idleWaveFrequency) || 2.2;
     const waveSize = Number(cfg.idleWaveSize) || 0;
-    const waveAlpha = Number(cfg.idleWaveAlpha) || 0;
-
-    // 1. 2D background dot matrix with radial edge fade
-    const bgBaseR = Math.max(0.4, (Number(cfg.bgDotSize) || 1.15) * scale);
-    const bgBaseA = clamp(Number(cfg.bgDotAlpha) ?? 0.22, 0, 1);
-    for (let i = 0; i < bgDots.length; i++) {
-      const d = bgDots[i];
-      let x = d.x, y = d.y, boost = 0;
-      if (ptrStrength > 0.002) {
-        const dx = x - smoothPtrX, dy = y - smoothPtrY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < curR) {
-          const f = 1 - dist / curR;
-          const f2 = f * f;
-          const inv = dist > 0.001 ? 1 / dist : 0;
-          x += dx * inv * curForce * 0.6 * f2;
-          y += dy * inv * curForce * 0.6 * f2;
-          boost = f2 * ptrStrength;
-        }
-      }
-      const wave = Math.sin((d.x + d.y) * 0.015 - wavePhase * 0.7);
-      const r = bgBaseR * (1 + 0.1 * wave + curBoost * 0.75 * boost);
-      const alpha = clamp(d.mask * bgBaseA * (0.9 + 0.1 * wave) + boost * 0.24, 0, 0.92);
-      if (boost > 0.02) {
-        const mr = Math.round(br + (pr - br) * boost * 0.7);
-        const mg = Math.round(bgc + (pg - bgc) * boost * 0.7);
-        const mb = Math.round(bb + (pb - bb) * boost * 0.7);
-        ctx.fillStyle = `rgba(${mr},${mg},${mb},${alpha.toFixed(3)})`;
-      } else {
-        ctx.fillStyle = `rgba(${br},${bgc},${bb},${alpha.toFixed(3)})`;
-      }
-      ctx.beginPath();
-      ctx.arc(half + x * scale, half + y * scale, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
 
     // Prepare 3D projection constants
     const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
     const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
     const fov = Math.max(300, Number(cfg.perspectiveFov) || 820);
     const modelR = REF * clamp(Number(cfg.modelScale) || 0.305, 0.15, 0.45);
-    drawBuffer.length = 0;
+    const invModelZ = 1 / (modelR * 1.15);
+    const invFrameZ = 1 / (REF * 0.42);
+    const mobileRadiusBoost = isMobileTier ? 1.14 : 1;
 
-    // 2. Project 3D dotted squircle cage (rotates in 3D together with the sculpture)
+    for (let b = 0; b < BUCKET_COUNT; b++) buckets[b].length = 0;
+
+    // 2. Project 3D dotted squircle cage into depth/tone buckets
     if (frameDots3D.length) {
-      const frameBaseR = Math.max(0.45, (Number(cfg.frameDotSize) || 1.55) * scale);
-      const frameBaseA = clamp(Number(cfg.frameDotAlpha) ?? 0.52, 0, 1);
+      const frameBaseR = Math.max(0.45, (Number(cfg.frameDotSize) || 1.1) * scale * mobileRadiusBoost);
       for (let i = 0; i < frameDots3D.length; i++) {
         const fd = frameDots3D[i];
-        const expand = 1 + 0.018 * burst * Math.sin(fd.phase * 3 + wavePhase);
-        const proj = rotateAndProject(fd.x * expand, fd.y * expand, fd.z * expand, cosY, sinY, cosX, sinX, fov);
-        let sx = proj.sx, sy = proj.sy, boost = 0;
-        if (ptrStrength > 0.002) {
+        const expand = burst ? 1 + 0.018 * burst * Math.sin(fd.phase * 3 + wavePhase) : 1;
+        const fx = fd.x * expand, fy = fd.y * expand, fz = fd.z * expand;
+        const x1 = fx * cosY + fz * sinY;
+        const z1 = -fx * sinY + fz * cosY;
+        const y2 = fy * cosX - z1 * sinX;
+        const z2 = fy * sinX + z1 * cosX;
+        const persp = fov / (fov - z2 > 120 ? fov - z2 : 120);
+        let sx = x1 * persp, sy = y2 * persp, boost = 0;
+        if (hasPtr) {
           const dx = sx - smoothPtrX, dy = sy - smoothPtrY;
-          const dist = Math.hypot(dx, dy);
-          if (dist < curR) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 < curR2) {
+            const dist = Math.sqrt(d2);
             const f = 1 - dist / curR;
             const f2 = f * f;
             const inv = dist > 0.001 ? 1 / dist : 0;
@@ -1868,64 +1945,68 @@ window.PRACTICE_DOTS_CONFIG = {
             boost = f2 * ptrStrength;
           }
         }
-        const depthNorm = clamp((proj.z / (REF * 0.42) + 1) * 0.5, 0, 1);
-        const wave = Math.sin(fd.phase * 2 - wavePhase);
-        const r = frameBaseR * proj.persp * (0.78 + 0.34 * depthNorm) * (1 + waveSize * 0.6 * wave + curBoost * 0.5 * boost);
-        const alpha = clamp(frameBaseA * (0.38 + 0.72 * depthNorm) * (fd.ring > 0 ? 1 : 0.72) + boost * 0.25, 0.06, 0.96);
-        const mix = clamp(0.35 + 0.35 * (1 - depthNorm) + burst * 0.3, 0, 1);
-        const cr = Math.round(fr + (sr - fr) * mix);
-        const cg = Math.round(fg + (sg - fg) * mix);
-        const cb = Math.round(fb + (sb - fb) * mix);
-        drawBuffer.push({z: proj.z, x: half + sx * scale, y: half + sy * scale, r, cr, cg, cb, alpha});
+        const depthNorm = clamp((z2 * invFrameZ + 1) * 0.5, 0, 1);
+        const r = frameBaseR * persp * (0.78 + 0.34 * depthNorm) * (1 + curBoost * 0.5 * boost);
+        if (r <= 0.18) continue;
+        const dIdx = Math.min(DEPTH_BANDS - 1, Math.floor(depthNorm * (fd.ring > 0 ? 3.2 : 2.3)));
+        const tIdx = Math.min(TONE_BANDS - 1, Math.floor(clamp(0.32 + 0.38 * (1 - depthNorm) + burst * 0.25, 0, 0.999) * TONE_BANDS));
+        buckets[dIdx * TONE_BANDS + tIdx].push(half + sx * scale, half + sy * scale, r);
       }
     }
 
-    // 3. Project 3D morphing sculpture particles (with left-to-right 400ms sweep)
-    const dotBaseR = Math.max(0.55, (Number(cfg.dotSize) ?? 1.65) * scale);
+    // 3. Project 3D morphing sculpture particles into depth/tone buckets
+    const dotBaseR = Math.max(0.5, (Number(cfg.dotSize) ?? 1.16) * scale * mobileRadiusBoost);
     const scatterAmp = Number(cfg.scatterRadius) ?? 0.16;
     const swirlAmp = Number(cfg.scatterSwirl) ?? 0.24;
     const totalDur = Math.max(450, Number(cfg.transitionDuration) || 1750);
     const sweepMs = clamp(Number(cfg.transitionSweep) ?? 800, 0, totalDur - 180);
-    const particleDur = Math.max(180, totalDur - sweepMs);
+    const invParticleDur = 1 / Math.max(180, totalDur - sweepMs);
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       const target = p.targets[activeStage];
 
-      let pEased = 1, pBurst = 0;
+      let mx, my, mz, weight, tone, pBurst = 0;
       if (animActive) {
-        const localU = clamp((animElapsed - p.sweepOrder * sweepMs) / particleDur, 0, 1);
-        pEased = easeInOutCubic(localU);
+        const localU = clamp((animElapsed - p.sweepOrder * sweepMs) * invParticleDur, 0, 1);
+        const pEased = easeInOutCubic(localU);
         pBurst = Math.sin(Math.PI * localU);
-      }
-
-      let mx = animActive ? p.fromX + (target.x - p.fromX) * pEased : target.x;
-      let my = animActive ? p.fromY + (target.y - p.fromY) * pEased : target.y;
-      let mz = animActive ? p.fromZ + (target.z - p.fromZ) * pEased : target.z;
-      const weight = animActive ? p.fromW + (target.w - p.fromW) * pEased : target.w;
-      const tone = animActive ? p.fromTone + (target.tone - p.fromTone) * pEased : target.tone;
-
-      if (pBurst > 0.001) {
-        const swirl = swirlAmp * pBurst * p.spinDir * (0.6 + 0.4 * p.scatterMag);
-        const cs = Math.cos(swirl), sn = Math.sin(swirl);
-        const rx = mx * cs + mz * sn;
-        const rz = -mx * sn + mz * cs;
-        const push = scatterAmp * pBurst * p.scatterMag;
-        mx = rx + p.burstVec[0] * push;
-        my = my + p.burstVec[1] * push;
-        mz = rz + p.burstVec[2] * push;
+        mx = p.fromX + (target.x - p.fromX) * pEased;
+        my = p.fromY + (target.y - p.fromY) * pEased;
+        mz = p.fromZ + (target.z - p.fromZ) * pEased;
+        weight = p.fromW + (target.w - p.fromW) * pEased;
+        tone = p.fromTone + (target.tone - p.fromTone) * pEased;
+        if (pBurst > 0.001) {
+          const swirl = swirlAmp * pBurst * p.spinDir * (0.6 + 0.4 * p.scatterMag);
+          const cs = Math.cos(swirl), sn = Math.sin(swirl);
+          const rx = mx * cs + mz * sn;
+          const rz = -mx * sn + mz * cs;
+          const push = scatterAmp * pBurst * p.scatterMag;
+          mx = rx + p.burstVec[0] * push;
+          my = my + p.burstVec[1] * push;
+          mz = rz + p.burstVec[2] * push;
+        }
+      } else {
+        mx = target.x; my = target.y; mz = target.z;
+        weight = target.w; tone = target.tone;
       }
 
       p.curX = mx; p.curY = my; p.curZ = mz; p.curW = weight; p.curTone = tone;
       if (weight <= 0.02) continue;
 
-      const proj = rotateAndProject(mx * modelR, my * modelR, mz * modelR, cosY, sinY, cosX, sinX, fov);
-      let sx = proj.sx, sy = proj.sy, boost = 0;
+      const px = mx * modelR, py = my * modelR, pz = mz * modelR;
+      const x1 = px * cosY + pz * sinY;
+      const z1 = -px * sinY + pz * cosY;
+      const y2 = py * cosX - z1 * sinX;
+      const z2 = py * sinX + z1 * cosX;
+      const persp = fov / (fov - z2 > 120 ? fov - z2 : 120);
+      let sx = x1 * persp, sy = y2 * persp, boost = 0;
 
-      if (ptrStrength > 0.002) {
+      if (hasPtr) {
         const dx = sx - smoothPtrX, dy = sy - smoothPtrY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < curR) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 < curR2) {
+          const dist = Math.sqrt(d2);
           const f = 1 - dist / curR;
           const f2 = f * f;
           const inv = dist > 0.001 ? 1 / dist : 0;
@@ -1935,35 +2016,30 @@ window.PRACTICE_DOTS_CONFIG = {
         }
       }
 
-      const depthNorm = clamp((proj.z / (modelR * 1.15) + 1) * 0.5, 0, 1);
-      const wave = Math.sin((target.x + target.y + target.z) * waveFreq - wavePhase + p.phase * 0.1);
-      const r = dotBaseR * weight * proj.persp * (0.72 + 0.42 * depthNorm) * (1 + waveSize * wave + curBoost * boost) * (1 - 0.08 * pBurst);
-      if (r <= 0.15) continue;
+      const depthNorm = clamp((z2 * invModelZ + 1) * 0.5, 0, 1);
+      const wave = waveSize ? Math.sin((target.x + target.y + target.z) * waveFreq - wavePhase + p.phase * 0.1) : 0;
+      const r = dotBaseR * weight * persp * (0.72 + 0.42 * depthNorm) * (1 + waveSize * wave + curBoost * boost) * (1 - 0.08 * pBurst);
+      if (r <= 0.18) continue;
 
-      const colorMix = clamp(tone * 0.72 + (1 - depthNorm) * 0.25 + pBurst * 0.35 + boost * 0.3, 0, 1);
-      const cr = Math.round(pr + (sr - pr) * colorMix);
-      const cg = Math.round(pg + (sg - pg) * colorMix);
-      const cb = Math.round(pb + (sb - pb) * colorMix);
-      const alpha = clamp(
-        (0.34 + 0.66 * depthNorm) * (0.84 + 0.16 * weight) * (1 - waveAlpha * (0.5 - 0.5 * wave)) * (1 - 0.14 * pBurst) + boost * 0.2,
-        0.08,
-        1
-      );
-
-      drawBuffer.push({z: proj.z, x: half + sx * scale, y: half + sy * scale, r, cr, cg, cb, alpha});
+      const dIdx = Math.min(DEPTH_BANDS - 1, Math.floor(depthNorm * DEPTH_BANDS));
+      const colorMix = clamp(tone * 0.72 + (1 - depthNorm) * 0.25 + pBurst * 0.35 + boost * 0.3, 0, 0.999);
+      const tIdx = Math.min(TONE_BANDS - 1, Math.floor(colorMix * TONE_BANDS));
+      buckets[dIdx * TONE_BANDS + tIdx].push(half + sx * scale, half + sy * scale, r);
     }
 
-    // Back-to-front Z-sorting gives authentic 3D occlusion & volumetric depth
-    drawBuffer.sort((a, b) => a.z - b.z);
-    for (let i = 0; i < drawBuffer.length; i++) {
-      const item = drawBuffer[i];
-      ctx.fillStyle = `rgba(${item.cr},${item.cg},${item.cb},${item.alpha.toFixed(3)})`;
+    // 4. Flush 16 batched buckets back-to-front (16 fill() calls instead of 3500+)
+    for (let b = 0; b < BUCKET_COUNT; b++) {
+      const arr = buckets[b];
+      if (!arr.length) continue;
+      ctx.fillStyle = bucketStyles[b];
       ctx.beginPath();
-      ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
+      for (let i = 0; i < arr.length; i += 3) {
+        const x = arr[i], y = arr[i + 1], r = arr[i + 2];
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, TWO_PI);
+      }
       ctx.fill();
     }
-
-    ctx.restore();
 
     if (isVisible || animActive || isDragging || ptrStrength > 0.002) {
       rafId = requestAnimationFrame(renderFrame);
@@ -2217,7 +2293,7 @@ window.PRACTICE_DOTS_CONFIG = {
     new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
       if (isVisible) wake();
-    }, {rootMargin: '25% 0px 25% 0px'}).observe(section);
+    }, {rootMargin: '6% 0px 6% 0px'}).observe(section);
   } else {
     isVisible = true;
   }
