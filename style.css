@@ -2036,7 +2036,7 @@ nav.on-paper .nav-menu a:focus-visible {
   nav.in-work[data-menu-open]:not(.keyboard) .nav-menu-shell {
     padding-top: 0;
   }
-  .nav-menu { padding: 8px 10px 10px; }
+  .nav-menu { grid-template-columns: 1fr; padding: 8px 10px 10px; }
   .nav-menu a { padding: 10px 9px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
