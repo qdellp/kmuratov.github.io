@@ -1740,13 +1740,24 @@ html.has-practice-canvas #about + .experience {
   }
 }
 @media (max-width: 820px) {
+  html.has-practice-canvas #about .practice-pin {
+    height: 100svh;
+    height: 100dvh;
+  }
   html.has-practice-canvas #about .practice {
-    gap: clamp(14px, 2.4vh, 22px);
-    padding-top: 40px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(16px, 2.6svh, 28px);
+    padding-top: max(84px, 11svh);
+    padding-bottom: max(28px, env(safe-area-inset-bottom, 20px));
   }
   html.has-practice-canvas .practice-head {
     align-items: center;
     gap: 12px;
+    flex: none;
   }
   .practice-dot-btn {
     min-width: 34px;
@@ -1755,14 +1766,27 @@ html.has-practice-canvas #about + .experience {
     font-size: 12px;
   }
   html.has-practice-canvas .practice-body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(14px, 2.4vh, 24px);
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(16px, 2.6svh, 28px);
   }
   html.has-practice-canvas .practice-visual {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
     justify-content: center;
   }
   .practice-canvas-shell {
-    width: min(68vw, 260px, 34vh);
+    width: min(88vw, 46svh, 420px);
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+  }
+  html.has-practice-canvas #about .steps {
+    flex: none;
   }
   html.has-practice-canvas #about .steps article {
     gap: 10px;
