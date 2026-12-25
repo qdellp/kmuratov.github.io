@@ -611,11 +611,35 @@ article p { margin-top: 10px; max-width: 63ch; line-height: 1.5; }
   overflow-wrap: anywhere;
 }
 #email.changing { opacity: 0; }
-.contact-intro a {
-  padding: 9px 22px;
-  border-inline: 1px solid rgba(255,255,255,.85);
-  border-radius: 10px;
-  transition: background .25s, padding .3s var(--ease);
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.contact-intro a.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms var(--ease);
+}
+.contact-intro a.contact-btn-tg {
+  background-color: rgba(255,255,255,.96);
+  color: #0e131d;
+  border-color: rgba(255,255,255,.96);
+}
+.contact-intro a.contact-btn-wa {
+  background-color: rgba(255,255,255,.1);
+  color: #fff;
+  border-color: rgba(255,255,255,.22);
 }
 .contact-brand {
   position: relative;
@@ -632,8 +656,21 @@ article p { margin-top: 10px; max-width: 63ch; line-height: 1.5; }
 #contacts .edges small { font-size: 12px; }
 @media (hover:hover) {
   .experience a:hover::after, .contact-content a:hover::after { opacity: 1; transform: translate(2px,-2px); }
-  .contact-intro a:hover { padding-inline: 29px; }
-  .contact-intro a:hover, .contact-content #email:hover { background: rgba(255,255,255,.12); }
+  .contact-intro a.contact-btn-tg:hover,
+  .contact-intro a.contact-btn-tg:focus-visible {
+    background-color: #229ed9;
+    border-color: #229ed9;
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .contact-intro a.contact-btn-wa:hover,
+  .contact-intro a.contact-btn-wa:focus-visible {
+    background-color: #25d366;
+    border-color: #25d366;
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .contact-content #email:hover { background: rgba(255,255,255,.12); }
 }
 @media (max-width:960px) {
   .contact-content {
