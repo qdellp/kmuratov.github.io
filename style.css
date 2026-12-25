@@ -186,6 +186,12 @@ nav[data-logo-project="moya-bron"] .nav-thumb img {
   object-fit: contain;
   transform: scale(1.28);
 }
+nav[data-logo-project="moneetize"] .nav-thumb img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  transform: scale(1.22);
+}
 nav[data-logo-project="orbt"] {
   --logo-background: linear-gradient(130deg, rgba(1,5,28,.86), rgba(12,64,136,.86) 35%, rgba(161,192,213,.86) 80%, rgba(210,225,236,.86));
   --logo-foreground: var(--paper);
