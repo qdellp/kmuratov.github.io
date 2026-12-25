@@ -1753,7 +1753,7 @@ nav.on-paper .nav-menu a.nav-menu-gallery:hover .nav-gallery-icon {
   display: block;
   width: 20px;
   height: 20px;
-  color: #215dee;
+  color: #fff;
   overflow: visible;
   transition: color .2s ease;
 }
