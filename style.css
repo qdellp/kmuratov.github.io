@@ -333,10 +333,12 @@ html:not(.locked) nav.in-work:not(.keyboard) + .contact-link {
   z-index: 110;
 }
 .project-pointer span {
-  display: block;
-  padding: 6.5px 14px 9.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
   text-align: center;
-  line-height: 1.25;
+  line-height: 1;
   border-radius: 100px;
   border: 1px solid rgba(255,255,255,.26);
   color: var(--paper);

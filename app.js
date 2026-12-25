@@ -459,17 +459,16 @@
   const pointer = $('.project-pointer');
   const portfolio = $('#work');
   const mouse = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let lastPointerX = -1, lastPointerY = -1, pointerScrollRaf = 0;
   function hidePointer() {
     stack.classList.remove('tracking');
     pointer.classList.remove('visible');
   }
-  function followCover(event) {
-    if (event.pointerType !== 'mouse' || !mouse.matches || modal.open ||
-        !event.target.closest('.card .frame, .card .tile-cover')) return hidePointer();
+  function positionPointer(clientX, clientY) {
     const {offsetWidth:w,offsetHeight:h} = pointer;
-    const onRight = event.clientX + w + 20 < innerWidth;
-    const px = onRight ? event.clientX + 16 : event.clientX - w - 16;
-    const py = Math.min(innerHeight - h - 6, Math.max(6, event.clientY - h / 2));
+    const onRight = clientX + w + 20 < innerWidth;
+    const px = onRight ? clientX + 16 : clientX - w - 16;
+    const py = Math.min(innerHeight - h - 6, Math.max(6, clientY - h / 2));
     pointer.style.setProperty('--pointer-origin', onRight ? 'left center' : 'right center');
     pointer.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)';
     if (!pointer.classList.contains('visible')) {
@@ -477,12 +476,33 @@
       pointer.classList.add('visible');
     }
   }
+  function followCover(event) {
+    if (event.pointerType !== 'mouse' || !mouse.matches || modal.open) {
+      lastPointerX = lastPointerY = -1;
+      return hidePointer();
+    }
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+    if (!event.target.closest('.card .frame, .card .tile-cover')) return hidePointer();
+    positionPointer(lastPointerX, lastPointerY);
+  }
+  function syncPointerOnScroll() {
+    pointerScrollRaf = 0;
+    if (!mouse.matches || modal.open || lastPointerX < 0 || lastPointerY < 0) return hidePointer();
+    const el = document.elementFromPoint(lastPointerX, lastPointerY);
+    if (!el || !el.closest('#work .card .frame, #work .card .tile-cover')) return hidePointer();
+    positionPointer(lastPointerX, lastPointerY);
+  }
   portfolio.addEventListener('pointerover', followCover);
   portfolio.addEventListener('pointermove', followCover, {passive:true});
-  portfolio.addEventListener('pointerleave', hidePointer);
-  portfolio.addEventListener('pointercancel', hidePointer);
-  addEventListener('scroll', hidePointer, {passive:true, capture:true});
-  addEventListener('blur', hidePointer);
+  portfolio.addEventListener('pointerleave', () => { lastPointerX = lastPointerY = -1; hidePointer(); });
+  portfolio.addEventListener('pointercancel', () => { lastPointerX = lastPointerY = -1; hidePointer(); });
+  addEventListener('scroll', () => {
+    if (!pointerScrollRaf && lastPointerX >= 0 && mouse.matches && !modal.open) {
+      pointerScrollRaf = requestAnimationFrame(syncPointerOnScroll);
+    }
+  }, {passive:true, capture:true});
+  addEventListener('blur', () => { lastPointerX = lastPointerY = -1; hidePointer(); });
   document.addEventListener('keydown', hidePointer);
   mouse.addEventListener('change', hidePointer);
 
