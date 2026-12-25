@@ -358,7 +358,7 @@ html:not(.locked) nav.in-work:not(.keyboard) + .contact-link {
   transition: opacity 240ms ease-out, transform 320ms var(--ease);
 }
 .stack.tracking .card .frame { cursor: none; }
-.card { position: relative; }
+.card .frame { position: relative; }
 .case-badge {
   position: absolute;
   top: 16px;
