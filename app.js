@@ -198,6 +198,7 @@
     closeNavMenu = () => setNavMenuOpen(false);
     navMenuToggle.addEventListener('click', () => setNavMenuOpen(!nav.hasAttribute('data-menu-open')));
     document.addEventListener('click', event => {
+      if (navMenuToggle.contains(event.target)) return;
       if (!nav.contains(event.target) || event.target.closest('#nav-menu a')) setNavMenuOpen(false);
     });
     document.addEventListener('keydown', event => {
@@ -207,7 +208,7 @@
       }
     });
     nav.addEventListener('focusout', event => {
-      if (event.relatedTarget && !nav.contains(event.relatedTarget)) setNavMenuOpen(false);
+      if (event.relatedTarget && !nav.contains(event.relatedTarget) && !navMenuToggle.contains(event.relatedTarget)) setNavMenuOpen(false);
     });
   }
   caseButton.addEventListener('click', () => {
