@@ -257,13 +257,10 @@
     const args = still ? [2,0,0] : [elapsed,x,y];
     if (visible && drawLight) drawLight(...args, still ? 0 : focus);
     if (skyVisible && drawSky) drawSky(...args, still ? 1 : expansion);
-    const key = [glass.clientWidth,glass.clientHeight,still,progress.toFixed(3),x.toFixed(2),y.toFixed(2)].join('|');
-    if (drawGlass && key !== lastGlass) {
-      lastGlass = key;
+    if (drawGlass) {
       drawGlass(...args, still ? 0 : progress);
     }
-    if (!still && ((visible && drawLight && (mobileHero.matches || now < until)) ||
-                   (skyVisible && drawSky && now < until))) queueFrame();
+    if (!still && (drawGlass || (visible && drawLight) || (skyVisible && drawSky))) queueFrame();
   }
   function dimPoster() {
     light.style.setProperty('--poster-opacity', 1 - (1 - dimmed) * focus);
