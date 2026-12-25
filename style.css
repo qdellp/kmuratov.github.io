@@ -1715,7 +1715,9 @@ nav[data-menu-open] .nav-menu-shell {
   overflow: auto;
 }
 .nav-menu a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 11px 12px;
   border-radius: 10px;
   font-size: 14px;
@@ -1724,6 +1726,70 @@ nav[data-menu-open] .nav-menu-shell {
   filter: blur(5px);
   transform: translateY(-8px);
   transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, color .2s ease, background .2s ease;
+}
+.nav-item-icon {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  opacity: .72;
+  overflow: visible;
+  transition: opacity .2s ease, color .2s ease;
+}
+.nav-menu a:hover .nav-item-icon,
+.nav-menu a:focus-visible .nav-item-icon {
+  opacity: 1;
+}
+.nav-ico-top .ico-part,
+.nav-ico-user .ico-head,
+.nav-ico-user .ico-body,
+.nav-ico-layers path,
+.nav-ico-compass .ico-needle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes nav-ico-up {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-2.6px); }
+}
+@keyframes nav-ico-head {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-1.8px); }
+}
+@keyframes nav-ico-body {
+  0%, 100% { transform: translateY(0) scaleX(1); }
+  45% { transform: translateY(-0.8px) scaleX(1.04); }
+}
+@keyframes nav-ico-layer {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-2px); }
+}
+@keyframes nav-ico-needle {
+  0% { transform: rotate(0deg); }
+  45% { transform: rotate(42deg); }
+  75% { transform: rotate(-14deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes nav-ico-swing {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-9deg); }
+  65% { transform: rotate(6deg); }
+}
+@keyframes nav-ico-send {
+  0% { transform: translate(0, 0); }
+  45% { transform: translate(2.2px, -2.2px); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-top .ico-part { animation: nav-ico-up 480ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-user .ico-head { animation: nav-ico-head 460ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-user .ico-body { animation: nav-ico-body 460ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-layers .layer-1 { animation: nav-ico-layer 460ms cubic-bezier(.22, 1, .36, 1) 0ms 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-layers .layer-2 { animation: nav-ico-layer 460ms cubic-bezier(.22, 1, .36, 1) 60ms 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-layers .layer-3 { animation: nav-ico-layer 460ms cubic-bezier(.22, 1, .36, 1) 120ms 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-compass .ico-needle { animation: nav-ico-needle 620ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-briefcase { animation: nav-ico-swing 520ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a:is(:hover, :focus-visible) .nav-ico-send { animation: nav-ico-send 520ms cubic-bezier(.22, 1, .36, 1) 1; }
 }
 .nav-menu a.nav-menu-gallery {
   grid-column: 1 / -1;
