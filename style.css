@@ -153,7 +153,7 @@ nav[data-logo-project="ozon-bank"] .nav-case {
   padding: 0 18px 0 0;
   overflow: hidden;
 }
-nav[data-logo-project="ozon-bank"] .nav-thumb {
+nav.in-work[data-logo-project="ozon-bank"] .nav-thumb {
   width: 92px;
   height: 100%;
   padding: 0 16px;
