@@ -1088,8 +1088,8 @@ window.PRACTICE_DOTS_CONFIG = {
   inertiaDecay: 340,        // Rotational momentum decay time constant (ms)
 
   // Discrete trigger transitions & 3D scatter physics (never freezes mid-state)
-  transitionDuration: 1100, // Total duration of triggered 3D dot morph (ms)
-  transitionSweep: 500,     // Left-to-right stagger window across the sculpture (ms)
+  transitionDuration: 2200, // Total duration of triggered 3D dot morph (ms)
+  transitionSweep: 1000,     // Left-to-right stagger window across the sculpture (ms)
   triggerHysteresis: 0.025, // Scroll threshold hysteresis to prevent boundary chatter
   scatterRadius: 0.16,      // Compact 3D scatter amplitude during morph (in model units)
   scatterSwirl: 0.24,       // Subtle 3D swirl angle during morph transition (radians)
@@ -1675,7 +1675,6 @@ window.PRACTICE_DOTS_CONFIG = {
   // Discrete triggered transition state & scroll-step lock
   let animActive = false;
   let animElapsed = 0;
-  let animSpeedScale = 1;
   let hasEnteredOnce = false;
   let scrollTweenRaf = 0;
 
@@ -1750,7 +1749,6 @@ window.PRACTICE_DOTS_CONFIG = {
       velY += dir * (Number(cfg.transitionSpinImpulse) ?? 0.22);
     }
     animElapsed = 0;
-    animSpeedScale = fast ? 0.42 : 1;
     animActive = true;
     wake();
   }
@@ -1900,7 +1898,7 @@ window.PRACTICE_DOTS_CONFIG = {
 
     let morphU = 1, burst = 0;
     if (animActive) {
-      const dur = Math.max(200, (Number(cfg.transitionDuration) || 1100) * animSpeedScale);
+      const dur = Math.max(200, (Number(cfg.transitionDuration) || 2200));
       animElapsed += dt;
       morphU = clamp(animElapsed / dur, 0, 1);
       burst = Math.sin(Math.PI * morphU);
@@ -1987,8 +1985,8 @@ window.PRACTICE_DOTS_CONFIG = {
     const dotBaseR = Math.max(0.5, (Number(cfg.dotSize) ?? 1.16) * scale * mobileRadiusBoost);
     const scatterAmp = Number(cfg.scatterRadius) ?? 0.16;
     const swirlAmp = Number(cfg.scatterSwirl) ?? 0.24;
-    const totalDur = Math.max(220, (Number(cfg.transitionDuration) || 1100) * animSpeedScale);
-    const sweepMs = clamp((Number(cfg.transitionSweep) ?? 500) * animSpeedScale, 0, totalDur - 120);
+    const totalDur = Math.max(220, (Number(cfg.transitionDuration) || 2200));
+    const sweepMs = clamp(Number(cfg.transitionSweep) || 1000, 0, totalDur - 120);
     const invParticleDur = 1 / Math.max(120, totalDur - sweepMs);
 
     for (let i = 0; i < particles.length; i++) {
@@ -2171,10 +2169,89 @@ window.PRACTICE_DOTS_CONFIG = {
     });
   });
 
-  // Manual input always takes precedence over a button-triggered scroll.
-  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
-    window.addEventListener(type, stopScrollTween, {passive: true, capture: true});
+  // Constrain the travel of a fling, not the duration of a model transition.
+  // Normal scrolling within the current step stays native.
+  let gesture = null;
+  let wheelTime = -Infinity;
+  let wheelDirection = 0;
+  let touching = false;
+
+  function clearGesture() {
+    gesture = null;
+    wheelTime = -Infinity;
+    touching = false;
   }
+
+  function startGesture(kind) {
+    stopScrollTween();
+    clearGesture();
+    if (reduced.matches || document.querySelector('dialog[open]')) return;
+    const rect = section.getBoundingClientRect();
+    const span = rect.height - pin.clientHeight;
+    if (span <= 0) return;
+    const top = window.scrollY + rect.top;
+    const bottom = top + span;
+    const pos = window.scrollY;
+    const center = i => top + (i + 0.5) * span / STAGE_COUNT;
+    const current = pos < top - 1 ? -1 : pos > bottom + 1 ? STAGE_COUNT : activeStage;
+    gesture = {
+      kind, start: performance.now(), last: performance.now(),
+      min: current > 0 ? Math.round(center(current - 1)) : -Infinity,
+      max: current < STAGE_COUNT - 1 ? Math.round(center(current + 1)) : Infinity
+    };
+  }
+
+  function limitFling() {
+    if (!gesture || reduced.matches) return;
+    const now = performance.now();
+    if (!touching && now - gesture.last > 350) { clearGesture(); return; }
+    gesture.last = now;
+    const y = clamp(window.scrollY, gesture.min, gesture.max);
+    if (Math.abs(y - window.scrollY) > 0.5) {
+      window.scrollTo({top: y, behavior: 'instant'});
+    }
+  }
+
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    const now = performance.now();
+    const direction = Math.sign(event.deltaY);
+    if (gesture?.kind !== 'wheel' || direction !== wheelDirection ||
+        now - wheelTime > 200 || now - gesture.start > 1200) {
+      startGesture('wheel');
+    }
+    wheelTime = now;
+    wheelDirection = direction;
+    if (!gesture) return;
+    gesture.last = now;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const target = window.scrollY + event.deltaY * unit;
+    const bounded = clamp(target, gesture.min, gesture.max);
+    if (event.cancelable && bounded !== target) {
+      event.preventDefault();
+      if (bounded !== window.scrollY) window.scrollTo({top: bounded, behavior: 'instant'});
+    }
+  }, {passive: false});
+
+  window.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { clearGesture(); return; }
+    startGesture('touch');
+    touching = true;
+  }, {passive: true});
+  for (const type of ['touchend', 'touchcancel']) {
+    window.addEventListener(type, () => {
+      touching = false;
+      if (gesture) gesture.last = performance.now();
+    }, {passive: true});
+  }
+  // Leave links, step buttons, history and scrollbar navigation unrestricted.
+  for (const type of ['pointerdown', 'keydown', 'click', 'popstate', 'hashchange']) {
+    window.addEventListener(type, () => {
+      clearGesture();
+      stopScrollTween();
+    }, {capture: true, passive: true});
+  }
+  window.addEventListener('scroll', limitFling, {passive: true});
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
