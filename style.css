@@ -1955,6 +1955,7 @@ nav[data-menu-open] .nav-menu-shell {
   isolation: isolate;
 }
 .nav-menu a {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1965,8 +1966,17 @@ nav[data-menu-open] .nav-menu-shell {
   opacity: 0;
   filter: blur(5px);
   transform: translateY(-8px);
-  backface-visibility: hidden;
   transition: opacity 170ms ease, filter 170ms ease, transform 220ms ease, background-color 200ms ease;
+}
+/* Keep hit areas contiguous without changing the visible rounded highlights. */
+@media (hover: hover) and (pointer: fine) {
+  .nav-menu a::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+  }
+  .nav-menu a.nav-menu-gallery::after { bottom: -5px; }
+  .nav-menu a svg { pointer-events: none; }
 }
 .nav-item-icon {
   flex: none;
@@ -2078,7 +2088,7 @@ nav.on-paper .nav-menu a.nav-menu-gallery:hover {
 nav[data-menu-open] .nav-menu a {
   opacity: 1;
   filter: none;
-  transform: translateZ(0);
+  transform: none;
   transition: opacity 315ms ease 85ms, filter 315ms ease 85ms, transform 390ms cubic-bezier(.22, .75, .22, 1) 60ms, background-color 200ms ease 0s;
 }
 nav[data-menu-open] .nav-menu a.nav-menu-gallery {
