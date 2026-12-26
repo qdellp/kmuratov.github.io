@@ -2289,3 +2289,9 @@ html.locked .page-scrollbar {
   .nav-menu a.is-playing .nav-ico-briefcase { animation: nav-ico-swing 520ms cubic-bezier(.22, 1, .36, 1) 1; }
   .nav-menu a.is-playing .nav-ico-send { animation: nav-ico-send 800ms ease-in-out 1; }
 }
+
+/* Keep the separate menu toggle aligned with the compact landscape header. */
+@media screen and (orientation:landscape) and (max-height:490px) and (min-width:531px) {
+  nav:not(.in-work:not(.keyboard)) + .nav-menu-toggle { top:19px; }
+  nav.in-work:not(.keyboard) + .nav-menu-toggle { top:10px; }
+}
