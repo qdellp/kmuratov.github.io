@@ -2365,3 +2365,29 @@ window.PRACTICE_DOTS_CONFIG = {
 
   update();
 })();
+
+
+/* Let menu icon hover animations finish even after the pointer leaves. */
+(() => {
+  const menu = document.querySelector('#nav-menu');
+  if (!menu || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  menu.querySelectorAll('a').forEach(link => {
+    let finishTimer = 0;
+    const play = () => {
+      if (link.classList.contains('is-playing')) return;
+      clearTimeout(finishTimer);
+      link.classList.add('is-playing');
+      finishTimer = setTimeout(() => link.classList.remove('is-playing'), 900);
+    };
+    link.addEventListener('pointerenter', play);
+    link.addEventListener('focusin', play);
+    link.addEventListener('animationend', event => {
+      if (event.target.closest('a') !== link) return;
+      // The longest menu icon animation is 800ms; keep the class until its tail completes.
+      if (event.animationName === 'nav-ico-send') {
+        clearTimeout(finishTimer);
+        finishTimer = setTimeout(() => link.classList.remove('is-playing'), 30);
+      }
+    });
+  });
+})();
