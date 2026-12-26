@@ -2161,6 +2161,33 @@ nav.on-paper .nav-menu a:focus-visible {
   nav.in-work .nav-action { font-size: 13px; }
 }
 
+/* Mobile featured-case header: prioritize the project identity. */
+@media (max-width: 530px) {
+  nav.in-work .nav-title {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  nav.in-work .nav-action {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  nav.in-work[data-logo-project]:not([data-logo-project="ozon-bank"]) .nav-case {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-left: 9px;
+  }
+  nav.in-work[data-logo-project]:not([data-logo-project="ozon-bank"]) .nav-thumb {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (max-width: 360px) {
+  nav.in-work .nav-title {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Transparent floating overlay scrollbar for the page (no reserved white gutter). */
 html {
   scrollbar-width: none;
