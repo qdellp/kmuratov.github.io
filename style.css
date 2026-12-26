@@ -352,6 +352,9 @@ html:not(.locked) nav.in-work:not(.keyboard) + .contact-link {
   transform: translateY(5px) scale(.8);
   transition: opacity 160ms ease, transform 240ms var(--ease);
 }
+@media (min-width: 531px) {
+  .project-pointer span { font-size: 14px; }
+}
 .project-pointer.visible span {
   opacity: 1;
   transform: translateY(0) scale(1);
