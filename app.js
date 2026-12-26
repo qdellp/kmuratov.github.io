@@ -21,7 +21,7 @@
   let active, origin, scrollFrame;
 
   const stage = $('.stage'), thesis = $('.thesis');
-  const heroKicker = $('.hero-kicker'), scrollHint = $('.scroll-hint');
+  const heroKicker = $('.hero-kicker'), heroCta = $('.hero-cta'), scrollHint = $('.scroll-hint');
   const scene = $('.scene'), light = $('#light'), stack = $('.stack');
   const [left, dash, right] = document.querySelectorAll('h1 > span');
   const caseButton = $('.nav-case');
@@ -112,6 +112,10 @@
     dash.style.opacity = 1 - ramp(progress, 0, .08);
     left.style.opacity = right.style.opacity = 1 - depart;
     if (heroKicker) heroKicker.style.opacity = introFade;
+    if (heroCta) {
+      heroCta.style.opacity = introFade;
+      heroCta.style.pointerEvents = introFade > .1 ? '' : 'none';
+    }
     if (scrollHint) {
       scrollHint.style.opacity = introFade;
       scrollHint.style.pointerEvents = introFade > .1 ? '' : 'none';
@@ -2366,7 +2370,6 @@ window.PRACTICE_DOTS_CONFIG = {
   update();
 })();
 
-
 /* Let menu icon hover animations finish even after the pointer leaves. */
 (() => {
   const menu = document.querySelector('#nav-menu');
@@ -2389,5 +2392,284 @@ window.PRACTICE_DOTS_CONFIG = {
         finishTimer = setTimeout(() => link.classList.remove('is-playing'), 30);
       }
     });
+  });
+})();
+
+(() => {
+  const dialog = document.getElementById('feedback-dialog');
+  const form = document.getElementById('feedback-form');
+  const statusEl = document.getElementById('feedback-status');
+  const submitBtn = document.getElementById('feedback-submit');
+  const successView = document.getElementById('feedback-success');
+  const closeBtn = document.getElementById('feedback-close');
+  const doneBtn = document.getElementById('feedback-done');
+  const triggers = document.querySelectorAll('[data-feedback-open]');
+  const dropdown = document.getElementById('feedback-dropdown');
+  const dropdownTrigger = document.getElementById('fb-topic-trigger');
+  const dropdownValue = document.getElementById('fb-topic-value');
+  const dropdownShell = document.getElementById('fb-topic-shell');
+  const dropdownOptions = dropdown ? [...dropdown.querySelectorAll('.feedback-dropdown-option')] : [];
+  if (!dialog || !form || !triggers.length) return;
+
+  const placeholderTopic = dropdownValue?.textContent || 'Выберите тему';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const defaultSubmitText = submitBtn.textContent;
+  let lastTrigger = null;
+
+  function setDropdownOpen(open) {
+    if (!dropdown || !dropdownTrigger || !dropdownShell) return;
+    dropdown.toggleAttribute('data-open', open);
+    dropdownShell.inert = !open;
+    dropdownShell.setAttribute('aria-hidden', String(!open));
+    dropdownTrigger.setAttribute('aria-expanded', String(open));
+  }
+
+  function selectTopic(option, focusTrigger = true) {
+    const topicInput = form.elements.topic;
+    const value = option ? option.dataset.value || '' : '';
+    if (topicInput) topicInput.value = value;
+    for (const opt of dropdownOptions) {
+      opt.setAttribute('aria-selected', String(opt === option));
+    }
+    if (dropdownValue) {
+      dropdownValue.textContent = value || placeholderTopic;
+      dropdownValue.classList.toggle('is-placeholder', !value);
+    }
+    dropdown?.classList.remove('is-invalid');
+    dropdownTrigger?.removeAttribute('aria-invalid');
+    if (option) {
+      setDropdownOpen(false);
+      if (focusTrigger) dropdownTrigger?.focus({ preventScroll: true });
+    }
+  }
+
+  setDropdownOpen(false);
+  dropdownTrigger?.addEventListener('click', () => {
+    setDropdownOpen(!dropdown.hasAttribute('data-open'));
+  });
+  dropdownTrigger?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setDropdownOpen(true);
+      const selected = dropdownOptions.find(opt => opt.getAttribute('aria-selected') === 'true');
+      const target = selected || (event.key === 'ArrowDown' ? dropdownOptions[0] : dropdownOptions[dropdownOptions.length - 1]);
+      target?.focus();
+    }
+  });
+  for (let i = 0; i < dropdownOptions.length; i++) {
+    const option = dropdownOptions[i];
+    option.addEventListener('click', () => selectTopic(option));
+    option.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectTopic(option);
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        dropdownOptions[(i + 1) % dropdownOptions.length]?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        dropdownOptions[(i - 1 + dropdownOptions.length) % dropdownOptions.length]?.focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        dropdownOptions[0]?.focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        dropdownOptions[dropdownOptions.length - 1]?.focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setDropdownOpen(false);
+        dropdownTrigger?.focus({ preventScroll: true });
+      }
+    });
+  }
+  dialog.addEventListener('click', event => {
+    if (dropdown?.hasAttribute('data-open') && !dropdown.contains(event.target)) {
+      setDropdownOpen(false);
+    }
+  });
+
+  function setStatus(html) {
+    if (!html) {
+      statusEl.hidden = true;
+      statusEl.innerHTML = '';
+      return;
+    }
+    statusEl.innerHTML = html;
+    statusEl.hidden = false;
+  }
+
+  function clearInvalid() {
+    for (const field of form.querySelectorAll('.is-invalid')) {
+      field.classList.remove('is-invalid');
+      field.removeAttribute('aria-invalid');
+    }
+    dropdown?.classList.remove('is-invalid');
+    dropdownTrigger?.removeAttribute('aria-invalid');
+  }
+
+  function resetView() {
+    setStatus('');
+    clearInvalid();
+    setDropdownOpen(false);
+    selectTopic(null, false);
+    form.hidden = false;
+    successView.hidden = true;
+    submitBtn.disabled = false;
+    submitBtn.textContent = defaultSubmitText;
+  }
+
+  function openFeedback(trigger) {
+    lastTrigger = trigger || document.activeElement;
+    resetView();
+    document.documentElement.classList.add('locked');
+    dialog.showModal();
+    const firstInput = form.querySelector('#fb-name');
+    firstInput?.focus({ preventScroll: true });
+  }
+
+  function finishClose() {
+    dialog.close();
+  }
+
+  function dismissFeedback() {
+    if (!dialog.open || dialog.classList.contains('closing')) return;
+    if (reduced.matches || !dialog.animate) return finishClose();
+    dialog.classList.add('closing');
+    const exit = dialog.animate(
+      [{ opacity: 0, transform: 'translateY(18px) scale(.965)' }],
+      { duration: 220, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }
+    );
+    exit.onfinish = () => {
+      if (dialog.classList.contains('closing')) finishClose();
+      exit.cancel();
+    };
+  }
+
+  for (const btn of triggers) {
+    btn.addEventListener('click', () => openFeedback(btn));
+  }
+  closeBtn?.addEventListener('click', dismissFeedback);
+  doneBtn?.addEventListener('click', dismissFeedback);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    if (dropdown?.hasAttribute('data-open')) {
+      setDropdownOpen(false);
+      dropdownTrigger?.focus({ preventScroll: true });
+      return;
+    }
+    dismissFeedback();
+  });
+
+  function isOutside(event) {
+    const rect = dialog.getBoundingClientRect();
+    return event.target === dialog && (
+      event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom
+    );
+  }
+  let backdropDown = false;
+  dialog.addEventListener('pointerdown', event => { backdropDown = isOutside(event); });
+  dialog.addEventListener('click', event => {
+    if (backdropDown && isOutside(event)) dismissFeedback();
+    backdropDown = false;
+  });
+  dialog.addEventListener('close', () => {
+    dialog.classList.remove('closing');
+    document.documentElement.classList.remove('locked');
+    if (lastTrigger && !lastTrigger.hidden) {
+      lastTrigger.focus({ preventScroll: true });
+    }
+  });
+
+  form.addEventListener('input', event => {
+    const el = event.target;
+    if (el.classList?.contains('is-invalid')) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+    }
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    setStatus('');
+    clearInvalid();
+
+    const nameEl = form.elements.name;
+    const emailEl = form.elements.email;
+    const topicEl = form.elements.topic;
+    const messageEl = form.elements.message;
+    const keyEl = form.elements.access_key;
+
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim();
+    const topic = topicEl.value.trim();
+    const message = messageEl.value.trim();
+
+    let firstInvalid = null;
+    const markInvalid = el => {
+      el.classList.add('is-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      if (!firstInvalid) firstInvalid = el;
+    };
+
+    if (!name) markInvalid(nameEl);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) markInvalid(emailEl);
+    if (!topic) {
+      dropdown?.classList.add('is-invalid');
+      dropdownTrigger?.setAttribute('aria-invalid', 'true');
+      if (!firstInvalid) firstInvalid = dropdownTrigger || topicEl;
+    }
+    if (!message) markInvalid(messageEl);
+
+    if (firstInvalid) {
+      setStatus('Пожалуйста, заполните все обязательные поля и укажите корректный email.');
+      firstInvalid.focus();
+      return;
+    }
+
+    const accessKey = keyEl.value.trim();
+    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      setStatus('Форма ещё не подключена к ключу Web3Forms. Замените <code>YOUR_WEB3FORMS_ACCESS_KEY</code> в <code>index.html</code> или напишите напрямую на <a href="mailto:hello@kmuratov.com">hello@kmuratov.com</a>.');
+      return;
+    }
+
+    form.elements.subject.value = `[Заявка] ${topic} — ${name}`;
+    const payload = {
+      access_key: accessKey,
+      from_name: form.elements.from_name.value,
+      subject: form.elements.subject.value,
+      name,
+      email,
+      topic,
+      message,
+      botcheck: form.elements.botcheck.checked ? 'true' : ''
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляю…';
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Submission failed');
+      }
+      form.reset();
+      form.hidden = true;
+      successView.hidden = false;
+      doneBtn?.focus({ preventScroll: true });
+    } catch {
+      setStatus('Не удалось отправить сообщение. Попробуйте ещё раз или напишите на <a href="mailto:hello@kmuratov.com">hello@kmuratov.com</a>.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = defaultSubmitText;
+    }
   });
 })();
