@@ -1082,7 +1082,7 @@ window.PRACTICE_DOTS_CONFIG = {
   frameDotAlpha: 0.52,      // Base opacity of 3D squircle border dots
 
   // 3D interactive rotation & inertia
-  autoRotateSpeed: 0.36,    // Idle Y-axis rotation speed (rad/s)
+  autoRotateSpeed: 0.18,    // Idle Y-axis rotation speed (rad/s)
   defaultTiltX: -0.3,       // Resting X-axis isometric tilt (rad, ~ -17 deg)
   dragSensitivity: 0.0085,  // Radians rotated per pixel dragged
   inertiaDecay: 340,        // Rotational momentum decay time constant (ms)
@@ -1884,7 +1884,7 @@ window.PRACTICE_DOTS_CONFIG = {
       if (Math.abs(velY) < 0.002) velY = 0;
       if (Math.abs(velX) < 0.002) velX = 0;
 
-      const autoSpeed = Number(cfg.autoRotateSpeed) ?? 0.36;
+      const autoSpeed = Number(cfg.autoRotateSpeed ?? 0.18);
       rotY += (autoSpeed + velY) * dtSec;
       rotX += velX * dtSec;
 
