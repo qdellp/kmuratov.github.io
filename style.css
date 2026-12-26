@@ -2275,3 +2275,17 @@ html.locked .page-scrollbar {
 @media(forced-colors:active) {
  .project-row, .menu { scrollbar-color: auto; }
 }
+
+
+/* Hover icon motion is latched on entry and runs to completion on pointer leave. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-menu a.is-playing:is(:hover, :focus-visible, :not(:hover)) .nav-ico-top .ico-part { animation: nav-ico-up 480ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a.is-playing .nav-ico-user .ico-head { animation: nav-ico-head 460ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a.is-playing .nav-ico-user .ico-body { animation: nav-ico-body 460ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a.is-playing .nav-ico-layers .layer-1 { animation: nav-ico-layer 460ms cubic-bezier(.22, 1, .36, 1) 0ms 1; }
+  .nav-menu a.is-playing .nav-ico-layers .layer-2 { animation: nav-ico-layer 460ms cubic-bezier(.22, 1, .36, 1) 60ms 1; }
+  .nav-menu a.is-playing .nav-ico-layers .layer-3 { animation: nav-ico-layer 460ms cubic-bezier(.22, 1, .36, 1) 120ms 1; }
+  .nav-menu a.is-playing .nav-ico-compass .ico-needle { animation: nav-ico-needle 620ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a.is-playing .nav-ico-briefcase { animation: nav-ico-swing 520ms cubic-bezier(.22, 1, .36, 1) 1; }
+  .nav-menu a.is-playing .nav-ico-send { animation: nav-ico-send 800ms ease-in-out 1; }
+}
