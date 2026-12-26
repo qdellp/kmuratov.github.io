@@ -269,7 +269,7 @@ nav .nav-case:hover .nav-action { opacity: 1; }
   transform: translate(-50%,12px);
   transition: transform 320ms var(--ease), opacity 200ms ease, visibility 0s 200ms;
 }
-html:not(.locked) nav.in-work:not(.keyboard) + .contact-link {
+html:not(.locked) nav.in-work:not(.keyboard) ~ .contact-link {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -1325,7 +1325,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 @media(max-height:490px) and (orientation:landscape){
  #work{max-width:112dvh}
  .card .frame{aspect-ratio:4/3;max-height:85dvh}
- html:not(.locked) nav.in-work:not(.keyboard) + .contact-link{left:auto;right:10px;transform:none;padding:0 10px;font-size:12px;bottom:10px}
+ html:not(.locked) nav.in-work:not(.keyboard) ~ .contact-link{left:auto;right:10px;transform:none;padding:0 10px;font-size:12px;bottom:10px}
 }
 /* Case details */
 .sheet .scan{padding:24px 0 96px;gap:14px}
@@ -1423,7 +1423,7 @@ nav[data-logo-project="orbt"] .nav-action{color:white}
 .steps h3 span{min-width:0}
 
 .contact-link{bottom:20px}
-@media(max-width:767px){html:not(.locked) nav.in-work:not(.keyboard) + .contact-link{bottom:12px}}
+@media(max-width:767px){html:not(.locked) nav.in-work:not(.keyboard) ~ .contact-link{bottom:12px}}
 
 /* Balance the visual whitespace around the designer introduction. */
 @media (min-width:768px){main > .intro + #work{margin-top:calc(var(--gap) + 72px)}}
@@ -2294,4 +2294,10 @@ html.locked .page-scrollbar {
 @media screen and (orientation:landscape) and (max-height:490px) and (min-width:531px) {
   nav:not(.in-work:not(.keyboard)) + .nav-menu-toggle { top:19px; }
   nav.in-work:not(.keyboard) + .nav-menu-toggle { top:10px; }
+}
+
+/* Match the Unitess floating contact action on mobile, including landscape. */
+@media (max-width:767px), (orientation:landscape) and (max-height:490px) {
+  .contact-link { bottom:24px; left:50%; right:auto; min-height:30px; padding:0 24px; font-size:12px; }
+  html:not(.locked) nav.in-work:not(.keyboard) ~ .contact-link { bottom:24px; left:50%; right:auto; padding:0 24px; font-size:12px; transform:translateX(-50%) var(--press, scale(1)); }
 }
